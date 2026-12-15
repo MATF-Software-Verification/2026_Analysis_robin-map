@@ -23,26 +23,26 @@ Ako su alati korišćeni, u svakom redu tabele obeležite tačno jednu kolonu up
 | Lekturu i ispravku gramatičkih i pravopisnih grešaka              | [ ]            | [ ]               | [x]              |
 | Preformulisanje ili stilsku doradu teksta                         | [ ]            | [ ]               | [x]              |
 | Generisanje delova teksta                                         | [ ]            | [ ]               | [x]              |
-| Prevođenje teksta                                                 | [ ]            | [ ]               | [ ]              |
-| Predlaganje strukture i organizacije rada                         | [ ]            | [ ]               | [ ]              |
-| Objašnjavanje stručnih pojmova i koncepata                        | [ ]            | [ ]               | [ ]              |
+| Prevođenje teksta                                                 | [x]            | [ ]               | [ ]              |
+| Predlaganje strukture i organizacije rada                         | [x]            | [ ]               | [ ]              |
+| Objašnjavanje stručnih pojmova i koncepata                        | [x]            | [ ]               | [ ]              |
 | Pretraživanje, sažimanje ili tumačenje literature i drugih izvora | [ ]            | [ ]               | [x]              |
 | Obradu i analizu podataka ili tumačenje rezultata                 | [ ]            | [ ]               | [x]              |
-| Izradu slika, dijagrama, tabela ili drugih grafičkih elemenata    | [ ]            | [ ]               | [ ]              |
-| Razmatranje ideja i mogućih pristupa                              | [ ]            | [ ]               | [ ]              |
-| Rešavanje zadataka, izvođenje dokaza ili proveru rešenja          | [ ]            | [ ]               | [ ]              |
-| Drugo: ______________________________                             | [ ]            | [ ]               | [ ]              |
+| Izradu slika, dijagrama, tabela ili drugih grafičkih elemenata    | [x]            | [ ]               | [ ]              |
+| Razmatranje ideja i mogućih pristupa                              | [x]            | [ ]               | [ ]              |
+| Rešavanje zadataka, izvođenje dokaza ili proveru rešenja          | [x]            | [ ]               | [ ]              |
+| Drugo: ______________________________                             | [x]            | [ ]               | [ ]              |
 | **Programski kod**                                                |                |                   |                  |
-| Dopunjavanje ili izmenu postojećeg programskog koda               | [ ]            | [ ]               | [ ]              |
+| Dopunjavanje ili izmenu postojećeg programskog koda               | [x]            | [ ]               | [ ]              |
 | Generisanje novog programskog koda                                | [ ]            | [ ]               | [x]              |
-| Generisanje dokumentacije i komentara                             | [ ]            | [ ]               | [ ]              |
-| Predlaganje algoritama ili struktura podataka                     | [ ]            | [ ]               | [ ]              |
-| Predlaganje načina implementacije                                 | [ ]            | [ ]               | [ ]              |
-| Pronalaženje i otklanjanje grešaka u kodu                         | [ ]            | [ ]               | [ ]              |
-| Objašnjavanje programskog koda                                    | [ ]            | [ ]               | [ ]              |
-| Generisanje testova ili testnih podataka                          | [ ]            | [ ]               | [ ]              |
-| Refaktorisanje ili optimizaciju programskog koda                  | [ ]            | [ ]               | [ ]              |
-| Drugo: ______________________________                             | [ ]            | [ ]               | [ ]              |
+| Generisanje dokumentacije i komentara                             | [x]            | [ ]               | [ ]              |
+| Predlaganje algoritama ili struktura podataka                     | [x]            | [ ]               | [ ]              |
+| Predlaganje načina implementacije                                 | [x]            | [ ]               | [ ]              |
+| Pronalaženje i otklanjanje grešaka u kodu                         | [x]            | [ ]               | [ ]              |
+| Objašnjavanje programskog koda                                    | [x]            | [ ]               | [ ]              |
+| Generisanje testova ili testnih podataka                          | [x]            | [ ]               | [ ]              |
+| Refaktorisanje ili optimizaciju programskog koda                  | [x]            | [ ]               | [ ]              |
+| Drugo: ______________________________                             | [x]            | [ ]               | [ ]              |
 
 ## Obavezne izjave
 
