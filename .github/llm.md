@@ -8,7 +8,7 @@
 
 **Predmet:** Verifikacija softvera
 
-**Naziv rada:** ____________________________________________
+**Naziv rada:** Analiza i verifikacija softverske biblioteke robin-map
 
 - [ ] U izradi rada nisu korišćeni alati zasnovani na veštačkoj inteligenciji.
 - [x] U izradi rada korišćeni su sledeći alati zasnovani na veštačkoj inteligenciji: Claude, Gemini
@@ -60,7 +60,7 @@ Ove izjave obeležavate bez obzira na to da li ste koristili alate zasnovane na 
 
 ---
 
-**Datum:** ______________________
+**Datum:** 15.12.2026.
 
 **Potpis:** Miona Sretenović
 
