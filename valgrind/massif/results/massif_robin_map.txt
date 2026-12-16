@@ -1,0 +1,630 @@
+--------------------------------------------------------------------------------
+Command:            build/massif/massif_benchmark robin_map 1000000
+Massif arguments:   --time-unit=B --massif-out-file=valgrind/massif/results/massif.out.robin_map
+ms_print arguments: valgrind/massif/results/massif.out.robin_map
+--------------------------------------------------------------------------------
+
+
+    MB
+72.08^                                            #########                   
+     |                                            #                           
+     |                                            #                           
+     |                                            #                           
+     |                                            #                           
+     |                                            #                           
+     |                                            #                           
+     |                                            #        :::::::::::::::::: 
+     |                                            #        :                  
+     |                                            #        :                  
+     |                      @@@@@                 #        :                  
+     |                      @                     #        :                  
+     |                      @                     #        :                  
+     |                      @                     #        :                  
+     |                      @    :::::::::::::::::#        :                  
+     |           @@         @    :                #        :                  
+     |           @          @    :                #        :                  
+     |           @ :::::::::@    :                #        :                  
+     |     @     @ :        @    :                #        :                  
+     |  @  @:::::@ :        @    :                #        :                  
+   0 +----------------------------------------------------------------------->MB
+     0                                                                   192.2
+
+Number of snapshots: 65
+ Detailed snapshots: [4, 11, 14, 17, 20, 23, 26, 29, 32, 35, 38, 41, 44, 47, 50, 53, 56, 59 (peak)]
+
+--------------------------------------------------------------------------------
+  n        time(B)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+  0              0                0                0             0            0
+  1         73,736           73,736           73,728             8            0
+  2         73,792           73,792           73,776            16            0
+  3         73,896           73,896           73,872            24            0
+  4         73,896           73,896           73,872            24            0
+99.97% (73,872B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->99.77% (73,728B) 0x492438E: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33)
+| ->99.77% (73,728B) 0x400C71E: call_init.part.0 (dl-init.c:74)
+|   ->99.77% (73,728B) 0x400C823: call_init (dl-init.c:120)
+|     ->99.77% (73,728B) 0x400C823: _dl_init (dl-init.c:121)
+|       ->99.77% (73,728B) 0x402658F: ??? (in /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2)
+|         ->99.77% (73,728B) 0x2: ???
+|           ->99.77% (73,728B) 0x1FFEFFFB8E: ???
+|             ->99.77% (73,728B) 0x1FFEFFFBAC: ???
+|               ->99.77% (73,728B) 0x1FFEFFFBB6: ???
+|                 
+->00.19% (144B) in 1+ places, all below ms_print's threshold (01.00%)
+
+--------------------------------------------------------------------------------
+  n        time(B)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+  5         73,952           73,840           73,824            16            0
+  6         74,152           74,040           74,016            24            0
+  7         74,256           73,936           73,920            16            0
+  8         74,648           74,328           74,304            24            0
+  9         74,848           74,128           74,112            16            0
+ 10         75,624           74,904           74,880            24            0
+ 11         75,624           74,904           74,880            24            0
+99.97% (74,880B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->98.43% (73,728B) 0x492438E: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33)
+| ->98.43% (73,728B) 0x400C71E: call_init.part.0 (dl-init.c:74)
+|   ->98.43% (73,728B) 0x400C823: call_init (dl-init.c:120)
+|     ->98.43% (73,728B) 0x400C823: _dl_init (dl-init.c:121)
+|       ->98.43% (73,728B) 0x402658F: ??? (in /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2)
+|         ->98.43% (73,728B) 0x2: ???
+|           ->98.43% (73,728B) 0x1FFEFFFB8E: ???
+|             ->98.43% (73,728B) 0x1FFEFFFBAC: ???
+|               ->98.43% (73,728B) 0x1FFEFFFBB6: ???
+|                 
+->01.54% (1,152B) 0x4002B12: allocate (new_allocator.h:151)
+  ->01.54% (1,152B) 0x4002B12: allocate (alloc_traits.h:482)
+    ->01.54% (1,152B) 0x4002B12: _M_allocate (stl_vector.h:381)
+      ->01.54% (1,152B) 0x4002B12: _M_allocate (stl_vector.h:378)
+        ->01.54% (1,152B) 0x4002B12: _M_create_storage (stl_vector.h:398)
+          ->01.54% (1,152B) 0x4002B12: _Vector_base (stl_vector.h:335)
+            ->01.54% (1,152B) 0x4002B12: vector (stl_vector.h:557)
+              ->01.54% (1,152B) 0x4002B12: tsl::detail_robin_hash::robin_hash<std::pair<unsigned long, unsigned long>, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::KeySelect, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::ValueSelect, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::robin_hash(unsigned long, std::hash<unsigned long> const&, std::equal_to<unsigned long> const&, std::allocator<std::pair<unsigned long, unsigned long> > const&, float, float) (robin_hash.h:537)
+                ->01.54% (1,152B) 0x4003431: tsl::detail_robin_hash::robin_hash<std::pair<unsigned long, unsigned long>, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::KeySelect, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::ValueSelect, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::rehash_impl(unsigned long) (robin_hash.h:1315)
+                  ->01.54% (1,152B) 0x4003A1C: rehash_on_extreme_load (robin_hash.h:1384)
+                    ->01.54% (1,152B) 0x4003A1C: insert_impl_with_hash<long unsigned int, std::pair<long unsigned int, long unsigned int> > (robin_hash.h:1231)
+                      ->01.54% (1,152B) 0x4003A1C: insert_impl<long unsigned int, std::pair<long unsigned int, long unsigned int> > (robin_hash.h:1207)
+                        ->01.54% (1,152B) 0x4003A1C: insert<std::pair<long unsigned int, long unsigned int> > (robin_hash.h:686)
+                          ->01.54% (1,152B) 0x4003A1C: emplace<long unsigned int, long unsigned int> (robin_hash.h:772)
+                            ->01.54% (1,152B) 0x4003A1C: emplace<long unsigned int, long unsigned int> (robin_map.h:339)
+                              ->01.54% (1,152B) 0x4003A1C: void run<tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> > >(unsigned long) (massif_benchmark.cpp:36)
+                                ->01.54% (1,152B) 0x40025BC: main (massif_benchmark.cpp:66)
+                                  
+--------------------------------------------------------------------------------
+  n        time(B)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 12         76,016           74,512           74,496            16            0
+ 13         77,560           76,056           76,032            24            0
+ 14         77,560           76,056           76,032            24            0
+99.97% (76,032B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->96.94% (73,728B) 0x492438E: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33)
+| ->96.94% (73,728B) 0x400C71E: call_init.part.0 (dl-init.c:74)
+|   ->96.94% (73,728B) 0x400C823: call_init (dl-init.c:120)
+|     ->96.94% (73,728B) 0x400C823: _dl_init (dl-init.c:121)
+|       ->96.94% (73,728B) 0x402658F: ??? (in /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2)
+|         ->96.94% (73,728B) 0x2: ???
+|           ->96.94% (73,728B) 0x1FFEFFFB8E: ???
+|             ->96.94% (73,728B) 0x1FFEFFFBAC: ???
+|               ->96.94% (73,728B) 0x1FFEFFFBB6: ???
+|                 
+->03.03% (2,304B) 0x4002B12: allocate (new_allocator.h:151)
+  ->03.03% (2,304B) 0x4002B12: allocate (alloc_traits.h:482)
+    ->03.03% (2,304B) 0x4002B12: _M_allocate (stl_vector.h:381)
+      ->03.03% (2,304B) 0x4002B12: _M_allocate (stl_vector.h:378)
+        ->03.03% (2,304B) 0x4002B12: _M_create_storage (stl_vector.h:398)
+          ->03.03% (2,304B) 0x4002B12: _Vector_base (stl_vector.h:335)
+            ->03.03% (2,304B) 0x4002B12: vector (stl_vector.h:557)
+              ->03.03% (2,304B) 0x4002B12: tsl::detail_robin_hash::robin_hash<std::pair<unsigned long, unsigned long>, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::KeySelect, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::ValueSelect, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::robin_hash(unsigned long, std::hash<unsigned long> const&, std::equal_to<unsigned long> const&, std::allocator<std::pair<unsigned long, unsigned long> > const&, float, float) (robin_hash.h:537)
+                ->03.03% (2,304B) 0x4003431: tsl::detail_robin_hash::robin_hash<std::pair<unsigned long, unsigned long>, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::KeySelect, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::ValueSelect, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::rehash_impl(unsigned long) (robin_hash.h:1315)
+                  ->03.03% (2,304B) 0x4003A1C: rehash_on_extreme_load (robin_hash.h:1384)
+                    ->03.03% (2,304B) 0x4003A1C: insert_impl_with_hash<long unsigned int, std::pair<long unsigned int, long unsigned int> > (robin_hash.h:1231)
+                      ->03.03% (2,304B) 0x4003A1C: insert_impl<long unsigned int, std::pair<long unsigned int, long unsigned int> > (robin_hash.h:1207)
+                        ->03.03% (2,304B) 0x4003A1C: insert<std::pair<long unsigned int, long unsigned int> > (robin_hash.h:686)
+                          ->03.03% (2,304B) 0x4003A1C: emplace<long unsigned int, long unsigned int> (robin_hash.h:772)
+                            ->03.03% (2,304B) 0x4003A1C: emplace<long unsigned int, long unsigned int> (robin_map.h:339)
+                              ->03.03% (2,304B) 0x4003A1C: void run<tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> > >(unsigned long) (massif_benchmark.cpp:36)
+                                ->03.03% (2,304B) 0x40025BC: main (massif_benchmark.cpp:66)
+                                  
+--------------------------------------------------------------------------------
+  n        time(B)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 15         78,336           75,280           75,264            16            0
+ 16         81,416           78,360           78,336            24            0
+ 17         81,416           78,360           78,336            24            0
+99.97% (78,336B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->94.09% (73,728B) 0x492438E: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33)
+| ->94.09% (73,728B) 0x400C71E: call_init.part.0 (dl-init.c:74)
+|   ->94.09% (73,728B) 0x400C823: call_init (dl-init.c:120)
+|     ->94.09% (73,728B) 0x400C823: _dl_init (dl-init.c:121)
+|       ->94.09% (73,728B) 0x402658F: ??? (in /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2)
+|         ->94.09% (73,728B) 0x2: ???
+|           ->94.09% (73,728B) 0x1FFEFFFB8E: ???
+|             ->94.09% (73,728B) 0x1FFEFFFBAC: ???
+|               ->94.09% (73,728B) 0x1FFEFFFBB6: ???
+|                 
+->05.88% (4,608B) 0x4002B12: allocate (new_allocator.h:151)
+  ->05.88% (4,608B) 0x4002B12: allocate (alloc_traits.h:482)
+    ->05.88% (4,608B) 0x4002B12: _M_allocate (stl_vector.h:381)
+      ->05.88% (4,608B) 0x4002B12: _M_allocate (stl_vector.h:378)
+        ->05.88% (4,608B) 0x4002B12: _M_create_storage (stl_vector.h:398)
+          ->05.88% (4,608B) 0x4002B12: _Vector_base (stl_vector.h:335)
+            ->05.88% (4,608B) 0x4002B12: vector (stl_vector.h:557)
+              ->05.88% (4,608B) 0x4002B12: tsl::detail_robin_hash::robin_hash<std::pair<unsigned long, unsigned long>, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::KeySelect, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::ValueSelect, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::robin_hash(unsigned long, std::hash<unsigned long> const&, std::equal_to<unsigned long> const&, std::allocator<std::pair<unsigned long, unsigned long> > const&, float, float) (robin_hash.h:537)
+                ->05.88% (4,608B) 0x4003431: tsl::detail_robin_hash::robin_hash<std::pair<unsigned long, unsigned long>, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::KeySelect, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::ValueSelect, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::rehash_impl(unsigned long) (robin_hash.h:1315)
+                  ->05.88% (4,608B) 0x4003A1C: rehash_on_extreme_load (robin_hash.h:1384)
+                    ->05.88% (4,608B) 0x4003A1C: insert_impl_with_hash<long unsigned int, std::pair<long unsigned int, long unsigned int> > (robin_hash.h:1231)
+                      ->05.88% (4,608B) 0x4003A1C: insert_impl<long unsigned int, std::pair<long unsigned int, long unsigned int> > (robin_hash.h:1207)
+                        ->05.88% (4,608B) 0x4003A1C: insert<std::pair<long unsigned int, long unsigned int> > (robin_hash.h:686)
+                          ->05.88% (4,608B) 0x4003A1C: emplace<long unsigned int, long unsigned int> (robin_hash.h:772)
+                            ->05.88% (4,608B) 0x4003A1C: emplace<long unsigned int, long unsigned int> (robin_map.h:339)
+                              ->05.88% (4,608B) 0x4003A1C: void run<tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> > >(unsigned long) (massif_benchmark.cpp:36)
+                                ->05.88% (4,608B) 0x40025BC: main (massif_benchmark.cpp:66)
+                                  
+--------------------------------------------------------------------------------
+  n        time(B)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 18         82,960           76,816           76,800            16            0
+ 19         89,112           82,968           82,944            24            0
+ 20         89,112           82,968           82,944            24            0
+99.97% (82,944B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->88.86% (73,728B) 0x492438E: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33)
+| ->88.86% (73,728B) 0x400C71E: call_init.part.0 (dl-init.c:74)
+|   ->88.86% (73,728B) 0x400C823: call_init (dl-init.c:120)
+|     ->88.86% (73,728B) 0x400C823: _dl_init (dl-init.c:121)
+|       ->88.86% (73,728B) 0x402658F: ??? (in /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2)
+|         ->88.86% (73,728B) 0x2: ???
+|           ->88.86% (73,728B) 0x1FFEFFFB8E: ???
+|             ->88.86% (73,728B) 0x1FFEFFFBAC: ???
+|               ->88.86% (73,728B) 0x1FFEFFFBB6: ???
+|                 
+->11.11% (9,216B) 0x4002B12: allocate (new_allocator.h:151)
+  ->11.11% (9,216B) 0x4002B12: allocate (alloc_traits.h:482)
+    ->11.11% (9,216B) 0x4002B12: _M_allocate (stl_vector.h:381)
+      ->11.11% (9,216B) 0x4002B12: _M_allocate (stl_vector.h:378)
+        ->11.11% (9,216B) 0x4002B12: _M_create_storage (stl_vector.h:398)
+          ->11.11% (9,216B) 0x4002B12: _Vector_base (stl_vector.h:335)
+            ->11.11% (9,216B) 0x4002B12: vector (stl_vector.h:557)
+              ->11.11% (9,216B) 0x4002B12: tsl::detail_robin_hash::robin_hash<std::pair<unsigned long, unsigned long>, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::KeySelect, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::ValueSelect, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::robin_hash(unsigned long, std::hash<unsigned long> const&, std::equal_to<unsigned long> const&, std::allocator<std::pair<unsigned long, unsigned long> > const&, float, float) (robin_hash.h:537)
+                ->11.11% (9,216B) 0x4003431: tsl::detail_robin_hash::robin_hash<std::pair<unsigned long, unsigned long>, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::KeySelect, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::ValueSelect, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::rehash_impl(unsigned long) (robin_hash.h:1315)
+                  ->11.11% (9,216B) 0x4003A1C: rehash_on_extreme_load (robin_hash.h:1384)
+                    ->11.11% (9,216B) 0x4003A1C: insert_impl_with_hash<long unsigned int, std::pair<long unsigned int, long unsigned int> > (robin_hash.h:1231)
+                      ->11.11% (9,216B) 0x4003A1C: insert_impl<long unsigned int, std::pair<long unsigned int, long unsigned int> > (robin_hash.h:1207)
+                        ->11.11% (9,216B) 0x4003A1C: insert<std::pair<long unsigned int, long unsigned int> > (robin_hash.h:686)
+                          ->11.11% (9,216B) 0x4003A1C: emplace<long unsigned int, long unsigned int> (robin_hash.h:772)
+                            ->11.11% (9,216B) 0x4003A1C: emplace<long unsigned int, long unsigned int> (robin_map.h:339)
+                              ->11.11% (9,216B) 0x4003A1C: void run<tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> > >(unsigned long) (massif_benchmark.cpp:36)
+                                ->11.11% (9,216B) 0x40025BC: main (massif_benchmark.cpp:66)
+                                  
+--------------------------------------------------------------------------------
+  n        time(B)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 21         92,192           79,888           79,872            16            0
+ 22        104,488           92,184           92,160            24            0
+ 23        104,488           92,184           92,160            24            0
+99.97% (92,160B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->79.98% (73,728B) 0x492438E: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33)
+| ->79.98% (73,728B) 0x400C71E: call_init.part.0 (dl-init.c:74)
+|   ->79.98% (73,728B) 0x400C823: call_init (dl-init.c:120)
+|     ->79.98% (73,728B) 0x400C823: _dl_init (dl-init.c:121)
+|       ->79.98% (73,728B) 0x402658F: ??? (in /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2)
+|         ->79.98% (73,728B) 0x2: ???
+|           ->79.98% (73,728B) 0x1FFEFFFB8E: ???
+|             ->79.98% (73,728B) 0x1FFEFFFBAC: ???
+|               ->79.98% (73,728B) 0x1FFEFFFBB6: ???
+|                 
+->19.99% (18,432B) 0x4002B12: allocate (new_allocator.h:151)
+  ->19.99% (18,432B) 0x4002B12: allocate (alloc_traits.h:482)
+    ->19.99% (18,432B) 0x4002B12: _M_allocate (stl_vector.h:381)
+      ->19.99% (18,432B) 0x4002B12: _M_allocate (stl_vector.h:378)
+        ->19.99% (18,432B) 0x4002B12: _M_create_storage (stl_vector.h:398)
+          ->19.99% (18,432B) 0x4002B12: _Vector_base (stl_vector.h:335)
+            ->19.99% (18,432B) 0x4002B12: vector (stl_vector.h:557)
+              ->19.99% (18,432B) 0x4002B12: tsl::detail_robin_hash::robin_hash<std::pair<unsigned long, unsigned long>, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::KeySelect, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::ValueSelect, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::robin_hash(unsigned long, std::hash<unsigned long> const&, std::equal_to<unsigned long> const&, std::allocator<std::pair<unsigned long, unsigned long> > const&, float, float) (robin_hash.h:537)
+                ->19.99% (18,432B) 0x4003431: tsl::detail_robin_hash::robin_hash<std::pair<unsigned long, unsigned long>, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::KeySelect, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::ValueSelect, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::rehash_impl(unsigned long) (robin_hash.h:1315)
+                  ->19.99% (18,432B) 0x4003A1C: rehash_on_extreme_load (robin_hash.h:1384)
+                    ->19.99% (18,432B) 0x4003A1C: insert_impl_with_hash<long unsigned int, std::pair<long unsigned int, long unsigned int> > (robin_hash.h:1231)
+                      ->19.99% (18,432B) 0x4003A1C: insert_impl<long unsigned int, std::pair<long unsigned int, long unsigned int> > (robin_hash.h:1207)
+                        ->19.99% (18,432B) 0x4003A1C: insert<std::pair<long unsigned int, long unsigned int> > (robin_hash.h:686)
+                          ->19.99% (18,432B) 0x4003A1C: emplace<long unsigned int, long unsigned int> (robin_hash.h:772)
+                            ->19.99% (18,432B) 0x4003A1C: emplace<long unsigned int, long unsigned int> (robin_map.h:339)
+                              ->19.99% (18,432B) 0x4003A1C: void run<tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> > >(unsigned long) (massif_benchmark.cpp:36)
+                                ->19.99% (18,432B) 0x40025BC: main (massif_benchmark.cpp:66)
+                                  
+--------------------------------------------------------------------------------
+  n        time(B)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 24        110,640           86,032           86,016            16            0
+ 25        135,224          110,616          110,592            24            0
+ 26        135,224          110,616          110,592            24            0
+99.98% (110,592B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->66.65% (73,728B) 0x492438E: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33)
+| ->66.65% (73,728B) 0x400C71E: call_init.part.0 (dl-init.c:74)
+|   ->66.65% (73,728B) 0x400C823: call_init (dl-init.c:120)
+|     ->66.65% (73,728B) 0x400C823: _dl_init (dl-init.c:121)
+|       ->66.65% (73,728B) 0x402658F: ??? (in /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2)
+|         ->66.65% (73,728B) 0x2: ???
+|           ->66.65% (73,728B) 0x1FFEFFFB8E: ???
+|             ->66.65% (73,728B) 0x1FFEFFFBAC: ???
+|               ->66.65% (73,728B) 0x1FFEFFFBB6: ???
+|                 
+->33.33% (36,864B) 0x4002B12: allocate (new_allocator.h:151)
+  ->33.33% (36,864B) 0x4002B12: allocate (alloc_traits.h:482)
+    ->33.33% (36,864B) 0x4002B12: _M_allocate (stl_vector.h:381)
+      ->33.33% (36,864B) 0x4002B12: _M_allocate (stl_vector.h:378)
+        ->33.33% (36,864B) 0x4002B12: _M_create_storage (stl_vector.h:398)
+          ->33.33% (36,864B) 0x4002B12: _Vector_base (stl_vector.h:335)
+            ->33.33% (36,864B) 0x4002B12: vector (stl_vector.h:557)
+              ->33.33% (36,864B) 0x4002B12: tsl::detail_robin_hash::robin_hash<std::pair<unsigned long, unsigned long>, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::KeySelect, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::ValueSelect, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::robin_hash(unsigned long, std::hash<unsigned long> const&, std::equal_to<unsigned long> const&, std::allocator<std::pair<unsigned long, unsigned long> > const&, float, float) (robin_hash.h:537)
+                ->33.33% (36,864B) 0x4003431: tsl::detail_robin_hash::robin_hash<std::pair<unsigned long, unsigned long>, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::KeySelect, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::ValueSelect, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::rehash_impl(unsigned long) (robin_hash.h:1315)
+                  ->33.33% (36,864B) 0x4003A1C: rehash_on_extreme_load (robin_hash.h:1384)
+                    ->33.33% (36,864B) 0x4003A1C: insert_impl_with_hash<long unsigned int, std::pair<long unsigned int, long unsigned int> > (robin_hash.h:1231)
+                      ->33.33% (36,864B) 0x4003A1C: insert_impl<long unsigned int, std::pair<long unsigned int, long unsigned int> > (robin_hash.h:1207)
+                        ->33.33% (36,864B) 0x4003A1C: insert<std::pair<long unsigned int, long unsigned int> > (robin_hash.h:686)
+                          ->33.33% (36,864B) 0x4003A1C: emplace<long unsigned int, long unsigned int> (robin_hash.h:772)
+                            ->33.33% (36,864B) 0x4003A1C: emplace<long unsigned int, long unsigned int> (robin_map.h:339)
+                              ->33.33% (36,864B) 0x4003A1C: void run<tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> > >(unsigned long) (massif_benchmark.cpp:36)
+                                ->33.33% (36,864B) 0x40025BC: main (massif_benchmark.cpp:66)
+                                  
+--------------------------------------------------------------------------------
+  n        time(B)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 27        147,520           98,320           98,304            16            0
+ 28        196,680          147,480          147,456            24            0
+ 29        196,680          147,480          147,456            24            0
+99.98% (147,456B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->49.99% (73,728B) 0x4002B12: allocate (new_allocator.h:151)
+| ->49.99% (73,728B) 0x4002B12: allocate (alloc_traits.h:482)
+|   ->49.99% (73,728B) 0x4002B12: _M_allocate (stl_vector.h:381)
+|     ->49.99% (73,728B) 0x4002B12: _M_allocate (stl_vector.h:378)
+|       ->49.99% (73,728B) 0x4002B12: _M_create_storage (stl_vector.h:398)
+|         ->49.99% (73,728B) 0x4002B12: _Vector_base (stl_vector.h:335)
+|           ->49.99% (73,728B) 0x4002B12: vector (stl_vector.h:557)
+|             ->49.99% (73,728B) 0x4002B12: tsl::detail_robin_hash::robin_hash<std::pair<unsigned long, unsigned long>, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::KeySelect, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::ValueSelect, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::robin_hash(unsigned long, std::hash<unsigned long> const&, std::equal_to<unsigned long> const&, std::allocator<std::pair<unsigned long, unsigned long> > const&, float, float) (robin_hash.h:537)
+|               ->49.99% (73,728B) 0x4003431: tsl::detail_robin_hash::robin_hash<std::pair<unsigned long, unsigned long>, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::KeySelect, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::ValueSelect, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::rehash_impl(unsigned long) (robin_hash.h:1315)
+|                 ->49.99% (73,728B) 0x4003A1C: rehash_on_extreme_load (robin_hash.h:1384)
+|                   ->49.99% (73,728B) 0x4003A1C: insert_impl_with_hash<long unsigned int, std::pair<long unsigned int, long unsigned int> > (robin_hash.h:1231)
+|                     ->49.99% (73,728B) 0x4003A1C: insert_impl<long unsigned int, std::pair<long unsigned int, long unsigned int> > (robin_hash.h:1207)
+|                       ->49.99% (73,728B) 0x4003A1C: insert<std::pair<long unsigned int, long unsigned int> > (robin_hash.h:686)
+|                         ->49.99% (73,728B) 0x4003A1C: emplace<long unsigned int, long unsigned int> (robin_hash.h:772)
+|                           ->49.99% (73,728B) 0x4003A1C: emplace<long unsigned int, long unsigned int> (robin_map.h:339)
+|                             ->49.99% (73,728B) 0x4003A1C: void run<tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> > >(unsigned long) (massif_benchmark.cpp:36)
+|                               ->49.99% (73,728B) 0x40025BC: main (massif_benchmark.cpp:66)
+|                                 
+->49.99% (73,728B) 0x492438E: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33)
+  ->49.99% (73,728B) 0x400C71E: call_init.part.0 (dl-init.c:74)
+    ->49.99% (73,728B) 0x400C823: call_init (dl-init.c:120)
+      ->49.99% (73,728B) 0x400C823: _dl_init (dl-init.c:121)
+        ->49.99% (73,728B) 0x402658F: ??? (in /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2)
+          ->49.99% (73,728B) 0x2: ???
+            ->49.99% (73,728B) 0x1FFEFFFB8E: ???
+              ->49.99% (73,728B) 0x1FFEFFFBAC: ???
+                ->49.99% (73,728B) 0x1FFEFFFBB6: ???
+                  
+--------------------------------------------------------------------------------
+  n        time(B)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 30        221,264          122,896          122,880            16            0
+ 31        319,576          221,208          221,184            24            0
+ 32        319,576          221,208          221,184            24            0
+99.99% (221,184B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->66.66% (147,456B) 0x4002B12: allocate (new_allocator.h:151)
+| ->66.66% (147,456B) 0x4002B12: allocate (alloc_traits.h:482)
+|   ->66.66% (147,456B) 0x4002B12: _M_allocate (stl_vector.h:381)
+|     ->66.66% (147,456B) 0x4002B12: _M_allocate (stl_vector.h:378)
+|       ->66.66% (147,456B) 0x4002B12: _M_create_storage (stl_vector.h:398)
+|         ->66.66% (147,456B) 0x4002B12: _Vector_base (stl_vector.h:335)
+|           ->66.66% (147,456B) 0x4002B12: vector (stl_vector.h:557)
+|             ->66.66% (147,456B) 0x4002B12: tsl::detail_robin_hash::robin_hash<std::pair<unsigned long, unsigned long>, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::KeySelect, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::ValueSelect, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::robin_hash(unsigned long, std::hash<unsigned long> const&, std::equal_to<unsigned long> const&, std::allocator<std::pair<unsigned long, unsigned long> > const&, float, float) (robin_hash.h:537)
+|               ->66.66% (147,456B) 0x4003431: tsl::detail_robin_hash::robin_hash<std::pair<unsigned long, unsigned long>, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::KeySelect, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::ValueSelect, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::rehash_impl(unsigned long) (robin_hash.h:1315)
+|                 ->66.66% (147,456B) 0x4003A1C: rehash_on_extreme_load (robin_hash.h:1384)
+|                   ->66.66% (147,456B) 0x4003A1C: insert_impl_with_hash<long unsigned int, std::pair<long unsigned int, long unsigned int> > (robin_hash.h:1231)
+|                     ->66.66% (147,456B) 0x4003A1C: insert_impl<long unsigned int, std::pair<long unsigned int, long unsigned int> > (robin_hash.h:1207)
+|                       ->66.66% (147,456B) 0x4003A1C: insert<std::pair<long unsigned int, long unsigned int> > (robin_hash.h:686)
+|                         ->66.66% (147,456B) 0x4003A1C: emplace<long unsigned int, long unsigned int> (robin_hash.h:772)
+|                           ->66.66% (147,456B) 0x4003A1C: emplace<long unsigned int, long unsigned int> (robin_map.h:339)
+|                             ->66.66% (147,456B) 0x4003A1C: void run<tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> > >(unsigned long) (massif_benchmark.cpp:36)
+|                               ->66.66% (147,456B) 0x40025BC: main (massif_benchmark.cpp:66)
+|                                 
+->33.33% (73,728B) 0x492438E: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33)
+  ->33.33% (73,728B) 0x400C71E: call_init.part.0 (dl-init.c:74)
+    ->33.33% (73,728B) 0x400C823: call_init (dl-init.c:120)
+      ->33.33% (73,728B) 0x400C823: _dl_init (dl-init.c:121)
+        ->33.33% (73,728B) 0x402658F: ??? (in /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2)
+          ->33.33% (73,728B) 0x2: ???
+            ->33.33% (73,728B) 0x1FFEFFFB8E: ???
+              ->33.33% (73,728B) 0x1FFEFFFBAC: ???
+                ->33.33% (73,728B) 0x1FFEFFFBB6: ???
+                  
+--------------------------------------------------------------------------------
+  n        time(B)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 33        368,736          172,048          172,032            16            0
+ 34        565,352          368,664          368,640            24            0
+ 35        565,352          368,664          368,640            24            0
+99.99% (368,640B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->79.99% (294,912B) 0x4002B12: allocate (new_allocator.h:151)
+| ->79.99% (294,912B) 0x4002B12: allocate (alloc_traits.h:482)
+|   ->79.99% (294,912B) 0x4002B12: _M_allocate (stl_vector.h:381)
+|     ->79.99% (294,912B) 0x4002B12: _M_allocate (stl_vector.h:378)
+|       ->79.99% (294,912B) 0x4002B12: _M_create_storage (stl_vector.h:398)
+|         ->79.99% (294,912B) 0x4002B12: _Vector_base (stl_vector.h:335)
+|           ->79.99% (294,912B) 0x4002B12: vector (stl_vector.h:557)
+|             ->79.99% (294,912B) 0x4002B12: tsl::detail_robin_hash::robin_hash<std::pair<unsigned long, unsigned long>, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::KeySelect, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::ValueSelect, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::robin_hash(unsigned long, std::hash<unsigned long> const&, std::equal_to<unsigned long> const&, std::allocator<std::pair<unsigned long, unsigned long> > const&, float, float) (robin_hash.h:537)
+|               ->79.99% (294,912B) 0x4003431: tsl::detail_robin_hash::robin_hash<std::pair<unsigned long, unsigned long>, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::KeySelect, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::ValueSelect, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::rehash_impl(unsigned long) (robin_hash.h:1315)
+|                 ->79.99% (294,912B) 0x4003A1C: rehash_on_extreme_load (robin_hash.h:1384)
+|                   ->79.99% (294,912B) 0x4003A1C: insert_impl_with_hash<long unsigned int, std::pair<long unsigned int, long unsigned int> > (robin_hash.h:1231)
+|                     ->79.99% (294,912B) 0x4003A1C: insert_impl<long unsigned int, std::pair<long unsigned int, long unsigned int> > (robin_hash.h:1207)
+|                       ->79.99% (294,912B) 0x4003A1C: insert<std::pair<long unsigned int, long unsigned int> > (robin_hash.h:686)
+|                         ->79.99% (294,912B) 0x4003A1C: emplace<long unsigned int, long unsigned int> (robin_hash.h:772)
+|                           ->79.99% (294,912B) 0x4003A1C: emplace<long unsigned int, long unsigned int> (robin_map.h:339)
+|                             ->79.99% (294,912B) 0x4003A1C: void run<tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> > >(unsigned long) (massif_benchmark.cpp:36)
+|                               ->79.99% (294,912B) 0x40025BC: main (massif_benchmark.cpp:66)
+|                                 
+->20.00% (73,728B) 0x492438E: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33)
+  ->20.00% (73,728B) 0x400C71E: call_init.part.0 (dl-init.c:74)
+    ->20.00% (73,728B) 0x400C823: call_init (dl-init.c:120)
+      ->20.00% (73,728B) 0x400C823: _dl_init (dl-init.c:121)
+        ->20.00% (73,728B) 0x402658F: ??? (in /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2)
+          ->20.00% (73,728B) 0x2: ???
+            ->20.00% (73,728B) 0x1FFEFFFB8E: ???
+              ->20.00% (73,728B) 0x1FFEFFFBAC: ???
+                ->20.00% (73,728B) 0x1FFEFFFBB6: ???
+                  
+--------------------------------------------------------------------------------
+  n        time(B)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 36        663,664          270,352          270,336            16            0
+ 37      1,056,888          663,576          663,552            24            0
+ 38      1,056,888          663,576          663,552            24            0
+100.00% (663,552B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->88.89% (589,824B) 0x4002B12: allocate (new_allocator.h:151)
+| ->88.89% (589,824B) 0x4002B12: allocate (alloc_traits.h:482)
+|   ->88.89% (589,824B) 0x4002B12: _M_allocate (stl_vector.h:381)
+|     ->88.89% (589,824B) 0x4002B12: _M_allocate (stl_vector.h:378)
+|       ->88.89% (589,824B) 0x4002B12: _M_create_storage (stl_vector.h:398)
+|         ->88.89% (589,824B) 0x4002B12: _Vector_base (stl_vector.h:335)
+|           ->88.89% (589,824B) 0x4002B12: vector (stl_vector.h:557)
+|             ->88.89% (589,824B) 0x4002B12: tsl::detail_robin_hash::robin_hash<std::pair<unsigned long, unsigned long>, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::KeySelect, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::ValueSelect, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::robin_hash(unsigned long, std::hash<unsigned long> const&, std::equal_to<unsigned long> const&, std::allocator<std::pair<unsigned long, unsigned long> > const&, float, float) (robin_hash.h:537)
+|               ->88.89% (589,824B) 0x4003431: tsl::detail_robin_hash::robin_hash<std::pair<unsigned long, unsigned long>, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::KeySelect, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::ValueSelect, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::rehash_impl(unsigned long) (robin_hash.h:1315)
+|                 ->88.89% (589,824B) 0x4003A1C: rehash_on_extreme_load (robin_hash.h:1384)
+|                   ->88.89% (589,824B) 0x4003A1C: insert_impl_with_hash<long unsigned int, std::pair<long unsigned int, long unsigned int> > (robin_hash.h:1231)
+|                     ->88.89% (589,824B) 0x4003A1C: insert_impl<long unsigned int, std::pair<long unsigned int, long unsigned int> > (robin_hash.h:1207)
+|                       ->88.89% (589,824B) 0x4003A1C: insert<std::pair<long unsigned int, long unsigned int> > (robin_hash.h:686)
+|                         ->88.89% (589,824B) 0x4003A1C: emplace<long unsigned int, long unsigned int> (robin_hash.h:772)
+|                           ->88.89% (589,824B) 0x4003A1C: emplace<long unsigned int, long unsigned int> (robin_map.h:339)
+|                             ->88.89% (589,824B) 0x4003A1C: void run<tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> > >(unsigned long) (massif_benchmark.cpp:36)
+|                               ->88.89% (589,824B) 0x40025BC: main (massif_benchmark.cpp:66)
+|                                 
+->11.11% (73,728B) 0x492438E: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33)
+  ->11.11% (73,728B) 0x400C71E: call_init.part.0 (dl-init.c:74)
+    ->11.11% (73,728B) 0x400C823: call_init (dl-init.c:120)
+      ->11.11% (73,728B) 0x400C823: _dl_init (dl-init.c:121)
+        ->11.11% (73,728B) 0x402658F: ??? (in /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2)
+          ->11.11% (73,728B) 0x2: ???
+            ->11.11% (73,728B) 0x1FFEFFFB8E: ???
+              ->11.11% (73,728B) 0x1FFEFFFBAC: ???
+                ->11.11% (73,728B) 0x1FFEFFFBB6: ???
+                  
+--------------------------------------------------------------------------------
+  n        time(B)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 39      1,253,504          466,960          466,944            16            0
+ 40      2,039,944        1,253,400        1,253,376            24            0
+ 41      2,039,944        1,253,400        1,253,376            24            0
+100.00% (1,253,376B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->94.12% (1,179,648B) 0x4002B12: allocate (new_allocator.h:151)
+| ->94.12% (1,179,648B) 0x4002B12: allocate (alloc_traits.h:482)
+|   ->94.12% (1,179,648B) 0x4002B12: _M_allocate (stl_vector.h:381)
+|     ->94.12% (1,179,648B) 0x4002B12: _M_allocate (stl_vector.h:378)
+|       ->94.12% (1,179,648B) 0x4002B12: _M_create_storage (stl_vector.h:398)
+|         ->94.12% (1,179,648B) 0x4002B12: _Vector_base (stl_vector.h:335)
+|           ->94.12% (1,179,648B) 0x4002B12: vector (stl_vector.h:557)
+|             ->94.12% (1,179,648B) 0x4002B12: tsl::detail_robin_hash::robin_hash<std::pair<unsigned long, unsigned long>, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::KeySelect, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::ValueSelect, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::robin_hash(unsigned long, std::hash<unsigned long> const&, std::equal_to<unsigned long> const&, std::allocator<std::pair<unsigned long, unsigned long> > const&, float, float) (robin_hash.h:537)
+|               ->94.12% (1,179,648B) 0x4003431: tsl::detail_robin_hash::robin_hash<std::pair<unsigned long, unsigned long>, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::KeySelect, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::ValueSelect, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::rehash_impl(unsigned long) (robin_hash.h:1315)
+|                 ->94.12% (1,179,648B) 0x4003A1C: rehash_on_extreme_load (robin_hash.h:1384)
+|                   ->94.12% (1,179,648B) 0x4003A1C: insert_impl_with_hash<long unsigned int, std::pair<long unsigned int, long unsigned int> > (robin_hash.h:1231)
+|                     ->94.12% (1,179,648B) 0x4003A1C: insert_impl<long unsigned int, std::pair<long unsigned int, long unsigned int> > (robin_hash.h:1207)
+|                       ->94.12% (1,179,648B) 0x4003A1C: insert<std::pair<long unsigned int, long unsigned int> > (robin_hash.h:686)
+|                         ->94.12% (1,179,648B) 0x4003A1C: emplace<long unsigned int, long unsigned int> (robin_hash.h:772)
+|                           ->94.12% (1,179,648B) 0x4003A1C: emplace<long unsigned int, long unsigned int> (robin_map.h:339)
+|                             ->94.12% (1,179,648B) 0x4003A1C: void run<tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> > >(unsigned long) (massif_benchmark.cpp:36)
+|                               ->94.12% (1,179,648B) 0x40025BC: main (massif_benchmark.cpp:66)
+|                                 
+->05.88% (73,728B) 0x492438E: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33)
+  ->05.88% (73,728B) 0x400C71E: call_init.part.0 (dl-init.c:74)
+    ->05.88% (73,728B) 0x400C823: call_init (dl-init.c:120)
+      ->05.88% (73,728B) 0x400C823: _dl_init (dl-init.c:121)
+        ->05.88% (73,728B) 0x402658F: ??? (in /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2)
+          ->05.88% (73,728B) 0x2: ???
+            ->05.88% (73,728B) 0x1FFEFFFB8E: ???
+              ->05.88% (73,728B) 0x1FFEFFFBAC: ???
+                ->05.88% (73,728B) 0x1FFEFFFBB6: ???
+                  
+--------------------------------------------------------------------------------
+  n        time(B)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 42      2,433,168          860,176          860,160            16            0
+ 43      4,006,040        2,433,048        2,433,024            24            0
+ 44      4,006,040        2,433,048        2,433,024            24            0
+100.00% (2,433,024B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->96.97% (2,359,296B) 0x4002B12: allocate (new_allocator.h:151)
+| ->96.97% (2,359,296B) 0x4002B12: allocate (alloc_traits.h:482)
+|   ->96.97% (2,359,296B) 0x4002B12: _M_allocate (stl_vector.h:381)
+|     ->96.97% (2,359,296B) 0x4002B12: _M_allocate (stl_vector.h:378)
+|       ->96.97% (2,359,296B) 0x4002B12: _M_create_storage (stl_vector.h:398)
+|         ->96.97% (2,359,296B) 0x4002B12: _Vector_base (stl_vector.h:335)
+|           ->96.97% (2,359,296B) 0x4002B12: vector (stl_vector.h:557)
+|             ->96.97% (2,359,296B) 0x4002B12: tsl::detail_robin_hash::robin_hash<std::pair<unsigned long, unsigned long>, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::KeySelect, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::ValueSelect, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::robin_hash(unsigned long, std::hash<unsigned long> const&, std::equal_to<unsigned long> const&, std::allocator<std::pair<unsigned long, unsigned long> > const&, float, float) (robin_hash.h:537)
+|               ->96.97% (2,359,296B) 0x4003431: tsl::detail_robin_hash::robin_hash<std::pair<unsigned long, unsigned long>, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::KeySelect, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::ValueSelect, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::rehash_impl(unsigned long) (robin_hash.h:1315)
+|                 ->96.97% (2,359,296B) 0x4003A1C: rehash_on_extreme_load (robin_hash.h:1384)
+|                   ->96.97% (2,359,296B) 0x4003A1C: insert_impl_with_hash<long unsigned int, std::pair<long unsigned int, long unsigned int> > (robin_hash.h:1231)
+|                     ->96.97% (2,359,296B) 0x4003A1C: insert_impl<long unsigned int, std::pair<long unsigned int, long unsigned int> > (robin_hash.h:1207)
+|                       ->96.97% (2,359,296B) 0x4003A1C: insert<std::pair<long unsigned int, long unsigned int> > (robin_hash.h:686)
+|                         ->96.97% (2,359,296B) 0x4003A1C: emplace<long unsigned int, long unsigned int> (robin_hash.h:772)
+|                           ->96.97% (2,359,296B) 0x4003A1C: emplace<long unsigned int, long unsigned int> (robin_map.h:339)
+|                             ->96.97% (2,359,296B) 0x4003A1C: void run<tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> > >(unsigned long) (massif_benchmark.cpp:36)
+|                               ->96.97% (2,359,296B) 0x40025BC: main (massif_benchmark.cpp:66)
+|                                 
+->03.03% (73,728B) 0x492438E: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33)
+  ->03.03% (73,728B) 0x400C71E: call_init.part.0 (dl-init.c:74)
+    ->03.03% (73,728B) 0x400C823: call_init (dl-init.c:120)
+      ->03.03% (73,728B) 0x400C823: _dl_init (dl-init.c:121)
+        ->03.03% (73,728B) 0x402658F: ??? (in /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2)
+          ->03.03% (73,728B) 0x2: ???
+            ->03.03% (73,728B) 0x1FFEFFFB8E: ???
+              ->03.03% (73,728B) 0x1FFEFFFBAC: ???
+                ->03.03% (73,728B) 0x1FFEFFFBB6: ???
+                  
+--------------------------------------------------------------------------------
+  n        time(B)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 45      4,792,480        1,646,608        1,646,592            16            0
+ 46      7,938,216        4,792,344        4,792,320            24            0
+ 47      7,938,216        4,792,344        4,792,320            24            0
+100.00% (4,792,320B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->98.46% (4,718,592B) 0x4002B12: allocate (new_allocator.h:151)
+| ->98.46% (4,718,592B) 0x4002B12: allocate (alloc_traits.h:482)
+|   ->98.46% (4,718,592B) 0x4002B12: _M_allocate (stl_vector.h:381)
+|     ->98.46% (4,718,592B) 0x4002B12: _M_allocate (stl_vector.h:378)
+|       ->98.46% (4,718,592B) 0x4002B12: _M_create_storage (stl_vector.h:398)
+|         ->98.46% (4,718,592B) 0x4002B12: _Vector_base (stl_vector.h:335)
+|           ->98.46% (4,718,592B) 0x4002B12: vector (stl_vector.h:557)
+|             ->98.46% (4,718,592B) 0x4002B12: tsl::detail_robin_hash::robin_hash<std::pair<unsigned long, unsigned long>, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::KeySelect, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::ValueSelect, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::robin_hash(unsigned long, std::hash<unsigned long> const&, std::equal_to<unsigned long> const&, std::allocator<std::pair<unsigned long, unsigned long> > const&, float, float) (robin_hash.h:537)
+|               ->98.46% (4,718,592B) 0x4003431: tsl::detail_robin_hash::robin_hash<std::pair<unsigned long, unsigned long>, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::KeySelect, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::ValueSelect, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::rehash_impl(unsigned long) (robin_hash.h:1315)
+|                 ->98.46% (4,718,592B) 0x4003A1C: rehash_on_extreme_load (robin_hash.h:1384)
+|                   ->98.46% (4,718,592B) 0x4003A1C: insert_impl_with_hash<long unsigned int, std::pair<long unsigned int, long unsigned int> > (robin_hash.h:1231)
+|                     ->98.46% (4,718,592B) 0x4003A1C: insert_impl<long unsigned int, std::pair<long unsigned int, long unsigned int> > (robin_hash.h:1207)
+|                       ->98.46% (4,718,592B) 0x4003A1C: insert<std::pair<long unsigned int, long unsigned int> > (robin_hash.h:686)
+|                         ->98.46% (4,718,592B) 0x4003A1C: emplace<long unsigned int, long unsigned int> (robin_hash.h:772)
+|                           ->98.46% (4,718,592B) 0x4003A1C: emplace<long unsigned int, long unsigned int> (robin_map.h:339)
+|                             ->98.46% (4,718,592B) 0x4003A1C: void run<tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> > >(unsigned long) (massif_benchmark.cpp:36)
+|                               ->98.46% (4,718,592B) 0x40025BC: main (massif_benchmark.cpp:66)
+|                                 
+->01.54% (73,728B) 0x492438E: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33)
+  ->01.54% (73,728B) 0x400C71E: call_init.part.0 (dl-init.c:74)
+    ->01.54% (73,728B) 0x400C823: call_init (dl-init.c:120)
+      ->01.54% (73,728B) 0x400C823: _dl_init (dl-init.c:121)
+        ->01.54% (73,728B) 0x402658F: ??? (in /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2)
+          ->01.54% (73,728B) 0x2: ???
+            ->01.54% (73,728B) 0x1FFEFFFB8E: ???
+              ->01.54% (73,728B) 0x1FFEFFFBAC: ???
+                ->01.54% (73,728B) 0x1FFEFFFBB6: ???
+                  
+--------------------------------------------------------------------------------
+  n        time(B)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 48      9,511,088        3,219,472        3,219,456            16            0
+ 49     15,806,584        9,514,968        9,510,912         4,056            0
+ 50     15,806,584        9,514,968        9,510,912         4,056            0
+99.96% (9,510,912B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->99.18% (9,437,184B) 0x4002B12: allocate (new_allocator.h:151)
+| ->99.18% (9,437,184B) 0x4002B12: allocate (alloc_traits.h:482)
+|   ->99.18% (9,437,184B) 0x4002B12: _M_allocate (stl_vector.h:381)
+|     ->99.18% (9,437,184B) 0x4002B12: _M_allocate (stl_vector.h:378)
+|       ->99.18% (9,437,184B) 0x4002B12: _M_create_storage (stl_vector.h:398)
+|         ->99.18% (9,437,184B) 0x4002B12: _Vector_base (stl_vector.h:335)
+|           ->99.18% (9,437,184B) 0x4002B12: vector (stl_vector.h:557)
+|             ->99.18% (9,437,184B) 0x4002B12: tsl::detail_robin_hash::robin_hash<std::pair<unsigned long, unsigned long>, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::KeySelect, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::ValueSelect, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::robin_hash(unsigned long, std::hash<unsigned long> const&, std::equal_to<unsigned long> const&, std::allocator<std::pair<unsigned long, unsigned long> > const&, float, float) (robin_hash.h:537)
+|               ->99.18% (9,437,184B) 0x4003431: tsl::detail_robin_hash::robin_hash<std::pair<unsigned long, unsigned long>, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::KeySelect, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::ValueSelect, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::rehash_impl(unsigned long) (robin_hash.h:1315)
+|                 ->99.18% (9,437,184B) 0x4003A1C: rehash_on_extreme_load (robin_hash.h:1384)
+|                   ->99.18% (9,437,184B) 0x4003A1C: insert_impl_with_hash<long unsigned int, std::pair<long unsigned int, long unsigned int> > (robin_hash.h:1231)
+|                     ->99.18% (9,437,184B) 0x4003A1C: insert_impl<long unsigned int, std::pair<long unsigned int, long unsigned int> > (robin_hash.h:1207)
+|                       ->99.18% (9,437,184B) 0x4003A1C: insert<std::pair<long unsigned int, long unsigned int> > (robin_hash.h:686)
+|                         ->99.18% (9,437,184B) 0x4003A1C: emplace<long unsigned int, long unsigned int> (robin_hash.h:772)
+|                           ->99.18% (9,437,184B) 0x4003A1C: emplace<long unsigned int, long unsigned int> (robin_map.h:339)
+|                             ->99.18% (9,437,184B) 0x4003A1C: void run<tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> > >(unsigned long) (massif_benchmark.cpp:36)
+|                               ->99.18% (9,437,184B) 0x40025BC: main (massif_benchmark.cpp:66)
+|                                 
+->00.77% (73,728B) in 1+ places, all below ms_print's threshold (01.00%)
+
+--------------------------------------------------------------------------------
+  n        time(B)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 51     18,952,320        6,369,232        6,365,184         4,048            0
+ 52     31,539,272       18,956,184       18,948,096         8,088            0
+ 53     31,539,272       18,956,184       18,948,096         8,088            0
+99.96% (18,948,096B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->99.57% (18,874,368B) 0x4002B12: allocate (new_allocator.h:151)
+| ->99.57% (18,874,368B) 0x4002B12: allocate (alloc_traits.h:482)
+|   ->99.57% (18,874,368B) 0x4002B12: _M_allocate (stl_vector.h:381)
+|     ->99.57% (18,874,368B) 0x4002B12: _M_allocate (stl_vector.h:378)
+|       ->99.57% (18,874,368B) 0x4002B12: _M_create_storage (stl_vector.h:398)
+|         ->99.57% (18,874,368B) 0x4002B12: _Vector_base (stl_vector.h:335)
+|           ->99.57% (18,874,368B) 0x4002B12: vector (stl_vector.h:557)
+|             ->99.57% (18,874,368B) 0x4002B12: tsl::detail_robin_hash::robin_hash<std::pair<unsigned long, unsigned long>, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::KeySelect, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::ValueSelect, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::robin_hash(unsigned long, std::hash<unsigned long> const&, std::equal_to<unsigned long> const&, std::allocator<std::pair<unsigned long, unsigned long> > const&, float, float) (robin_hash.h:537)
+|               ->99.57% (18,874,368B) 0x4003431: tsl::detail_robin_hash::robin_hash<std::pair<unsigned long, unsigned long>, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::KeySelect, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::ValueSelect, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::rehash_impl(unsigned long) (robin_hash.h:1315)
+|                 ->99.57% (18,874,368B) 0x4003A1C: rehash_on_extreme_load (robin_hash.h:1384)
+|                   ->99.57% (18,874,368B) 0x4003A1C: insert_impl_with_hash<long unsigned int, std::pair<long unsigned int, long unsigned int> > (robin_hash.h:1231)
+|                     ->99.57% (18,874,368B) 0x4003A1C: insert_impl<long unsigned int, std::pair<long unsigned int, long unsigned int> > (robin_hash.h:1207)
+|                       ->99.57% (18,874,368B) 0x4003A1C: insert<std::pair<long unsigned int, long unsigned int> > (robin_hash.h:686)
+|                         ->99.57% (18,874,368B) 0x4003A1C: emplace<long unsigned int, long unsigned int> (robin_hash.h:772)
+|                           ->99.57% (18,874,368B) 0x4003A1C: emplace<long unsigned int, long unsigned int> (robin_map.h:339)
+|                             ->99.57% (18,874,368B) 0x4003A1C: void run<tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> > >(unsigned long) (massif_benchmark.cpp:36)
+|                               ->99.57% (18,874,368B) 0x40025BC: main (massif_benchmark.cpp:66)
+|                                 
+->00.39% (73,728B) in 1+ places, all below ms_print's threshold (01.00%)
+
+--------------------------------------------------------------------------------
+  n        time(B)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 54     37,834,768       12,660,688       12,656,640         4,048            0
+ 55     63,004,632       37,830,552       37,822,464         8,088            0
+ 56     63,004,632       37,830,552       37,822,464         8,088            0
+99.98% (37,822,464B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->99.78% (37,748,736B) 0x4002B12: allocate (new_allocator.h:151)
+| ->99.78% (37,748,736B) 0x4002B12: allocate (alloc_traits.h:482)
+|   ->99.78% (37,748,736B) 0x4002B12: _M_allocate (stl_vector.h:381)
+|     ->99.78% (37,748,736B) 0x4002B12: _M_allocate (stl_vector.h:378)
+|       ->99.78% (37,748,736B) 0x4002B12: _M_create_storage (stl_vector.h:398)
+|         ->99.78% (37,748,736B) 0x4002B12: _Vector_base (stl_vector.h:335)
+|           ->99.78% (37,748,736B) 0x4002B12: vector (stl_vector.h:557)
+|             ->99.78% (37,748,736B) 0x4002B12: tsl::detail_robin_hash::robin_hash<std::pair<unsigned long, unsigned long>, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::KeySelect, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::ValueSelect, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::robin_hash(unsigned long, std::hash<unsigned long> const&, std::equal_to<unsigned long> const&, std::allocator<std::pair<unsigned long, unsigned long> > const&, float, float) (robin_hash.h:537)
+|               ->99.78% (37,748,736B) 0x4003431: tsl::detail_robin_hash::robin_hash<std::pair<unsigned long, unsigned long>, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::KeySelect, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::ValueSelect, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::rehash_impl(unsigned long) (robin_hash.h:1315)
+|                 ->99.78% (37,748,736B) 0x4003A1C: rehash_on_extreme_load (robin_hash.h:1384)
+|                   ->99.78% (37,748,736B) 0x4003A1C: insert_impl_with_hash<long unsigned int, std::pair<long unsigned int, long unsigned int> > (robin_hash.h:1231)
+|                     ->99.78% (37,748,736B) 0x4003A1C: insert_impl<long unsigned int, std::pair<long unsigned int, long unsigned int> > (robin_hash.h:1207)
+|                       ->99.78% (37,748,736B) 0x4003A1C: insert<std::pair<long unsigned int, long unsigned int> > (robin_hash.h:686)
+|                         ->99.78% (37,748,736B) 0x4003A1C: emplace<long unsigned int, long unsigned int> (robin_hash.h:772)
+|                           ->99.78% (37,748,736B) 0x4003A1C: emplace<long unsigned int, long unsigned int> (robin_map.h:339)
+|                             ->99.78% (37,748,736B) 0x4003A1C: void run<tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> > >(unsigned long) (massif_benchmark.cpp:36)
+|                               ->99.78% (37,748,736B) 0x40025BC: main (massif_benchmark.cpp:66)
+|                                 
+->00.19% (73,728B) in 1+ places, all below ms_print's threshold (01.00%)
+
+--------------------------------------------------------------------------------
+  n        time(B)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 57     75,591,584       25,243,600       25,239,552         4,048            0
+ 58    125,927,272       75,579,288       75,571,200         8,088            0
+ 59    125,927,272       75,579,288       75,571,200         8,088            0
+99.99% (75,571,200B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->99.89% (75,497,472B) 0x4002B12: allocate (new_allocator.h:151)
+| ->99.89% (75,497,472B) 0x4002B12: allocate (alloc_traits.h:482)
+|   ->99.89% (75,497,472B) 0x4002B12: _M_allocate (stl_vector.h:381)
+|     ->99.89% (75,497,472B) 0x4002B12: _M_allocate (stl_vector.h:378)
+|       ->99.89% (75,497,472B) 0x4002B12: _M_create_storage (stl_vector.h:398)
+|         ->99.89% (75,497,472B) 0x4002B12: _Vector_base (stl_vector.h:335)
+|           ->99.89% (75,497,472B) 0x4002B12: vector (stl_vector.h:557)
+|             ->99.89% (75,497,472B) 0x4002B12: tsl::detail_robin_hash::robin_hash<std::pair<unsigned long, unsigned long>, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::KeySelect, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::ValueSelect, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::robin_hash(unsigned long, std::hash<unsigned long> const&, std::equal_to<unsigned long> const&, std::allocator<std::pair<unsigned long, unsigned long> > const&, float, float) (robin_hash.h:537)
+|               ->99.89% (75,497,472B) 0x4003431: tsl::detail_robin_hash::robin_hash<std::pair<unsigned long, unsigned long>, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::KeySelect, tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::ValueSelect, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> >::rehash_impl(unsigned long) (robin_hash.h:1315)
+|                 ->99.89% (75,497,472B) 0x4003A1C: rehash_on_extreme_load (robin_hash.h:1384)
+|                   ->99.89% (75,497,472B) 0x4003A1C: insert_impl_with_hash<long unsigned int, std::pair<long unsigned int, long unsigned int> > (robin_hash.h:1231)
+|                     ->99.89% (75,497,472B) 0x4003A1C: insert_impl<long unsigned int, std::pair<long unsigned int, long unsigned int> > (robin_hash.h:1207)
+|                       ->99.89% (75,497,472B) 0x4003A1C: insert<std::pair<long unsigned int, long unsigned int> > (robin_hash.h:686)
+|                         ->99.89% (75,497,472B) 0x4003A1C: emplace<long unsigned int, long unsigned int> (robin_hash.h:772)
+|                           ->99.89% (75,497,472B) 0x4003A1C: emplace<long unsigned int, long unsigned int> (robin_map.h:339)
+|                             ->99.89% (75,497,472B) 0x4003A1C: void run<tsl::robin_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> >, false, tsl::rh::power_of_two_growth_policy<2ul> > >(unsigned long) (massif_benchmark.cpp:36)
+|                               ->99.89% (75,497,472B) 0x40025BC: main (massif_benchmark.cpp:66)
+|                                 
+->00.10% (73,728B) in 1+ places, all below ms_print's threshold (01.00%)
+
+--------------------------------------------------------------------------------
+  n        time(B)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 60    151,097,136       50,409,424       50,405,376         4,048            0
+ 61    151,101,240       50,413,528       50,409,472         4,056            0
+ 62    201,436,928           77,840           77,824            16            0
+ 63    201,510,664            4,104            4,096             8            0
+ 64    201,514,768                0                0             0            0

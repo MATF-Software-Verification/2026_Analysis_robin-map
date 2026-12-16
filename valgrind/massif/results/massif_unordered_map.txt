@@ -1,0 +1,228 @@
+--------------------------------------------------------------------------------
+Command:            build/massif/massif_benchmark unordered_map 1000000
+Massif arguments:   --time-unit=B --massif-out-file=valgrind/massif/results/massif.out.unordered_map
+ms_print arguments: valgrind/massif/results/massif.out.unordered_map
+--------------------------------------------------------------------------------
+
+
+    MB
+49.26^                                          #                             
+     |                                         :#:                            
+     |                                       :::#:::                          
+     |                                @@@   ::::#::::                         
+     |                                @    :::::#::::::                       
+     |                                @  :::::::#::::: :                      
+     |                                @  : :::::#::::: :::                    
+     |                         :::::::@  : :::::#::::: ::::                   
+     |                        ::      @  : :::::#::::: ::::::                 
+     |                       :::      @  : :::::#::::: ::::: :                
+     |                     :::::      @  : :::::#::::: ::::: :::              
+     |                    ::::::      @  : :::::#::::: ::::: :: :             
+     |                @  :::::::      @  : :::::#::::: ::::: :: :::           
+     |                @:::::::::      @  : :::::#::::: ::::: :: :: ::         
+     |            ::::@: :::::::      @  : :::::#::::: ::::: :: :: : :        
+     |           ::   @: :::::::      @  : :::::#::::: ::::: :: :: : :        
+     |       ::::::   @: :::::::      @  : :::::#::::: ::::: :: :: : ::@::::: 
+     |      :: ::::   @: :::::::      @  : :::::#::::: ::::: :: :: : ::@      
+     |   ::::: ::::   @: :::::::      @  : :::::#::::: ::::: :: :: : ::@      
+     |  :: ::: ::::   @: :::::::      @  : :::::#::::: ::::: :: :: : ::@      
+   0 +----------------------------------------------------------------------->MB
+     0                                                                   120.0
+
+Number of snapshots: 56
+ Detailed snapshots: [12, 13, 23, 30 (peak), 51]
+
+--------------------------------------------------------------------------------
+  n        time(B)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+  0              0                0                0             0            0
+  1      2,741,968        2,091,936        1,419,128       672,808            0
+  2      4,410,872        3,088,120        2,155,024       933,096            0
+  3      6,871,112        5,548,360        4,184,544     1,363,816            0
+  4      8,880,112        6,193,664        4,298,984     1,894,680            0
+  5     11,061,152        8,374,704        5,607,608     2,767,096            0
+  6     13,869,656       11,183,208        8,416,096     2,767,112            0
+  7     16,569,976       11,116,568        7,822,736     3,293,832            0
+  8     17,962,008       12,508,600        8,657,936     3,850,664            0
+  9     19,446,008       13,992,600        9,548,336     4,444,264            0
+ 10     21,178,008       15,724,600       10,587,536     5,137,064            0
+ 11     22,378,288       16,924,880       11,307,704     5,617,176            0
+ 12     28,083,960       22,630,552       17,009,280     5,621,272            0
+75.16% (17,009,280B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->37.60% (8,510,064B) 0x4002D8D: allocate (new_allocator.h:151)
+| ->37.60% (8,510,064B) 0x4002D8D: allocate (alloc_traits.h:482)
+|   ->37.60% (8,510,064B) 0x4002D8D: _M_allocate_buckets (hashtable_policy.h:2044)
+|     ->37.60% (8,510,064B) 0x4002D8D: _M_allocate_buckets (hashtable.h:442)
+|       ->37.60% (8,510,064B) 0x4002D8D: _M_rehash_aux (hashtable.h:2586)
+|         ->37.60% (8,510,064B) 0x4002D8D: std::_Hashtable<unsigned long, std::pair<unsigned long const, unsigned long>, std::allocator<std::pair<unsigned long const, unsigned long> >, std::__detail::_Select1st, std::equal_to<unsigned long>, std::hash<unsigned long>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, false, true> >::_M_rehash(unsigned long, unsigned long const&) (hashtable.h:2565)
+|           ->37.60% (8,510,064B) 0x400329B: _M_insert_unique_node (hashtable.h:2179)
+|             ->37.60% (8,510,064B) 0x400329B: _M_emplace<long unsigned int, long unsigned int> (hashtable.h:2105)
+|               ->37.60% (8,510,064B) 0x400329B: emplace<long unsigned int, long unsigned int> (hashtable.h:961)
+|                 ->37.60% (8,510,064B) 0x400329B: emplace<long unsigned int, long unsigned int> (unordered_map.h:396)
+|                   ->37.60% (8,510,064B) 0x400329B: void run<std::unordered_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long const, unsigned long> > > >(unsigned long) (massif_benchmark.cpp:36)
+|                     ->37.60% (8,510,064B) 0x400250E: main (massif_benchmark.cpp:68)
+|                       
+->37.23% (8,425,488B) 0x4002F94: allocate (new_allocator.h:151)
+| ->37.23% (8,425,488B) 0x4002F94: allocate (alloc_traits.h:482)
+|   ->37.23% (8,425,488B) 0x4002F94: _M_allocate_node<long unsigned int, long unsigned int> (hashtable_policy.h:1990)
+|     ->37.23% (8,425,488B) 0x4002F94: _Scoped_node<long unsigned int, long unsigned int> (hashtable.h:307)
+|       ->37.23% (8,425,488B) 0x4002F94: _M_emplace<long unsigned int, long unsigned int> (hashtable.h:2087)
+|         ->37.23% (8,425,488B) 0x4002F94: emplace<long unsigned int, long unsigned int> (hashtable.h:961)
+|           ->37.23% (8,425,488B) 0x4002F94: emplace<long unsigned int, long unsigned int> (unordered_map.h:396)
+|             ->37.23% (8,425,488B) 0x4002F94: void run<std::unordered_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long const, unsigned long> > > >(unsigned long) (massif_benchmark.cpp:36)
+|               ->37.23% (8,425,488B) 0x400250E: main (massif_benchmark.cpp:68)
+|                 
+->00.33% (73,728B) in 1+ places, all below ms_print's threshold (01.00%)
+
+--------------------------------------------------------------------------------
+  n        time(B)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 13     28,083,960       22,630,552       17,009,280     5,621,272            0
+75.16% (17,009,280B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->37.60% (8,510,064B) 0x4002D8D: allocate (new_allocator.h:151)
+| ->37.60% (8,510,064B) 0x4002D8D: allocate (alloc_traits.h:482)
+|   ->37.60% (8,510,064B) 0x4002D8D: _M_allocate_buckets (hashtable_policy.h:2044)
+|     ->37.60% (8,510,064B) 0x4002D8D: _M_allocate_buckets (hashtable.h:442)
+|       ->37.60% (8,510,064B) 0x4002D8D: _M_rehash_aux (hashtable.h:2586)
+|         ->37.60% (8,510,064B) 0x4002D8D: std::_Hashtable<unsigned long, std::pair<unsigned long const, unsigned long>, std::allocator<std::pair<unsigned long const, unsigned long> >, std::__detail::_Select1st, std::equal_to<unsigned long>, std::hash<unsigned long>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, false, true> >::_M_rehash(unsigned long, unsigned long const&) (hashtable.h:2565)
+|           ->37.60% (8,510,064B) 0x400329B: _M_insert_unique_node (hashtable.h:2179)
+|             ->37.60% (8,510,064B) 0x400329B: _M_emplace<long unsigned int, long unsigned int> (hashtable.h:2105)
+|               ->37.60% (8,510,064B) 0x400329B: emplace<long unsigned int, long unsigned int> (hashtable.h:961)
+|                 ->37.60% (8,510,064B) 0x400329B: emplace<long unsigned int, long unsigned int> (unordered_map.h:396)
+|                   ->37.60% (8,510,064B) 0x400329B: void run<std::unordered_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long const, unsigned long> > > >(unsigned long) (massif_benchmark.cpp:36)
+|                     ->37.60% (8,510,064B) 0x400250E: main (massif_benchmark.cpp:68)
+|                       
+->37.23% (8,425,488B) 0x4002F94: allocate (new_allocator.h:151)
+| ->37.23% (8,425,488B) 0x4002F94: allocate (alloc_traits.h:482)
+|   ->37.23% (8,425,488B) 0x4002F94: _M_allocate_node<long unsigned int, long unsigned int> (hashtable_policy.h:1990)
+|     ->37.23% (8,425,488B) 0x4002F94: _Scoped_node<long unsigned int, long unsigned int> (hashtable.h:307)
+|       ->37.23% (8,425,488B) 0x4002F94: _M_emplace<long unsigned int, long unsigned int> (hashtable.h:2087)
+|         ->37.23% (8,425,488B) 0x4002F94: emplace<long unsigned int, long unsigned int> (hashtable.h:961)
+|           ->37.23% (8,425,488B) 0x4002F94: emplace<long unsigned int, long unsigned int> (unordered_map.h:396)
+|             ->37.23% (8,425,488B) 0x4002F94: void run<std::unordered_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long const, unsigned long> > > >(unsigned long) (massif_benchmark.cpp:36)
+|               ->37.23% (8,425,488B) 0x400250E: main (massif_benchmark.cpp:68)
+|                 
+->00.33% (73,728B) in 1+ places, all below ms_print's threshold (01.00%)
+
+--------------------------------------------------------------------------------
+  n        time(B)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 14     30,892,464       19,822,048       14,200,792     5,621,256            0
+ 15     33,534,064       22,463,648       15,785,752     6,677,896            0
+ 16     36,314,080       25,243,664       17,453,752     7,789,912            0
+ 17     37,762,080       26,691,664       18,322,552     8,369,112            0
+ 18     39,250,080       28,179,664       19,215,352     8,964,312            0
+ 19     40,914,080       29,843,664       20,213,752     9,629,912            0
+ 20     42,806,080       31,735,664       21,348,952    10,386,712            0
+ 21     45,357,920       34,287,504       22,880,056    11,407,448            0
+ 22     56,937,256       45,866,840       34,457,280    11,409,560            0
+ 23     56,937,256       45,866,840       34,457,280    11,409,560            0
+75.12% (34,457,280B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->37.67% (17,278,800B) 0x4002D8D: allocate (new_allocator.h:151)
+| ->37.67% (17,278,800B) 0x4002D8D: allocate (alloc_traits.h:482)
+|   ->37.67% (17,278,800B) 0x4002D8D: _M_allocate_buckets (hashtable_policy.h:2044)
+|     ->37.67% (17,278,800B) 0x4002D8D: _M_allocate_buckets (hashtable.h:442)
+|       ->37.67% (17,278,800B) 0x4002D8D: _M_rehash_aux (hashtable.h:2586)
+|         ->37.67% (17,278,800B) 0x4002D8D: std::_Hashtable<unsigned long, std::pair<unsigned long const, unsigned long>, std::allocator<std::pair<unsigned long const, unsigned long> >, std::__detail::_Select1st, std::equal_to<unsigned long>, std::hash<unsigned long>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, false, true> >::_M_rehash(unsigned long, unsigned long const&) (hashtable.h:2565)
+|           ->37.67% (17,278,800B) 0x400329B: _M_insert_unique_node (hashtable.h:2179)
+|             ->37.67% (17,278,800B) 0x400329B: _M_emplace<long unsigned int, long unsigned int> (hashtable.h:2105)
+|               ->37.67% (17,278,800B) 0x400329B: emplace<long unsigned int, long unsigned int> (hashtable.h:961)
+|                 ->37.67% (17,278,800B) 0x400329B: emplace<long unsigned int, long unsigned int> (unordered_map.h:396)
+|                   ->37.67% (17,278,800B) 0x400329B: void run<std::unordered_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long const, unsigned long> > > >(unsigned long) (massif_benchmark.cpp:36)
+|                     ->37.67% (17,278,800B) 0x400250E: main (massif_benchmark.cpp:68)
+|                       
+->37.29% (17,104,752B) 0x4002F94: allocate (new_allocator.h:151)
+| ->37.29% (17,104,752B) 0x4002F94: allocate (alloc_traits.h:482)
+|   ->37.29% (17,104,752B) 0x4002F94: _M_allocate_node<long unsigned int, long unsigned int> (hashtable_policy.h:1990)
+|     ->37.29% (17,104,752B) 0x4002F94: _Scoped_node<long unsigned int, long unsigned int> (hashtable.h:307)
+|       ->37.29% (17,104,752B) 0x4002F94: _M_emplace<long unsigned int, long unsigned int> (hashtable.h:2087)
+|         ->37.29% (17,104,752B) 0x4002F94: emplace<long unsigned int, long unsigned int> (hashtable.h:961)
+|           ->37.29% (17,104,752B) 0x4002F94: emplace<long unsigned int, long unsigned int> (unordered_map.h:396)
+|             ->37.29% (17,104,752B) 0x4002F94: void run<std::unordered_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long const, unsigned long> > > >(unsigned long) (massif_benchmark.cpp:36)
+|               ->37.29% (17,104,752B) 0x400250E: main (massif_benchmark.cpp:68)
+|                 
+->00.16% (73,728B) in 1+ places, all below ms_print's threshold (01.00%)
+
+--------------------------------------------------------------------------------
+  n        time(B)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 24     62,642,928       40,161,168       28,755,704    11,405,464            0
+ 25     65,308,968       42,827,208       30,355,328    12,471,880            0
+ 26     68,048,968       45,567,208       31,999,328    13,567,880            0
+ 27     69,440,968       46,959,208       32,834,528    14,124,680            0
+ 28     70,860,968       48,379,208       33,686,528    14,692,680            0
+ 29     72,306,968       49,825,208       34,554,128    15,271,080            0
+ 30     74,135,008       51,653,248       35,650,952    16,002,296            0
+69.02% (35,650,952B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->46.46% (24,000,000B) 0x4002F94: allocate (new_allocator.h:151)
+| ->46.46% (24,000,000B) 0x4002F94: allocate (alloc_traits.h:482)
+|   ->46.46% (24,000,000B) 0x4002F94: _M_allocate_node<long unsigned int, long unsigned int> (hashtable_policy.h:1990)
+|     ->46.46% (24,000,000B) 0x4002F94: _Scoped_node<long unsigned int, long unsigned int> (hashtable.h:307)
+|       ->46.46% (24,000,000B) 0x4002F94: _M_emplace<long unsigned int, long unsigned int> (hashtable.h:2087)
+|         ->46.46% (24,000,000B) 0x4002F94: emplace<long unsigned int, long unsigned int> (hashtable.h:961)
+|           ->46.46% (24,000,000B) 0x4002F94: emplace<long unsigned int, long unsigned int> (unordered_map.h:396)
+|             ->46.46% (24,000,000B) 0x4002F94: void run<std::unordered_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long const, unsigned long> > > >(unsigned long) (massif_benchmark.cpp:36)
+|               ->46.46% (24,000,000B) 0x400250E: main (massif_benchmark.cpp:68)
+|                 
+->22.41% (11,577,224B) 0x4002D8D: allocate (new_allocator.h:151)
+| ->22.41% (11,577,224B) 0x4002D8D: allocate (alloc_traits.h:482)
+|   ->22.41% (11,577,224B) 0x4002D8D: _M_allocate_buckets (hashtable_policy.h:2044)
+|     ->22.41% (11,577,224B) 0x4002D8D: _M_allocate_buckets (hashtable.h:442)
+|       ->22.41% (11,577,224B) 0x4002D8D: _M_rehash_aux (hashtable.h:2586)
+|         ->22.41% (11,577,224B) 0x4002D8D: std::_Hashtable<unsigned long, std::pair<unsigned long const, unsigned long>, std::allocator<std::pair<unsigned long const, unsigned long> >, std::__detail::_Select1st, std::equal_to<unsigned long>, std::hash<unsigned long>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, false, true> >::_M_rehash(unsigned long, unsigned long const&) (hashtable.h:2565)
+|           ->22.41% (11,577,224B) 0x400329B: _M_insert_unique_node (hashtable.h:2179)
+|             ->22.41% (11,577,224B) 0x400329B: _M_emplace<long unsigned int, long unsigned int> (hashtable.h:2105)
+|               ->22.41% (11,577,224B) 0x400329B: emplace<long unsigned int, long unsigned int> (hashtable.h:961)
+|                 ->22.41% (11,577,224B) 0x400329B: emplace<long unsigned int, long unsigned int> (unordered_map.h:396)
+|                   ->22.41% (11,577,224B) 0x400329B: void run<std::unordered_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long const, unsigned long> > > >(unsigned long) (massif_benchmark.cpp:36)
+|                     ->22.41% (11,577,224B) 0x400250E: main (massif_benchmark.cpp:68)
+|                       
+->00.14% (73,728B) in 1+ places, all below ms_print's threshold (01.00%)
+
+--------------------------------------------------------------------------------
+  n        time(B)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 31     75,621,008       50,167,248       34,759,400    15,407,848            0
+ 32     77,155,024       48,633,232       33,839,000    14,794,232            0
+ 33     78,785,056       47,003,200       32,861,000    14,142,200            0
+ 34     80,447,056       45,341,200       31,863,800    13,477,400            0
+ 35     82,115,056       43,673,200       30,863,000    12,810,200            0
+ 36     83,845,088       41,943,168       29,825,000    12,118,168            0
+ 37     85,673,088       40,115,168       28,728,200    11,386,968            0
+ 38     87,563,088       38,225,168       27,594,200    10,630,968            0
+ 39     89,571,088       36,217,168       26,389,400     9,827,768            0
+ 40     91,751,104       34,037,152       25,081,400     8,955,752            0
+ 41     94,211,168       31,585,296       23,611,920     7,973,376            0
+ 42     96,761,168       29,035,296       22,081,920     6,953,376            0
+ 43     99,401,168       26,395,296       20,497,920     5,897,376            0
+ 44    102,067,168       23,729,296       18,898,320     4,830,976            0
+ 45    104,767,168       21,029,296       17,278,320     3,750,976            0
+ 46    107,505,168       18,291,296       15,635,520     2,655,776            0
+ 47    110,245,168       15,551,296       13,991,520     1,559,776            0
+ 48    113,025,168       12,771,296       12,323,520       447,776            0
+ 49    114,139,168       11,657,296       11,655,120         2,176            0
+ 50    114,139,208       11,657,256       11,655,096         2,160            0
+ 51    114,139,248       11,657,216       11,655,072         2,144            0
+99.98% (11,655,072B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->99.31% (11,577,224B) 0x4002D8D: allocate (new_allocator.h:151)
+| ->99.31% (11,577,224B) 0x4002D8D: allocate (alloc_traits.h:482)
+|   ->99.31% (11,577,224B) 0x4002D8D: _M_allocate_buckets (hashtable_policy.h:2044)
+|     ->99.31% (11,577,224B) 0x4002D8D: _M_allocate_buckets (hashtable.h:442)
+|       ->99.31% (11,577,224B) 0x4002D8D: _M_rehash_aux (hashtable.h:2586)
+|         ->99.31% (11,577,224B) 0x4002D8D: std::_Hashtable<unsigned long, std::pair<unsigned long const, unsigned long>, std::allocator<std::pair<unsigned long const, unsigned long> >, std::__detail::_Select1st, std::equal_to<unsigned long>, std::hash<unsigned long>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, false, true> >::_M_rehash(unsigned long, unsigned long const&) (hashtable.h:2565)
+|           ->99.31% (11,577,224B) 0x400329B: _M_insert_unique_node (hashtable.h:2179)
+|             ->99.31% (11,577,224B) 0x400329B: _M_emplace<long unsigned int, long unsigned int> (hashtable.h:2105)
+|               ->99.31% (11,577,224B) 0x400329B: emplace<long unsigned int, long unsigned int> (hashtable.h:961)
+|                 ->99.31% (11,577,224B) 0x400329B: emplace<long unsigned int, long unsigned int> (unordered_map.h:396)
+|                   ->99.31% (11,577,224B) 0x400329B: void run<std::unordered_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long const, unsigned long> > > >(unsigned long) (massif_benchmark.cpp:36)
+|                     ->99.31% (11,577,224B) 0x400250E: main (massif_benchmark.cpp:68)
+|                       
+->00.67% (77,848B) in 1+ places, all below ms_print's threshold (01.00%)
+
+--------------------------------------------------------------------------------
+  n        time(B)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 52    114,139,288       11,657,176       11,655,048         2,128            0
+ 53    125,718,624           77,840           77,824            16            0
+ 54    125,792,360            4,104            4,096             8            0
+ 55    125,796,464                0                0             0            0

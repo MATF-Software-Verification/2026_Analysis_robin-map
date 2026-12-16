@@ -1,0 +1,3 @@
+Elements inserted: 1000000
+Peak heap usage of tsl::robin_map:      72.1 MiB
+Peak heap usage of std::unordered_map:  49.3 MiB

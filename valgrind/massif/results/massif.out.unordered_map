@@ -1,0 +1,557 @@
+desc: --time-unit=B --massif-out-file=valgrind/massif/results/massif.out.unordered_map
+cmd: build/massif/massif_benchmark unordered_map 1000000
+time_unit: B
+#-----------
+snapshot=0
+#-----------
+time=0
+mem_heap_B=0
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=1
+#-----------
+time=2741968
+mem_heap_B=1419128
+mem_heap_extra_B=672808
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=2
+#-----------
+time=4410872
+mem_heap_B=2155024
+mem_heap_extra_B=933096
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=3
+#-----------
+time=6871112
+mem_heap_B=4184544
+mem_heap_extra_B=1363816
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=4
+#-----------
+time=8880112
+mem_heap_B=4298984
+mem_heap_extra_B=1894680
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=5
+#-----------
+time=11061152
+mem_heap_B=5607608
+mem_heap_extra_B=2767096
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=6
+#-----------
+time=13869656
+mem_heap_B=8416096
+mem_heap_extra_B=2767112
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=7
+#-----------
+time=16569976
+mem_heap_B=7822736
+mem_heap_extra_B=3293832
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=8
+#-----------
+time=17962008
+mem_heap_B=8657936
+mem_heap_extra_B=3850664
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=9
+#-----------
+time=19446008
+mem_heap_B=9548336
+mem_heap_extra_B=4444264
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=10
+#-----------
+time=21178008
+mem_heap_B=10587536
+mem_heap_extra_B=5137064
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=11
+#-----------
+time=22378288
+mem_heap_B=11307704
+mem_heap_extra_B=5617176
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=12
+#-----------
+time=28083960
+mem_heap_B=17009280
+mem_heap_extra_B=5621272
+mem_stacks_B=0
+heap_tree=detailed
+n3: 17009280 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 8510064 0x4002D8D: allocate (new_allocator.h:151)
+  n1: 8510064 0x4002D8D: allocate (alloc_traits.h:482)
+   n1: 8510064 0x4002D8D: _M_allocate_buckets (hashtable_policy.h:2044)
+    n1: 8510064 0x4002D8D: _M_allocate_buckets (hashtable.h:442)
+     n1: 8510064 0x4002D8D: _M_rehash_aux (hashtable.h:2586)
+      n1: 8510064 0x4002D8D: std::_Hashtable<unsigned long, std::pair<unsigned long const, unsigned long>, std::allocator<std::pair<unsigned long const, unsigned long> >, std::__detail::_Select1st, std::equal_to<unsigned long>, std::hash<unsigned long>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, false, true> >::_M_rehash(unsigned long, unsigned long const&) (hashtable.h:2565)
+       n1: 8510064 0x400329B: _M_insert_unique_node (hashtable.h:2179)
+        n1: 8510064 0x400329B: _M_emplace<long unsigned int, long unsigned int> (hashtable.h:2105)
+         n1: 8510064 0x400329B: emplace<long unsigned int, long unsigned int> (hashtable.h:961)
+          n1: 8510064 0x400329B: emplace<long unsigned int, long unsigned int> (unordered_map.h:396)
+           n1: 8510064 0x400329B: void run<std::unordered_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long const, unsigned long> > > >(unsigned long) (massif_benchmark.cpp:36)
+            n0: 8510064 0x400250E: main (massif_benchmark.cpp:68)
+ n1: 8425488 0x4002F94: allocate (new_allocator.h:151)
+  n1: 8425488 0x4002F94: allocate (alloc_traits.h:482)
+   n1: 8425488 0x4002F94: _M_allocate_node<long unsigned int, long unsigned int> (hashtable_policy.h:1990)
+    n1: 8425488 0x4002F94: _Scoped_node<long unsigned int, long unsigned int> (hashtable.h:307)
+     n1: 8425488 0x4002F94: _M_emplace<long unsigned int, long unsigned int> (hashtable.h:2087)
+      n1: 8425488 0x4002F94: emplace<long unsigned int, long unsigned int> (hashtable.h:961)
+       n1: 8425488 0x4002F94: emplace<long unsigned int, long unsigned int> (unordered_map.h:396)
+        n1: 8425488 0x4002F94: void run<std::unordered_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long const, unsigned long> > > >(unsigned long) (massif_benchmark.cpp:36)
+         n0: 8425488 0x400250E: main (massif_benchmark.cpp:68)
+ n0: 73728 in 1 place, below massif's threshold (1.00%)
+#-----------
+snapshot=13
+#-----------
+time=28083960
+mem_heap_B=17009280
+mem_heap_extra_B=5621272
+mem_stacks_B=0
+heap_tree=detailed
+n3: 17009280 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 8510064 0x4002D8D: allocate (new_allocator.h:151)
+  n1: 8510064 0x4002D8D: allocate (alloc_traits.h:482)
+   n1: 8510064 0x4002D8D: _M_allocate_buckets (hashtable_policy.h:2044)
+    n1: 8510064 0x4002D8D: _M_allocate_buckets (hashtable.h:442)
+     n1: 8510064 0x4002D8D: _M_rehash_aux (hashtable.h:2586)
+      n1: 8510064 0x4002D8D: std::_Hashtable<unsigned long, std::pair<unsigned long const, unsigned long>, std::allocator<std::pair<unsigned long const, unsigned long> >, std::__detail::_Select1st, std::equal_to<unsigned long>, std::hash<unsigned long>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, false, true> >::_M_rehash(unsigned long, unsigned long const&) (hashtable.h:2565)
+       n1: 8510064 0x400329B: _M_insert_unique_node (hashtable.h:2179)
+        n1: 8510064 0x400329B: _M_emplace<long unsigned int, long unsigned int> (hashtable.h:2105)
+         n1: 8510064 0x400329B: emplace<long unsigned int, long unsigned int> (hashtable.h:961)
+          n1: 8510064 0x400329B: emplace<long unsigned int, long unsigned int> (unordered_map.h:396)
+           n1: 8510064 0x400329B: void run<std::unordered_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long const, unsigned long> > > >(unsigned long) (massif_benchmark.cpp:36)
+            n0: 8510064 0x400250E: main (massif_benchmark.cpp:68)
+ n1: 8425488 0x4002F94: allocate (new_allocator.h:151)
+  n1: 8425488 0x4002F94: allocate (alloc_traits.h:482)
+   n1: 8425488 0x4002F94: _M_allocate_node<long unsigned int, long unsigned int> (hashtable_policy.h:1990)
+    n1: 8425488 0x4002F94: _Scoped_node<long unsigned int, long unsigned int> (hashtable.h:307)
+     n1: 8425488 0x4002F94: _M_emplace<long unsigned int, long unsigned int> (hashtable.h:2087)
+      n1: 8425488 0x4002F94: emplace<long unsigned int, long unsigned int> (hashtable.h:961)
+       n1: 8425488 0x4002F94: emplace<long unsigned int, long unsigned int> (unordered_map.h:396)
+        n1: 8425488 0x4002F94: void run<std::unordered_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long const, unsigned long> > > >(unsigned long) (massif_benchmark.cpp:36)
+         n0: 8425488 0x400250E: main (massif_benchmark.cpp:68)
+ n0: 73728 in 1 place, below massif's threshold (1.00%)
+#-----------
+snapshot=14
+#-----------
+time=30892464
+mem_heap_B=14200792
+mem_heap_extra_B=5621256
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=15
+#-----------
+time=33534064
+mem_heap_B=15785752
+mem_heap_extra_B=6677896
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=16
+#-----------
+time=36314080
+mem_heap_B=17453752
+mem_heap_extra_B=7789912
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=17
+#-----------
+time=37762080
+mem_heap_B=18322552
+mem_heap_extra_B=8369112
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=18
+#-----------
+time=39250080
+mem_heap_B=19215352
+mem_heap_extra_B=8964312
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=19
+#-----------
+time=40914080
+mem_heap_B=20213752
+mem_heap_extra_B=9629912
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=20
+#-----------
+time=42806080
+mem_heap_B=21348952
+mem_heap_extra_B=10386712
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=21
+#-----------
+time=45357920
+mem_heap_B=22880056
+mem_heap_extra_B=11407448
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=22
+#-----------
+time=56937256
+mem_heap_B=34457280
+mem_heap_extra_B=11409560
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=23
+#-----------
+time=56937256
+mem_heap_B=34457280
+mem_heap_extra_B=11409560
+mem_stacks_B=0
+heap_tree=detailed
+n3: 34457280 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 17278800 0x4002D8D: allocate (new_allocator.h:151)
+  n1: 17278800 0x4002D8D: allocate (alloc_traits.h:482)
+   n1: 17278800 0x4002D8D: _M_allocate_buckets (hashtable_policy.h:2044)
+    n1: 17278800 0x4002D8D: _M_allocate_buckets (hashtable.h:442)
+     n1: 17278800 0x4002D8D: _M_rehash_aux (hashtable.h:2586)
+      n1: 17278800 0x4002D8D: std::_Hashtable<unsigned long, std::pair<unsigned long const, unsigned long>, std::allocator<std::pair<unsigned long const, unsigned long> >, std::__detail::_Select1st, std::equal_to<unsigned long>, std::hash<unsigned long>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, false, true> >::_M_rehash(unsigned long, unsigned long const&) (hashtable.h:2565)
+       n1: 17278800 0x400329B: _M_insert_unique_node (hashtable.h:2179)
+        n1: 17278800 0x400329B: _M_emplace<long unsigned int, long unsigned int> (hashtable.h:2105)
+         n1: 17278800 0x400329B: emplace<long unsigned int, long unsigned int> (hashtable.h:961)
+          n1: 17278800 0x400329B: emplace<long unsigned int, long unsigned int> (unordered_map.h:396)
+           n1: 17278800 0x400329B: void run<std::unordered_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long const, unsigned long> > > >(unsigned long) (massif_benchmark.cpp:36)
+            n0: 17278800 0x400250E: main (massif_benchmark.cpp:68)
+ n1: 17104752 0x4002F94: allocate (new_allocator.h:151)
+  n1: 17104752 0x4002F94: allocate (alloc_traits.h:482)
+   n1: 17104752 0x4002F94: _M_allocate_node<long unsigned int, long unsigned int> (hashtable_policy.h:1990)
+    n1: 17104752 0x4002F94: _Scoped_node<long unsigned int, long unsigned int> (hashtable.h:307)
+     n1: 17104752 0x4002F94: _M_emplace<long unsigned int, long unsigned int> (hashtable.h:2087)
+      n1: 17104752 0x4002F94: emplace<long unsigned int, long unsigned int> (hashtable.h:961)
+       n1: 17104752 0x4002F94: emplace<long unsigned int, long unsigned int> (unordered_map.h:396)
+        n1: 17104752 0x4002F94: void run<std::unordered_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long const, unsigned long> > > >(unsigned long) (massif_benchmark.cpp:36)
+         n0: 17104752 0x400250E: main (massif_benchmark.cpp:68)
+ n0: 73728 in 1 place, below massif's threshold (1.00%)
+#-----------
+snapshot=24
+#-----------
+time=62642928
+mem_heap_B=28755704
+mem_heap_extra_B=11405464
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=25
+#-----------
+time=65308968
+mem_heap_B=30355328
+mem_heap_extra_B=12471880
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=26
+#-----------
+time=68048968
+mem_heap_B=31999328
+mem_heap_extra_B=13567880
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=27
+#-----------
+time=69440968
+mem_heap_B=32834528
+mem_heap_extra_B=14124680
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=28
+#-----------
+time=70860968
+mem_heap_B=33686528
+mem_heap_extra_B=14692680
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=29
+#-----------
+time=72306968
+mem_heap_B=34554128
+mem_heap_extra_B=15271080
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=30
+#-----------
+time=74135008
+mem_heap_B=35650952
+mem_heap_extra_B=16002296
+mem_stacks_B=0
+heap_tree=peak
+n3: 35650952 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 24000000 0x4002F94: allocate (new_allocator.h:151)
+  n1: 24000000 0x4002F94: allocate (alloc_traits.h:482)
+   n1: 24000000 0x4002F94: _M_allocate_node<long unsigned int, long unsigned int> (hashtable_policy.h:1990)
+    n1: 24000000 0x4002F94: _Scoped_node<long unsigned int, long unsigned int> (hashtable.h:307)
+     n1: 24000000 0x4002F94: _M_emplace<long unsigned int, long unsigned int> (hashtable.h:2087)
+      n1: 24000000 0x4002F94: emplace<long unsigned int, long unsigned int> (hashtable.h:961)
+       n1: 24000000 0x4002F94: emplace<long unsigned int, long unsigned int> (unordered_map.h:396)
+        n1: 24000000 0x4002F94: void run<std::unordered_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long const, unsigned long> > > >(unsigned long) (massif_benchmark.cpp:36)
+         n0: 24000000 0x400250E: main (massif_benchmark.cpp:68)
+ n1: 11577224 0x4002D8D: allocate (new_allocator.h:151)
+  n1: 11577224 0x4002D8D: allocate (alloc_traits.h:482)
+   n1: 11577224 0x4002D8D: _M_allocate_buckets (hashtable_policy.h:2044)
+    n1: 11577224 0x4002D8D: _M_allocate_buckets (hashtable.h:442)
+     n1: 11577224 0x4002D8D: _M_rehash_aux (hashtable.h:2586)
+      n1: 11577224 0x4002D8D: std::_Hashtable<unsigned long, std::pair<unsigned long const, unsigned long>, std::allocator<std::pair<unsigned long const, unsigned long> >, std::__detail::_Select1st, std::equal_to<unsigned long>, std::hash<unsigned long>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, false, true> >::_M_rehash(unsigned long, unsigned long const&) (hashtable.h:2565)
+       n1: 11577224 0x400329B: _M_insert_unique_node (hashtable.h:2179)
+        n1: 11577224 0x400329B: _M_emplace<long unsigned int, long unsigned int> (hashtable.h:2105)
+         n1: 11577224 0x400329B: emplace<long unsigned int, long unsigned int> (hashtable.h:961)
+          n1: 11577224 0x400329B: emplace<long unsigned int, long unsigned int> (unordered_map.h:396)
+           n1: 11577224 0x400329B: void run<std::unordered_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long const, unsigned long> > > >(unsigned long) (massif_benchmark.cpp:36)
+            n0: 11577224 0x400250E: main (massif_benchmark.cpp:68)
+ n0: 73728 in 1 place, below massif's threshold (1.00%)
+#-----------
+snapshot=31
+#-----------
+time=75621008
+mem_heap_B=34759400
+mem_heap_extra_B=15407848
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=32
+#-----------
+time=77155024
+mem_heap_B=33839000
+mem_heap_extra_B=14794232
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=33
+#-----------
+time=78785056
+mem_heap_B=32861000
+mem_heap_extra_B=14142200
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=34
+#-----------
+time=80447056
+mem_heap_B=31863800
+mem_heap_extra_B=13477400
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=35
+#-----------
+time=82115056
+mem_heap_B=30863000
+mem_heap_extra_B=12810200
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=36
+#-----------
+time=83845088
+mem_heap_B=29825000
+mem_heap_extra_B=12118168
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=37
+#-----------
+time=85673088
+mem_heap_B=28728200
+mem_heap_extra_B=11386968
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=38
+#-----------
+time=87563088
+mem_heap_B=27594200
+mem_heap_extra_B=10630968
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=39
+#-----------
+time=89571088
+mem_heap_B=26389400
+mem_heap_extra_B=9827768
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=40
+#-----------
+time=91751104
+mem_heap_B=25081400
+mem_heap_extra_B=8955752
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=41
+#-----------
+time=94211168
+mem_heap_B=23611920
+mem_heap_extra_B=7973376
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=42
+#-----------
+time=96761168
+mem_heap_B=22081920
+mem_heap_extra_B=6953376
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=43
+#-----------
+time=99401168
+mem_heap_B=20497920
+mem_heap_extra_B=5897376
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=44
+#-----------
+time=102067168
+mem_heap_B=18898320
+mem_heap_extra_B=4830976
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=45
+#-----------
+time=104767168
+mem_heap_B=17278320
+mem_heap_extra_B=3750976
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=46
+#-----------
+time=107505168
+mem_heap_B=15635520
+mem_heap_extra_B=2655776
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=47
+#-----------
+time=110245168
+mem_heap_B=13991520
+mem_heap_extra_B=1559776
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=48
+#-----------
+time=113025168
+mem_heap_B=12323520
+mem_heap_extra_B=447776
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=49
+#-----------
+time=114139168
+mem_heap_B=11655120
+mem_heap_extra_B=2176
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=50
+#-----------
+time=114139208
+mem_heap_B=11655096
+mem_heap_extra_B=2160
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=51
+#-----------
+time=114139248
+mem_heap_B=11655072
+mem_heap_extra_B=2144
+mem_stacks_B=0
+heap_tree=detailed
+n2: 11655072 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 11577224 0x4002D8D: allocate (new_allocator.h:151)
+  n1: 11577224 0x4002D8D: allocate (alloc_traits.h:482)
+   n1: 11577224 0x4002D8D: _M_allocate_buckets (hashtable_policy.h:2044)
+    n1: 11577224 0x4002D8D: _M_allocate_buckets (hashtable.h:442)
+     n1: 11577224 0x4002D8D: _M_rehash_aux (hashtable.h:2586)
+      n1: 11577224 0x4002D8D: std::_Hashtable<unsigned long, std::pair<unsigned long const, unsigned long>, std::allocator<std::pair<unsigned long const, unsigned long> >, std::__detail::_Select1st, std::equal_to<unsigned long>, std::hash<unsigned long>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, false, true> >::_M_rehash(unsigned long, unsigned long const&) (hashtable.h:2565)
+       n1: 11577224 0x400329B: _M_insert_unique_node (hashtable.h:2179)
+        n1: 11577224 0x400329B: _M_emplace<long unsigned int, long unsigned int> (hashtable.h:2105)
+         n1: 11577224 0x400329B: emplace<long unsigned int, long unsigned int> (hashtable.h:961)
+          n1: 11577224 0x400329B: emplace<long unsigned int, long unsigned int> (unordered_map.h:396)
+           n1: 11577224 0x400329B: void run<std::unordered_map<unsigned long, unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<std::pair<unsigned long const, unsigned long> > > >(unsigned long) (massif_benchmark.cpp:36)
+            n0: 11577224 0x400250E: main (massif_benchmark.cpp:68)
+ n0: 77848 in 3 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=52
+#-----------
+time=114139288
+mem_heap_B=11655048
+mem_heap_extra_B=2128
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=53
+#-----------
+time=125718624
+mem_heap_B=77824
+mem_heap_extra_B=16
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=54
+#-----------
+time=125792360
+mem_heap_B=4096
+mem_heap_extra_B=8
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=55
+#-----------
+time=125796464
+mem_heap_B=0
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
