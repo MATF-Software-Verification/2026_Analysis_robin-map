@@ -37,7 +37,7 @@ chmod +x lizard/run_lizard.sh
 source .venv/bin/activate
 pip install jinja2
 deactivate
-./lizard/run_lizard.sh.
+./lizard/run_lizard.sh
 ```
 
 The script runs Lizard on `robin-map/include`, writes the results into `lizard/results/`, and opens the HTML report in the browser.
