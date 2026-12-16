@@ -1,0 +1,303 @@
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Cppcheck - HTML report - robin-map: Cppcheck report (headers)</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+
+    </style>
+    <script>
+      function getStyle(el, styleProp) {
+        var y;
+
+        if (el.currentStyle) {
+          y = el.currentStyle[styleProp];
+        } else if (window.getComputedStyle) {
+          y = document.defaultView.getComputedStyle(el, null).getPropertyValue(styleProp);
+        }
+
+        return y;
+      }
+
+      function toggle() {
+        var el = this.expandable_content;
+        var mark = this.expandable_marker;
+
+        if (el.style.display === "block") {
+          el.style.display = "none";
+          mark.textContent = "[+]";
+        } else {
+          el.style.display = "block";
+          mark.textContent = "[-]";
+        }
+      }
+
+      function initExpandables() {
+        var elements = document.querySelectorAll(".expandable");
+
+        for (var i = 0, len = elements.length; i < len; i++) {
+          var el = elements[i];
+          var clickable = el.querySelector("span");
+          var marker = clickable.querySelector(".marker");
+          var content = el.querySelector(".content");
+          var width = clickable.clientWidth - parseInt(getStyle(content, "padding-left")) - parseInt(getStyle(content, "padding-right"));
+          content.style.width = width + "px";
+          clickable.expandable_content = content;
+          clickable.expandable_marker = marker;
+          clickable.addEventListener("click", toggle);
+        }
+      }
+
+      function toggleDisplay(cb) {
+        var elements = document.querySelectorAll("." + cb.id);
+
+        for (var i = 0, len = elements.length; i < len; i++) {
+          elements[i].classList.toggle("id-filtered", !cb.checked);
+        }
+
+        updateFileRows();
+      }
+
+      function toggleSeverity(cb) {
+        cb.parentElement.classList.toggle("unchecked", !cb.checked);
+        var elements = document.querySelectorAll(".sev_" + cb.id);
+
+        for (var i = 0, len = elements.length; i < len; i++) {
+          elements[i].classList.toggle("severity-filtered", !cb.checked);
+        }
+
+        updateFileRows();
+      }
+
+      function toggleTool(cb) {
+        cb.parentElement.classList.toggle("unchecked", !cb.checked);
+
+        var elements;
+        if (cb.id == "clang-tidy")
+            elements = document.querySelectorAll("[class^=clang-tidy-]");
+        else
+            elements = document.querySelectorAll(".issue:not([class^=clang-tidy-])");
+
+        for (var i = 0, len = elements.length; i < len; i++) {
+          elements[i].classList.toggle("tool-filtered", !cb.checked);
+        }
+
+        updateFileRows();
+      }
+
+      function toggleAll() {
+        var elements = document.querySelectorAll(".idToggle");
+
+        // starting from 1 since 0 is the "toggle all" input
+        for (var i = 1, len = elements.length; i < len; i++) {
+          var changed = elements[i].checked != elements[0].checked;
+          if (changed) {
+            elements[i].checked = elements[0].checked;
+            toggleDisplay(elements[i]);
+          }
+        }
+      }
+
+      function filterFile(filter) {
+        var elements = document.querySelectorAll(".fileEntry");
+
+        for (var i = 0, len = elements.length; i < len; i++) {
+          var visible = elements[i].querySelector("tr").querySelector("td").textContent.toLowerCase().includes(filter.toLowerCase());
+          elements[i].classList.toggle("text-filtered", !visible);
+        }
+      }
+
+      function filterText(text) {
+        filter = text.toLowerCase();
+        var elements = document.querySelectorAll(".issue");
+
+        for (var i = 0, len = elements.length; i < len; i++) {
+          var visible = false;
+          var fields = elements[i].querySelectorAll("td");
+          for (var n = 0, num = fields.length; n < num; n++) {
+            if (fields[n].textContent.toLowerCase().includes(filter)) {
+              visible = true;
+              break;
+            }
+          }
+          elements[i].classList.toggle("text-filtered", !visible);
+        }
+
+        updateFileRows();
+      }
+
+      function updateFileRows(element) {
+        var elements = document.querySelectorAll(".fileEntry");
+
+        for (var i = 0, len = elements.length; i < len; i++) {
+          var visible = elements[i].querySelector(".issue:not(.id-filtered):not(.severity-filtered):not(.tool-filtered):not(.text-filtered)");
+          elements[i].classList.toggle("file-filtered", !visible);
+        }
+      }
+
+      window.addEventListener("load", initExpandables);
+    </script>
+  </head>
+  <body>
+    <div id="wrapper">
+    <div id="header" class="header">
+      <h1>Cppcheck report - robin-map: Cppcheck report (headers)</h1>
+      <div id="filters">
+
+        <label class="checkBtn disabled"><input type="checkbox" onclick="toggleSeverity(this)" id="error"disabled/>error</label>
+        <label class="checkBtn"><input type="checkbox" onclick="toggleSeverity(this)" id="warning"checked/>warning</label>
+        <label class="checkBtn disabled"><input type="checkbox" onclick="toggleSeverity(this)" id="portability"disabled/>portability</label>
+        <label class="checkBtn"><input type="checkbox" onclick="toggleSeverity(this)" id="performance"checked/>performance</label>
+        <label class="checkBtn"><input type="checkbox" onclick="toggleSeverity(this)" id="style"checked/>style</label>
+        <label class="checkBtn"><input type="checkbox" onclick="toggleSeverity(this)" id="information"checked/>information</label>
+        | 
+        <label class="checkBtn"><input type="checkbox" onclick="toggleTool(this)" id="cppcheck"checked/>cppcheck</label>
+        <label class="checkBtn disabled"><input type="checkbox" onclick="toggleTool(this)" id="clang-tidy"disabled/>clang-tidy</label>
+        | 
+        <label class="severityHeader">File: <input type="text" oninput="filterFile(this.value)"/></label>
+        <label class="severityHeader">Filter: <input type="text" oninput="filterText(this.value)"/></label>
+      </div>
+
+    </div>
+
+    <div id="menu_index">
+     <p><a href="index.html">Defect summary</a> </p>
+
+       <label><input type="checkbox" class="idToggle" onclick="toggleAll()" checked> Toggle all</label>
+       <table>
+           <tr><th>Show</th><th>#</th><th>Defect ID</th></tr>
+            <tr><td><input type="checkbox" class="idToggle" onclick="toggleDisplay(this)" id="passedByValue" name="passedByValue" checked></td><td>58</td><td>passedByValue</td></tr>
+            <tr><td><input type="checkbox" class="idToggle" onclick="toggleDisplay(this)" id="postfixOperator" name="postfixOperator" checked></td><td>9</td><td>postfixOperator</td></tr>
+            <tr><td><input type="checkbox" class="idToggle" onclick="toggleDisplay(this)" id="functionStatic" name="functionStatic" checked></td><td>6</td><td>functionStatic</td></tr>
+            <tr><td><input type="checkbox" class="idToggle" onclick="toggleDisplay(this)" id="shadowFunction" name="shadowFunction" checked></td><td>5</td><td>shadowFunction</td></tr>
+            <tr><td><input type="checkbox" class="idToggle" onclick="toggleDisplay(this)" id="constParameterReference" name="constParameterReference" checked></td><td>3</td><td>constParameterReference</td></tr>
+            <tr><td><input type="checkbox" class="idToggle" onclick="toggleDisplay(this)" id="noExplicitConstructor" name="noExplicitConstructor" checked></td><td>2</td><td>noExplicitConstructor</td></tr>
+            <tr><td><input type="checkbox" class="idToggle" onclick="toggleDisplay(this)" id="uninitMemberVar" name="uninitMemberVar" checked></td><td>2</td><td>uninitMemberVar</td></tr>
+            <tr><td><input type="checkbox" class="idToggle" onclick="toggleDisplay(this)" id="unusedFunction" name="unusedFunction" checked></td><td>2</td><td>unusedFunction</td></tr>
+            <tr><td><input type="checkbox" class="idToggle" onclick="toggleDisplay(this)" id="unusedStructMember" name="unusedStructMember" checked></td><td>2</td><td>unusedStructMember</td></tr>
+            <tr><td><input type="checkbox" class="idToggle" onclick="toggleDisplay(this)" id="checkersReport" name="checkersReport" checked></td><td>1</td><td>checkersReport</td></tr>
+            <tr><td><input type="checkbox" class="idToggle" onclick="toggleDisplay(this)" id="noConstructor" name="noConstructor" checked></td><td>1</td><td>noConstructor</td></tr>
+            <tr><td><input type="checkbox" class="idToggle" onclick="toggleDisplay(this)" id="useStlAlgorithm" name="useStlAlgorithm" checked></td><td>1</td><td>useStlAlgorithm</td></tr>
+           <tr><td></td><td>92</td><td>total</td></tr>
+       </table>
+       <p><a href="stats.html">Statistics</a></p>
+    </div>
+    <div id="content_index">
+
+       <table class="summaryTable">
+       <tr><th>Line</th><th>Id</th><th>CWE</th><th>Severity</th><th>Message</th></tr>
+      <tbody class="fileEntry">
+       <tr><td colspan="5"><a href="4.html"></a></td></tr>
+         <tr class="checkersReport sev_information issue"><td></td><td>checkersReport</td><td></td><td>information</td><td>Active checkers: 172/592 (use --checkers-report=&lt;filename&gt; to see details)</td></tr>
+      <tbody class="fileEntry">
+       <tr><td colspan="5"><a href="0.html">robin-map/include/tsl/robin_growth_policy.h</a></td></tr>
+         <tr class="functionStatic sev_performance, inconcl. issue"><td><a href="0.html#line-143">143</a></td><td>functionStatic</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance, inconcl.</td><td class="inconclusive">Technically the member function &apos;tsl::rh::power_of_two_growth_policy::max_bucket_count&apos; can be static (but you may consider moving to unnamed namespace).</td></tr>
+         <tr class="constParameterReference sev_style issue"><td><a href="0.html#line-192">192</a></td><td>constParameterReference</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>style</td><td>Parameter &apos;min_bucket_count_in_out&apos; can be declared as reference to const</td></tr>
+         <tr class="functionStatic sev_performance, inconcl. issue"><td><a href="0.html#line-229">229</a></td><td>functionStatic</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance, inconcl.</td><td class="inconclusive">Technically the member function &apos;tsl::rh::mod_growth_policy::max_bucket_count&apos; can be static (but you may consider moving to unnamed namespace).</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="0.html#line-315">315</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;mod&apos; is never used.</td></tr>
+         <tr class="functionStatic sev_performance, inconcl. issue"><td><a href="0.html#line-400">400</a></td><td>functionStatic</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance, inconcl.</td><td class="inconclusive">Technically the member function &apos;tsl::rh::prime_growth_policy::max_bucket_count&apos; can be static (but you may consider moving to unnamed namespace).</td></tr>
+      <tbody class="fileEntry">
+       <tr><td colspan="5"><a href="1.html">robin-map/include/tsl/robin_hash.h</a></td></tr>
+         <tr class="functionStatic sev_performance, inconcl. issue"><td><a href="1.html#line-119">119</a></td><td>functionStatic</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance, inconcl.</td><td class="inconclusive">Technically the member function &apos;tsl::detail_robin_hash::bucket_entry_hash::bucket_hash_equal&apos; can be static (but you may consider moving to unnamed namespace).</td></tr>
+         <tr class="functionStatic sev_performance, inconcl. issue"><td><a href="1.html#line-121">121</a></td><td>functionStatic</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance, inconcl.</td><td class="inconclusive">Technically the member function &apos;tsl::detail_robin_hash::bucket_entry_hash::truncated_hash&apos; can be static (but you may consider moving to unnamed namespace).</td></tr>
+         <tr class="functionStatic sev_performance, inconcl. issue"><td><a href="1.html#line-124">124</a></td><td>functionStatic</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance, inconcl.</td><td class="inconclusive">Technically the member function &apos;tsl::detail_robin_hash::bucket_entry_hash::set_hash&apos; can be static (but you may consider moving to unnamed namespace).</td></tr>
+         <tr class="noConstructor sev_style issue"><td><a href="1.html#line-128">128</a></td><td>noConstructor</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>style</td><td>The class &apos;bucket_entry_hash &lt; true &gt;&apos; does not declare a constructor although it has private member variables which likely require initialization.</td></tr>
+         <tr class="uninitMemberVar sev_warning issue"><td><a href="1.html#line-171">171</a></td><td>uninitMemberVar</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>warning</td><td class="warning">Member variable &apos;bucket_entry::m_value&apos; is not initialized in the constructor.</td></tr>
+         <tr class="uninitMemberVar sev_warning issue"><td><a href="1.html#line-178">178</a></td><td>uninitMemberVar</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>warning</td><td class="warning">Member variable &apos;bucket_entry::m_value&apos; is not initialized in the constructor.</td></tr>
+         <tr class="noExplicitConstructor sev_style issue"><td><a href="1.html#line-178">178</a></td><td>noExplicitConstructor</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>style</td><td>Class &apos;bucket_entry&apos; has a constructor with 1 argument that is not explicit.</td></tr>
+         <tr class="passedByValue sev_performance, inconcl. issue"><td><a href="1.html#line-270">270</a></td><td>passedByValue</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance, inconcl.</td><td class="inconclusive">Function parameter &apos;dist_from_ideal_bucket&apos; should be passed by const reference.</td></tr>
+         <tr class="passedByValue sev_performance, inconcl. issue"><td><a href="1.html#line-407">407</a></td><td>passedByValue</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance, inconcl.</td><td class="inconclusive">Function parameter &apos;bucket_count&apos; should be passed by const reference.</td></tr>
+         <tr class="noExplicitConstructor sev_style issue"><td><a href="1.html#line-450">450</a></td><td>noExplicitConstructor</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>style</td><td>Class &apos;robin_iterator&apos; has a constructor with 1 argument that is not explicit.</td></tr>
+         <tr class="passedByValue sev_performance, inconcl. issue"><td><a href="1.html#line-450">450</a></td><td>passedByValue</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance, inconcl.</td><td class="inconclusive">Function parameter &apos;bucket&apos; should be passed by const reference.</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="1.html#line-472">472</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;key&apos; is never used.</td></tr>
+         <tr class="passedByValue sev_performance, inconcl. issue"><td><a href="1.html#line-776">776</a></td><td>passedByValue</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance, inconcl.</td><td class="inconclusive">Function parameter &apos;hint&apos; should be passed by const reference.</td></tr>
+         <tr class="passedByValue sev_performance, inconcl. issue"><td><a href="1.html#line-810">810</a></td><td>passedByValue</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance, inconcl.</td><td class="inconclusive">Function parameter &apos;pos&apos; should be passed by const reference.</td></tr>
+         <tr class="passedByValue sev_performance, inconcl. issue"><td><a href="1.html#line-833">833</a></td><td>passedByValue</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance, inconcl.</td><td class="inconclusive">Function parameter &apos;pos&apos; should be passed by const reference.</td></tr>
+         <tr class="passedByValue sev_performance, inconcl. issue"><td><a href="1.html#line-835">835</a></td><td>passedByValue</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance, inconcl.</td><td class="inconclusive">Function parameter &apos;first&apos; should be passed by const reference.</td></tr>
+         <tr class="passedByValue sev_performance, inconcl. issue"><td><a href="1.html#line-835">835</a></td><td>passedByValue</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance, inconcl.</td><td class="inconclusive">Function parameter &apos;last&apos; should be passed by const reference.</td></tr>
+         <tr class="postfixOperator sev_performance issue"><td><a href="1.html#line-845">845</a></td><td>postfixOperator</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance</td><td>Prefer prefix ++/-- operators for non-primitive types.</td></tr>
+         <tr class="passedByValue sev_performance, inconcl. issue"><td><a href="1.html#line-1080">1080</a></td><td>passedByValue</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance, inconcl.</td><td class="inconclusive">Function parameter &apos;count_&apos; should be passed by const reference.</td></tr>
+         <tr class="postfixOperator sev_performance issue"><td><a href="1.html#line-1167">1167</a></td><td>postfixOperator</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance</td><td>Prefer prefix ++/-- operators for non-primitive types.</td></tr>
+         <tr class="postfixOperator sev_performance issue"><td><a href="1.html#line-1175">1175</a></td><td>postfixOperator</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance</td><td>Prefer prefix ++/-- operators for non-primitive types.</td></tr>
+         <tr class="postfixOperator sev_performance issue"><td><a href="1.html#line-1228">1228</a></td><td>postfixOperator</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance</td><td>Prefer prefix ++/-- operators for non-primitive types.</td></tr>
+         <tr class="postfixOperator sev_performance issue"><td><a href="1.html#line-1238">1238</a></td><td>postfixOperator</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance</td><td>Prefer prefix ++/-- operators for non-primitive types.</td></tr>
+         <tr class="postfixOperator sev_performance issue"><td><a href="1.html#line-1252">1252</a></td><td>postfixOperator</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance</td><td>Prefer prefix ++/-- operators for non-primitive types.</td></tr>
+         <tr class="passedByValue sev_performance, inconcl. issue"><td><a href="1.html#line-1261">1261</a></td><td>passedByValue</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance, inconcl.</td><td class="inconclusive">Function parameter &apos;dist_from_ideal_bucket&apos; should be passed by const reference.</td></tr>
+         <tr class="passedByValue sev_performance, inconcl. issue"><td><a href="1.html#line-1267">1267</a></td><td>passedByValue</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance, inconcl.</td><td class="inconclusive">Function parameter &apos;dist_from_ideal_bucket&apos; should be passed by const reference.</td></tr>
+         <tr class="postfixOperator sev_performance issue"><td><a href="1.html#line-1288">1288</a></td><td>postfixOperator</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance</td><td>Prefer prefix ++/-- operators for non-primitive types.</td></tr>
+         <tr class="postfixOperator sev_performance issue"><td><a href="1.html#line-1307">1307</a></td><td>postfixOperator</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance</td><td>Prefer prefix ++/-- operators for non-primitive types.</td></tr>
+         <tr class="passedByValue sev_performance, inconcl. issue"><td><a href="1.html#line-1314">1314</a></td><td>passedByValue</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance, inconcl.</td><td class="inconclusive">Function parameter &apos;count_&apos; should be passed by const reference.</td></tr>
+         <tr class="postfixOperator sev_performance issue"><td><a href="1.html#line-1367">1367</a></td><td>postfixOperator</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance</td><td>Prefer prefix ++/-- operators for non-primitive types.</td></tr>
+         <tr class="passedByValue sev_performance, inconcl. issue"><td><a href="1.html#line-1379">1379</a></td><td>passedByValue</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance, inconcl.</td><td class="inconclusive">Function parameter &apos;curr_dist_from_ideal_bucket&apos; should be passed by const reference.</td></tr>
+         <tr class="shadowFunction sev_style issue"><td><a href="1.html#line-1417">1417</a></td><td>shadowFunction</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>style</td><td>Local variable &apos;bucket_count&apos; shadows outer function</td></tr>
+         <tr class="shadowFunction sev_style issue"><td><a href="1.html#line-1420">1420</a></td><td>shadowFunction</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>style</td><td>Local variable &apos;min_load_factor&apos; shadows outer function</td></tr>
+         <tr class="shadowFunction sev_style issue"><td><a href="1.html#line-1423">1423</a></td><td>shadowFunction</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>style</td><td>Local variable &apos;max_load_factor&apos; shadows outer function</td></tr>
+         <tr class="shadowFunction sev_style issue"><td><a href="1.html#line-1472">1472</a></td><td>shadowFunction</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>style</td><td>Local variable &apos;min_load_factor&apos; shadows outer function</td></tr>
+         <tr class="shadowFunction sev_style issue"><td><a href="1.html#line-1473">1473</a></td><td>shadowFunction</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>style</td><td>Local variable &apos;max_load_factor&apos; shadows outer function</td></tr>
+         <tr class="unusedStructMember sev_style issue"><td><a href="1.html#line-1565">1565</a></td><td>unusedStructMember</td><td><a href="https://cwe.mitre.org/data/definitions/563.html">563</a></td><td>style</td><td>class member &apos;robin_hash::DEFAULT_MAX_LOAD_FACTOR&apos; is never used.</td></tr>
+         <tr class="unusedStructMember sev_style issue"><td><a href="1.html#line-1569">1569</a></td><td>unusedStructMember</td><td><a href="https://cwe.mitre.org/data/definitions/563.html">563</a></td><td>style</td><td>class member &apos;robin_hash::DEFAULT_MIN_LOAD_FACTOR&apos; is never used.</td></tr>
+      <tbody class="fileEntry">
+       <tr><td colspan="5"><a href="2.html">robin-map/include/tsl/robin_map.h</a></td></tr>
+         <tr class="constParameterReference sev_style issue"><td><a href="2.html#line-105">105</a></td><td>constParameterReference</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>style</td><td>Parameter &apos;key_value&apos; can be declared as reference to const</td></tr>
+         <tr class="constParameterReference sev_style issue"><td><a href="2.html#line-119">119</a></td><td>constParameterReference</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>style</td><td>Parameter &apos;key_value&apos; can be declared as reference to const</td></tr>
+         <tr class="passedByValue sev_performance, inconcl. issue"><td><a href="2.html#line-150">150</a></td><td>passedByValue</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance, inconcl.</td><td class="inconclusive">Function parameter &apos;bucket_count&apos; should be passed by const reference.</td></tr>
+         <tr class="passedByValue sev_performance, inconcl. issue"><td><a href="2.html#line-155">155</a></td><td>passedByValue</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance, inconcl.</td><td class="inconclusive">Function parameter &apos;bucket_count&apos; should be passed by const reference.</td></tr>
+         <tr class="passedByValue sev_performance, inconcl. issue"><td><a href="2.html#line-158">158</a></td><td>passedByValue</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance, inconcl.</td><td class="inconclusive">Function parameter &apos;bucket_count&apos; should be passed by const reference.</td></tr>
+         <tr class="passedByValue sev_performance, inconcl. issue"><td><a href="2.html#line-166">166</a></td><td>passedByValue</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance, inconcl.</td><td class="inconclusive">Function parameter &apos;bucket_count&apos; should be passed by const reference.</td></tr>
+         <tr class="passedByValue sev_performance, inconcl. issue"><td><a href="2.html#line-174">174</a></td><td>passedByValue</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance, inconcl.</td><td class="inconclusive">Function parameter &apos;bucket_count&apos; should be passed by const reference.</td></tr>
+         <tr class="passedByValue sev_performance, inconcl. issue"><td><a href="2.html#line-179">179</a></td><td>passedByValue</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance, inconcl.</td><td class="inconclusive">Function parameter &apos;bucket_count&apos; should be passed by const reference.</td></tr>
+         <tr class="passedByValue sev_performance, inconcl. issue"><td><a href="2.html#line-184">184</a></td><td>passedByValue</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance, inconcl.</td><td class="inconclusive">Function parameter &apos;bucket_count&apos; should be passed by const reference.</td></tr>
+         <tr class="passedByValue sev_performance, inconcl. issue"><td><a href="2.html#line-189">189</a></td><td>passedByValue</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance, inconcl.</td><td class="inconclusive">Function parameter &apos;bucket_count&apos; should be passed by const reference.</td></tr>
+         <tr class="passedByValue sev_performance, inconcl. issue"><td><a href="2.html#line-194">194</a></td><td>passedByValue</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance, inconcl.</td><td class="inconclusive">Function parameter &apos;bucket_count&apos; should be passed by const reference.</td></tr>
+         <tr class="passedByValue sev_performance, inconcl. issue"><td><a href="2.html#line-265">265</a></td><td>passedByValue</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance, inconcl.</td><td class="inconclusive">Function parameter &apos;hint&apos; should be passed by const reference.</td></tr>
+         <tr class="passedByValue sev_performance, inconcl. issue"><td><a href="2.html#line-271">271</a></td><td>passedByValue</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance, inconcl.</td><td class="inconclusive">Function parameter &apos;hint&apos; should be passed by const reference.</td></tr>
+         <tr class="passedByValue sev_performance, inconcl. issue"><td><a href="2.html#line-275">275</a></td><td>passedByValue</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance, inconcl.</td><td class="inconclusive">Function parameter &apos;hint&apos; should be passed by const reference.</td></tr>
+         <tr class="passedByValue sev_performance, inconcl. issue"><td><a href="2.html#line-299">299</a></td><td>passedByValue</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance, inconcl.</td><td class="inconclusive">Function parameter &apos;hint&apos; should be passed by const reference.</td></tr>
+         <tr class="passedByValue sev_performance, inconcl. issue"><td><a href="2.html#line-304">304</a></td><td>passedByValue</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance, inconcl.</td><td class="inconclusive">Function parameter &apos;hint&apos; should be passed by const reference.</td></tr>
+         <tr class="passedByValue sev_performance, inconcl. issue"><td><a href="2.html#line-350">350</a></td><td>passedByValue</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance, inconcl.</td><td class="inconclusive">Function parameter &apos;hint&apos; should be passed by const reference.</td></tr>
+         <tr class="passedByValue sev_performance, inconcl. issue"><td><a href="2.html#line-365">365</a></td><td>passedByValue</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance, inconcl.</td><td class="inconclusive">Function parameter &apos;hint&apos; should be passed by const reference.</td></tr>
+         <tr class="passedByValue sev_performance, inconcl. issue"><td><a href="2.html#line-370">370</a></td><td>passedByValue</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance, inconcl.</td><td class="inconclusive">Function parameter &apos;hint&apos; should be passed by const reference.</td></tr>
+         <tr class="passedByValue sev_performance, inconcl. issue"><td><a href="2.html#line-397">397</a></td><td>passedByValue</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance, inconcl.</td><td class="inconclusive">Function parameter &apos;pos&apos; should be passed by const reference.</td></tr>
+         <tr class="passedByValue sev_performance, inconcl. issue"><td><a href="2.html#line-398">398</a></td><td>passedByValue</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance, inconcl.</td><td class="inconclusive">Function parameter &apos;pos&apos; should be passed by const reference.</td></tr>
+         <tr class="passedByValue sev_performance, inconcl. issue"><td><a href="2.html#line-399">399</a></td><td>passedByValue</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance, inconcl.</td><td class="inconclusive">Function parameter &apos;first&apos; should be passed by const reference.</td></tr>
+         <tr class="passedByValue sev_performance, inconcl. issue"><td><a href="2.html#line-399">399</a></td><td>passedByValue</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance, inconcl.</td><td class="inconclusive">Function parameter &apos;last&apos; should be passed by const reference.</td></tr>
+         <tr class="passedByValue sev_performance, inconcl. issue"><td><a href="2.html#line-410">410</a></td><td>passedByValue</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance, inconcl.</td><td class="inconclusive">Function parameter &apos;pos&apos; should be passed by const reference.</td></tr>
+         <tr class="passedByValue sev_performance, inconcl. issue"><td><a href="2.html#line-765">765</a></td><td>passedByValue</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance, inconcl.</td><td class="inconclusive">Function parameter &apos;count_&apos; should be passed by const reference.</td></tr>
+         <tr class="passedByValue sev_performance, inconcl. issue"><td><a href="2.html#line-766">766</a></td><td>passedByValue</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance, inconcl.</td><td class="inconclusive">Function parameter &apos;count_&apos; should be passed by const reference.</td></tr>
+         <tr class="passedByValue sev_performance, inconcl. issue"><td><a href="2.html#line-781">781</a></td><td>passedByValue</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance, inconcl.</td><td class="inconclusive">Function parameter &apos;pos&apos; should be passed by const reference.</td></tr>
+      <tbody class="fileEntry">
+       <tr><td colspan="5"><a href="3.html">robin-map/include/tsl/robin_set.h</a></td></tr>
+         <tr class="passedByValue sev_performance, inconcl. issue"><td><a href="3.html#line-127">127</a></td><td>passedByValue</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance, inconcl.</td><td class="inconclusive">Function parameter &apos;bucket_count&apos; should be passed by const reference.</td></tr>
+         <tr class="passedByValue sev_performance, inconcl. issue"><td><a href="3.html#line-132">132</a></td><td>passedByValue</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance, inconcl.</td><td class="inconclusive">Function parameter &apos;bucket_count&apos; should be passed by const reference.</td></tr>
+         <tr class="passedByValue sev_performance, inconcl. issue"><td><a href="3.html#line-135">135</a></td><td>passedByValue</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance, inconcl.</td><td class="inconclusive">Function parameter &apos;bucket_count&apos; should be passed by const reference.</td></tr>
+         <tr class="passedByValue sev_performance, inconcl. issue"><td><a href="3.html#line-143">143</a></td><td>passedByValue</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance, inconcl.</td><td class="inconclusive">Function parameter &apos;bucket_count&apos; should be passed by const reference.</td></tr>
+         <tr class="passedByValue sev_performance, inconcl. issue"><td><a href="3.html#line-151">151</a></td><td>passedByValue</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance, inconcl.</td><td class="inconclusive">Function parameter &apos;bucket_count&apos; should be passed by const reference.</td></tr>
+         <tr class="passedByValue sev_performance, inconcl. issue"><td><a href="3.html#line-156">156</a></td><td>passedByValue</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance, inconcl.</td><td class="inconclusive">Function parameter &apos;bucket_count&apos; should be passed by const reference.</td></tr>
+         <tr class="passedByValue sev_performance, inconcl. issue"><td><a href="3.html#line-161">161</a></td><td>passedByValue</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance, inconcl.</td><td class="inconclusive">Function parameter &apos;bucket_count&apos; should be passed by const reference.</td></tr>
+         <tr class="passedByValue sev_performance, inconcl. issue"><td><a href="3.html#line-166">166</a></td><td>passedByValue</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance, inconcl.</td><td class="inconclusive">Function parameter &apos;bucket_count&apos; should be passed by const reference.</td></tr>
+         <tr class="passedByValue sev_performance, inconcl. issue"><td><a href="3.html#line-171">171</a></td><td>passedByValue</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance, inconcl.</td><td class="inconclusive">Function parameter &apos;bucket_count&apos; should be passed by const reference.</td></tr>
+         <tr class="passedByValue sev_performance, inconcl. issue"><td><a href="3.html#line-236">236</a></td><td>passedByValue</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance, inconcl.</td><td class="inconclusive">Function parameter &apos;hint&apos; should be passed by const reference.</td></tr>
+         <tr class="passedByValue sev_performance, inconcl. issue"><td><a href="3.html#line-240">240</a></td><td>passedByValue</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance, inconcl.</td><td class="inconclusive">Function parameter &apos;hint&apos; should be passed by const reference.</td></tr>
+         <tr class="passedByValue sev_performance, inconcl. issue"><td><a href="3.html#line-273">273</a></td><td>passedByValue</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance, inconcl.</td><td class="inconclusive">Function parameter &apos;hint&apos; should be passed by const reference.</td></tr>
+         <tr class="passedByValue sev_performance, inconcl. issue"><td><a href="3.html#line-277">277</a></td><td>passedByValue</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance, inconcl.</td><td class="inconclusive">Function parameter &apos;pos&apos; should be passed by const reference.</td></tr>
+         <tr class="passedByValue sev_performance, inconcl. issue"><td><a href="3.html#line-278">278</a></td><td>passedByValue</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance, inconcl.</td><td class="inconclusive">Function parameter &apos;pos&apos; should be passed by const reference.</td></tr>
+         <tr class="passedByValue sev_performance, inconcl. issue"><td><a href="3.html#line-279">279</a></td><td>passedByValue</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance, inconcl.</td><td class="inconclusive">Function parameter &apos;first&apos; should be passed by const reference.</td></tr>
+         <tr class="passedByValue sev_performance, inconcl. issue"><td><a href="3.html#line-279">279</a></td><td>passedByValue</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance, inconcl.</td><td class="inconclusive">Function parameter &apos;last&apos; should be passed by const reference.</td></tr>
+         <tr class="passedByValue sev_performance, inconcl. issue"><td><a href="3.html#line-290">290</a></td><td>passedByValue</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance, inconcl.</td><td class="inconclusive">Function parameter &apos;pos&apos; should be passed by const reference.</td></tr>
+         <tr class="passedByValue sev_performance, inconcl. issue"><td><a href="3.html#line-576">576</a></td><td>passedByValue</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance, inconcl.</td><td class="inconclusive">Function parameter &apos;count_&apos; should be passed by const reference.</td></tr>
+         <tr class="passedByValue sev_performance, inconcl. issue"><td><a href="3.html#line-577">577</a></td><td>passedByValue</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance, inconcl.</td><td class="inconclusive">Function parameter &apos;count_&apos; should be passed by const reference.</td></tr>
+         <tr class="passedByValue sev_performance, inconcl. issue"><td><a href="3.html#line-592">592</a></td><td>passedByValue</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>performance, inconcl.</td><td class="inconclusive">Function parameter &apos;pos&apos; should be passed by const reference.</td></tr>
+         <tr class="useStlAlgorithm sev_style issue"><td><a href="3.html#line-601">601</a></td><td>useStlAlgorithm</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>style</td><td>Consider using std::all_of or std::none_of algorithm instead of a raw loop.</td></tr>
+      </tbody>
+       </table>
+    </div>
+    <div id="footer" class="footer">
+      <p>
+        Created by Cppcheck 2.13.0 (<a href="https://cppcheck.sourceforge.io">Sourceforge</a>, <a href="irc://irc.freenode.net/cppcheck">IRC</a>)
+      </p>
+    </div>
+    </div>
+  </body>
+</html>
