@@ -1,10 +1,9 @@
 # 🔍 Robin-map Software Verification Analysis
 
-This repository contains a software verification analysis of the open-source **robin-map** project. It is part of the Software Verification course at the Faculty of Mathematics, University of Belgrade 📚🎓.
+This repository contains a software verification analysis of the open-source **robin-map** project. It is part of the *Software Verification* course at the *Faculty of Mathematics, University of Belgrade* 📚🎓.
 
 ## 🏗️ Analyzed Project
-
-[Robin-map](https://github.com/Tessil/robin-map) is a header-only C++ library that provides fast hash maps and hash sets (`tsl::robin_map`, `tsl::robin_set`, `tsl::robin_pg_map`, `tsl::robin_pg_set`) based on open-addressing and linear robin hood hashing with backward shift deletion to resolve collisions. Its interface is close to that of `std::unordered_map` and `std::unordered_set`.
+Robin-map is a header-only C++ library that provides fast hash maps and hash sets (`tsl::robin_map`, `tsl::robin_set`, `tsl::robin_pg_map`, `tsl::robin_pg_set`) based on open-addressing and linear robin hood hashing with backward shift deletion to resolve collisions. Its interface is close to that of `std::unordered_map` and `std::unordered_set`.
 
 |                 |                                              |
 | --------------- | -------------------------------------------- |
@@ -18,7 +17,7 @@ This repository contains a software verification analysis of the open-source **r
 The analyzed source is referenced as a Git submodule. Clone this repository with its submodule by running:
 
 ```bash
-git clone --recurse-submodules [URL of this repository]
+git clone --recurse-submodules git@github.com:MATF-Software-Verification/2026_Analysis_robin-map.git
 ```
 
 If the repository has already been cloned without the submodule, initialize it with:
@@ -33,11 +32,11 @@ Reproducing all committed analyses requires a Linux environment (Ubuntu 24.04 wa
 
 - 🐙 Git with submodule support;
 - ⚙️ CMake 3.10 or newer;
-- 🔧 g++ with C++17 support, including `gcov` (GCC 13.3 was used);
+- 🔧 G++ with C++17 support, including `gcov` (GCC 13.3 was used);
 - 🧪 Boost.Test (`libboost-test-dev`);
-- 📝 lcov 2.0 or newer, including `genhtml`;
+- 📝 Lcov 2.0 or newer, including `genhtml`;
 - 🐉 Clang/LLVM 18, including `clang++`, the sanitizers, and the libFuzzer runtime;
-- ✨ clang-tidy 18;
+- ✨ Clang-tidy 18;
 - 📊 Valgrind with the Massif tool (and `ms_print`);
 - 🛡️ Cppcheck 2.13, with `cppcheck-htmlreport` and `python3-pygments` for the HTML reports;
 - 🐍 Python 3 with the `venv` module. Lizard 1.21.2 is installed automatically into a virtual environment (`.venv/`) by its script.
@@ -53,10 +52,10 @@ sudo apt install git build-essential cmake libboost-test-dev lcov \
 
 | Tool                                      | Scope                                                                         | Result                                              | Reproduction instructions                                          |
 | ----------------------------------------- | ----------------------------------------------------------------------------- | --------------------------------------------------- | ------------------------------------------------------------------ |
-| 📝 Boost.Test tests with lcov coverage    | Hash maps and sets, iterators, erasure, rehashing, growth policies            | [TODO]                                              | [`unit_tests/Tests.md`](unit_tests/Tests.md)                       |
+| 🧪 Boost.Test tests with lcov coverage    | Hash maps and sets, iterators, erasure, rehashing, growth policies            | [TODO]                                              | [`unit_tests/Tests.md`](unit_tests/Tests.md)                       |
 | 📊 Valgrind Massif                        | Heap usage of `tsl::robin_map` and `std::unordered_map` on the same workload  | [TODO]                                              | [`valgrind/massif/Massif.md`](valgrind/massif/Massif.md)           |
-| 🐉 libFuzzer with AddressSanitizer and UndefinedBehaviorSanitizer | Randomized sequences of map operations compared against `std::unordered_map` | [TODO]                | [`fuzzing/Fuzzing.md`](fuzzing/Fuzzing.md)                         |
-| ✨ clang-tidy                             | Static analysis and style checks of the library headers                       | 372 findings in the headers, none from the Clang Static Analyzer | [`clang_tidy/ClangTidy.md`](clang_tidy/ClangTidy.md)               |
+| 🐉 LibFuzzer with AddressSanitizer and UndefinedBehaviorSanitizer | Randomized sequences of map operations compared against `std::unordered_map` | [TODO]                | [`fuzzing/Fuzzing.md`](fuzzing/Fuzzing.md)                         |
+| ✨ Clang-tidy                             | Static analysis and style checks of the library headers                       | 372 findings in the headers, none from the Clang Static Analyzer | [`clang_tidy/ClangTidy.md`](clang_tidy/ClangTidy.md)               |
 | 🦎 Lizard                                 | Structural complexity of the library headers                                  | 4 warnings in 338 functions, only `deserialize_impl` is complex | [`lizard/Lizard.md`](lizard/Lizard.md)                             |
 | 🛡️ Cppcheck                               | Library headers (`robin-map/include`), alone and together with the tests      | 92 findings in the headers, no errors               | [`cppcheck/Cppcheck.md`](cppcheck/Cppcheck.md)                     |
 
@@ -64,7 +63,7 @@ Each tool has its own directory containing the results, instructions, and a scri
 
 ## ✅ Conclusions
 
-- 📝 [TODO: conclusion about the tests and code coverage]
+- 🧪 [TODO: conclusion about the tests and code coverage]
 - 📊 [TODO: conclusion about Massif]
 - 🐉 [TODO: conclusion about libFuzzer and the sanitizers]
 - ✨ [TODO: conclusion about clang-tidy]
