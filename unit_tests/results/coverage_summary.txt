@@ -1,0 +1,3 @@
+Overall coverage rate:
+  lines......: 96.7% (879 of 909 lines)
+  functions......: 93.3% (2676 of 2869 functions)

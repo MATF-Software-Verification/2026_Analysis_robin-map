@@ -1,0 +1,12 @@
+Running 133 test cases...
+
+Test module "robin_map_tests" has passed with:
+  133 test cases out of 133 passed
+  334012 assertions out of 334012 passed
+
+Running 4 test cases...
+
+Test module "CustomRobinHashTests" has passed with:
+  4 test cases out of 4 passed
+  42 assertions out of 42 passed
+

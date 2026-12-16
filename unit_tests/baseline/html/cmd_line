@@ -1,0 +1,1 @@
+genhtml build/coverage/coverage.info --output-directory unit_tests/results/html --title 'robin-map: code coverage' --legend --demangle-cpp --ignore-errors mismatch,mismatch --quiet
