@@ -1,0 +1,16 @@
+Checks: >
+  bugprone-*, 
+  clang-analyzer-*,
+  cppcoreguidelines-*,
+  hicpp-*,
+  -hicpp-uppercase-literal-suffix,
+  modernize-*,
+  -modernize-use-trailing-return-type,
+  performance-*,
+  readability-*,
+  -readability-uppercase-literal-suffix,
+  -readability-identifier-length
+
+# Report findings located in the robin-map library headers (include/tsl/).
+# Findings in headers of other libraries (Boost, the standard library) are ignored.
+HeaderFilterRegex: '.*/include/tsl/.*'
