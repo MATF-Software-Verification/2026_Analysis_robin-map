@@ -1,0 +1,4 @@
+robin-map/include/tsl/robin_map.h:165: warning: tsl::robin_map::robin_map has 7 NLOC, 1 CCN, 62 token, 6 PARAM, 7 length, 0 ND
+robin-map/include/tsl/robin_hash.h:530: warning: tsl::detail_robin_hash::robin_hash::robin_hash has 25 NLOC, 3 CCN, 154 token, 6 PARAM, 27 length, 0 ND
+robin-map/include/tsl/robin_hash.h:1445: warning: tsl::detail_robin_hash::robin_hash::deserialize_impl has 95 NLOC, 19 CCN, 498 token, 2 PARAM, 116 length, 0 ND
+robin-map/include/tsl/robin_set.h:142: warning: tsl::robin_set::robin_set has 7 NLOC, 1 CCN, 62 token, 6 PARAM, 7 length, 0 ND
