@@ -124,12 +124,16 @@ The move constructor (lines 203-214) and the copy assignment operator (lines 216
 ⚖️ **Assessment:** these functions are a required part of the interface of the class, but the library never calls them, so no test can reach them through the public interface of the hash table. The only way to execute them would be to test the internal class `bucket_entry` directly, which is not part of the public interface.
 
 #### 2) Error branches of `numeric_cast` (`robin_hash.h:74` and `81`, 2 lines)
-
+ 
 The lines that call `TSL_RH_THROW_OR_TERMINATE` in the function `numeric_cast` are never executed, although the function itself is called more than 400,000 times. These branches are reached only when a value cannot be converted safely into another type.
-
-⚖️ **Assessment:** [TODO: check where `numeric_cast` is called and state whether the throw can be reached on a 64-bit system, where both types usually have the same width. If it cannot be reached, the lines cannot be covered by a test.]
+ 
+Inside the library, `numeric_cast` is called only in `deserialize_impl` (`robin_hash.h:1502`, `1519`, and `1534`), to convert the stored values of the type `std::uint64_t` into `size_type`. [TODO: the 400,000 calls most likely come from the test code. Check with `grep -rn numeric_cast robin-map/tests`.]
+ 
+⚖️ **Assessment:** on a 64-bit system, `size_type` is an unsigned type of the same width as `std::uint64_t`, so the conversion never changes the value, and the signedness is the same. Therefore the two throws (the value changed after the conversion, and the signedness differs) cannot be reached, and no test can cover them. The first one could be reached only on a 32-bit platform, where `size_type` is narrower than the stored value.
 
 #### 3) Rejection of invalid input in `deserialize_impl` (`robin_hash.h:1453`, `1477`, `1486`, `1529`, 4 lines)
+
+[TODO] Ja sam dopisala testove za ovo skoro sve to zaposati
 
 These are the lines that throw an exception in `deserialize_impl` when the serialized data is not valid:
 
