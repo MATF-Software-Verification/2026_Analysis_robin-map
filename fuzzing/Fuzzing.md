@@ -25,7 +25,7 @@ chmod +x fuzzing/run_fuzzing.sh
 ./fuzzing/run_fuzzing.sh
 ```
 
-The script creates the starting inputs, builds the fuzzer, runs it for 60 seconds, and prints how many problematic inputs were found. The results are written into `fuzzing/results/`. The script deletes this directory at every run, so the results that should be kept must be copied elsewhere first.
+The script creates the starting inputs, builds the fuzzer, runs it for 60 seconds, and prints how many problematic inputs were found. The results are written into `fuzzing/results/`. 
 
 | File | Content |
 | --- | --- |
@@ -61,10 +61,9 @@ libFuzzer calls `LLVMFuzzerTestOneInput` many times, every time with a different
 
 ### 🌱 The seed corpus
 
-A fuzzer works much better when it starts from valid inputs. The generator uses the real `serialize` function of the library to create maps with 0, 1, 10, and 100 elements. In the maps with 10 and 100 elements, every third element is erased, so that the table has empty buckets between the filled ones. Every map is written for both modes, which gives 8 files (`seed_<count>_mode0.bin` and `seed_<count>_mode1.bin`).
+A fuzzer works much better when it starts from valid inputs. The generator uses the real `serialize` function of the library to create maps with 0, 1, 10, and 100 elements. In the maps with 10 and 100 elements, every third element is erased, so that the table has empty buckets between the filled ones. 
 
-### 🛠️ Build and run options
-
+For the measurement, the script adds the following options:
 
 | Option | Meaning |
 | --- | --- |
@@ -83,7 +82,7 @@ A fuzzer works much better when it starts from valid inputs. The generator uses 
 
 ## 📊 4. Results
 
-The fuzzer started from 8 seed files (3192 bytes in total) and stopped at the first problem, because the program is built with `-fno-sanitize-recover=all`. It did not use the whole 60 seconds.
+The fuzzer started from 8 seed files (3192 bytes in total) and stopped at the first problem, because the program is built with <code>&#8209;fno&#8209;sanitize&#8209;recover=all</code>. It did not use the whole 60 seconds.
 
 | Measure | Value |
 | --- | --- |
@@ -130,13 +129,7 @@ void max_load_factor(float ml) {
 
 **Relation to our unit tests:** the tests `test_deserialize_invalid_min_load_factor` and `test_deserialize_invalid_max_load_factor` check values outside the allowed range. They do not check `NaN`, which is the case that the fuzzer found.
 
-**Reproduction of the finding:**
-
-```bash
-./build/fuzzing/fuzz_deserialize fuzzing/results/crash-65158ea0d080008080dee2e4cd95db566b2c688e
-```
-
-The `crash-*` file and `fuzzing_log.txt` are copied to [TODO: location], because the script deletes `fuzzing/results/` at every run.
+⚖️ **Assessment:** this is a real defect in the library, not a false positive of the sanitizer. The conversion of `NaN` to `unsigned long` is undefined behavior according to the C++ standard, and the code reaches it through a normal public path (`deserialize`) with a syntactically valid input in which only one field (the maximum load factor) is changed.
 
 ---
 
