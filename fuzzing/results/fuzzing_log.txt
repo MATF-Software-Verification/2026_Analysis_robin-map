@@ -1,0 +1,35 @@
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 3778362866
+INFO: Loaded 1 modules   (411 inline 8-bit counters): 411 [0x55fc35b997d0, 0x55fc35b9996b), 
+INFO: Loaded 1 PC tables (411 PCs): 411 [0x55fc35b99970,0x55fc35b9b320), 
+INFO:        8 files found in build/fuzzing/corpus
+INFO: seed corpus: files: 8 min: 35b max: 1339b total: 3192b rss: 32Mb
+#10	INITED cov: 122 ft: 237 corp: 8/3192b exec/s: 0 rss: 33Mb
+	NEW_FUNC[1/2]: 0x55fc35b4b820 in tsl::robin_map<int, int, std::hash<int>, std::equal_to<int>, std::allocator<std::pair<int, int>>, true, tsl::rh::power_of_two_growth_policy<2ul>>::~robin_map() /home/miona/Desktop/2026_Analysis_robin-map/robin-map/include/tsl/robin_map.h:91
+	NEW_FUNC[2/2]: 0x55fc35b4f200 in tsl::detail_robin_hash::robin_hash<std::pair<int, int>, tsl::robin_map<int, int, std::hash<int>, std::equal_to<int>, std::allocator<std::pair<int, int>>, true, tsl::rh::power_of_two_growth_policy<2ul>>::KeySelect, tsl::robin_map<int, int, std::hash<int>, std::equal_to<int>, std::allocator<std::pair<int, int>>, true, tsl::rh::power_of_two_growth_policy<2ul>>::ValueSelect, std::hash<int>, std::equal_to<int>, std::allocator<std::pair<int, int>>, true, tsl::rh::power_of_two_growth_policy<2ul>>::insert_value_impl(unsigned long, short, unsigned int, std::pair<int, int>&) /home/miona/Desktop/2026_Analysis_robin-map/robin-map/include/tsl/robin_hash.h:1282
+#12	NEW    cov: 139 ft: 259 corp: 9/3945b lim: 1339 exec/s: 0 rss: 34Mb L: 753/1339 MS: 2 ChangeBinInt-CrossOver-
+#13	NEW    cov: 141 ft: 261 corp: 10/4818b lim: 1339 exec/s: 0 rss: 34Mb L: 873/1339 MS: 1 EraseBytes-
+#17	NEW    cov: 141 ft: 277 corp: 11/5068b lim: 1339 exec/s: 0 rss: 34Mb L: 250/1339 MS: 4 InsertRepeatedBytes-InsertRepeatedBytes-ChangeBinInt-ShuffleBytes-
+#19	NEW    cov: 141 ft: 288 corp: 12/5669b lim: 1339 exec/s: 0 rss: 34Mb L: 601/1339 MS: 2 ChangeBit-EraseBytes-
+#20	NEW    cov: 143 ft: 290 corp: 13/7008b lim: 1339 exec/s: 0 rss: 34Mb L: 1339/1339 MS: 1 ChangeByte-
+#22	NEW    cov: 144 ft: 300 corp: 14/7882b lim: 1339 exec/s: 0 rss: 34Mb L: 874/1339 MS: 2 ChangeBit-InsertByte-
+#23	NEW    cov: 145 ft: 301 corp: 15/7939b lim: 1339 exec/s: 0 rss: 34Mb L: 57/1339 MS: 1 CrossOver-
+#24	NEW    cov: 145 ft: 308 corp: 16/8540b lim: 1339 exec/s: 0 rss: 34Mb L: 601/1339 MS: 1 ShuffleBytes-
+#26	NEW    cov: 146 ft: 309 corp: 17/8575b lim: 1339 exec/s: 0 rss: 34Mb L: 35/1339 MS: 2 ShuffleBytes-ChangeByte-
+#29	NEW    cov: 146 ft: 314 corp: 18/9664b lim: 1339 exec/s: 0 rss: 34Mb L: 1089/1339 MS: 3 ChangeASCIIInt-ChangeByte-CrossOver-
+#30	NEW    cov: 146 ft: 323 corp: 19/9929b lim: 1339 exec/s: 0 rss: 34Mb L: 265/1339 MS: 1 InsertRepeatedBytes-
+#51	NEW    cov: 150 ft: 328 corp: 20/9980b lim: 1339 exec/s: 0 rss: 34Mb L: 51/1339 MS: 1 ChangeBit-
+#57	NEW    cov: 150 ft: 331 corp: 21/10151b lim: 1339 exec/s: 0 rss: 34Mb L: 171/1339 MS: 1 CopyPart-
+#64	NEW    cov: 151 ft: 332 corp: 22/11490b lim: 1339 exec/s: 0 rss: 34Mb L: 1339/1339 MS: 2 ChangeASCIIInt-CopyPart-
+#65	REDUCE cov: 151 ft: 332 corp: 22/11442b lim: 1339 exec/s: 0 rss: 35Mb L: 123/1339 MS: 1 EraseBytes-
+#66	NEW    cov: 152 ft: 339 corp: 23/11888b lim: 1339 exec/s: 0 rss: 35Mb L: 446/1339 MS: 1 CrossOver-
+#72	REDUCE cov: 152 ft: 339 corp: 23/11885b lim: 1339 exec/s: 0 rss: 35Mb L: 32/1339 MS: 1 EraseBytes-
+#73	REDUCE cov: 152 ft: 343 corp: 24/12009b lim: 1339 exec/s: 0 rss: 35Mb L: 124/1339 MS: 1 InsertByte-
+#74	NEW    cov: 152 ft: 346 corp: 25/12610b lim: 1339 exec/s: 0 rss: 35Mb L: 601/1339 MS: 1 CopyPart-
+robin-map/include/tsl/robin_hash.h:1070:34: runtime error: -nan is outside the range of representable values of type 'unsigned long'
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior robin-map/include/tsl/robin_hash.h:1070:34 
+MS: 1 EraseBytes-; base unit: 1ace5692d8e19e5728690d11a514788b6e009839
+0x0,0x1,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x1,0x0,0x6,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x20,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x1,0x0,0x0,0x0,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0x0,0x0,0x34,0x0,0x0,0x0,0x34,0x0,0x0,0x0,0x4,0x0,0x0,0x0,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0x0,0x0,0x1a,0x0,0x0,0x0,0x1a,0x0,0x0,0x0,0x2,0x0,0x0,0x0,0x0,0x0,0x5b,0x0,0x0,0x0,0x5b,0x0,0x0,0x0,0x7,0x0,0x0,0x0,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,
+\000\001\000\000\000\000\000\000\000\001\000\006\000\000\000\000\000\000\000 \000\000\000\000\000\000\000\001\000\000\000\377\377\377\377\377\377\377\377\377\377\377\377\000\0004\000\000\0004\000\000\000\004\000\000\000\377\377\377\377\377\377\377\377\377\377\000\000\032\000\000\000\032\000\000\000\002\000\000\000\000\000[\000\000\000[\000\000\000\007\000\000\000\377\377\377\377\377\377\377\377
+artifact_prefix='fuzzing/results/'; Test unit written to fuzzing/results/crash-65158ea0d080008080dee2e4cd95db566b2c688e
+Base64: AAEAAAAAAAAAAQAGAAAAAAAAACAAAAAAAAAAAQAAAP///////////////wAANAAAADQAAAAEAAAA/////////////wAAGgAAABoAAAACAAAAAABbAAAAWwAAAAcAAAD//////////w==
