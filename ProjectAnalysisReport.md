@@ -66,7 +66,7 @@ In the header analysis there are no errors. The two warnings (`uninitMemberVar` 
 
 ### ✨ 3.3 Static analysis (Clang-tidy)
 
-Clang-tidy was run through the five test sources, so that it sees the templates with concrete types. It reported 372 unique findings in the library headers, from 32 different checks, with no compilation errors and no finding of the Clang Static Analyzer. More than 80% of the findings (307 of 372) belong to four stylistic checks: missing `[[nodiscard]]` (188), type traits (61), pointer arithmetic (45), and `auto` (13). They depend on the C++ standard that the library has to support.
+Clang-tidy was run through the five test sources, so that it sees the templates with concrete types. It reported 372 unique findings in the library headers, from 32 different checks, with no compilation errors and no finding of the Clang Static Analyzer. More than 80% of the findings (307 of 372) belong to four stylistic checks: missing `[[nodiscard]]` (188), type traits (61), pointer arithmetic (45), and `auto` (13). The first two (`[[nodiscard]]` and type traits) depend on the C++ standard that the library has to support, and the pointer arithmetic follows from the design of the hash table.
 
 The checks that can point at defects (`bugprone-*`) produced 7 findings. The one that deserves the most attention is `bugprone-use-after-move` in `robin_hash.h:207-208`, which is most likely a false positive, because the move constructor of `bucket_entry` moves only the base class (an integer hash) and then reads other members. Other notable findings are two adjacent `float` parameters in the constructor of `robin_hash` (the load factors, which can be swapped without a compiler error) and the cognitive complexity of `deserialize_impl` (43, with the threshold 25).
 
@@ -90,8 +90,8 @@ The fuzzer (libFuzzer with AddressSanitizer and UndefinedBehaviorSanitizer) give
 The fuzzer found one problem within the first seconds: **undefined behavior in `robin_hash::max_load_factor` (`robin_hash.h:1070`)**.
 
 - `std::clamp` returns a `NaN` value unchanged, because every comparison with `NaN` is false. The stored maximum load factor is therefore `NaN`, and the product `float(bucket_count()) * NaN` is converted to `size_type` (`unsigned long`). This conversion is undefined behavior according to the C++ standard.
-- The input that caused the problem is a valid serialized map in which only the maximum load factor is changed to the bytes `ff ff ff ff`.
-- The problem can occur only with corrupted or deliberately changed serialized data, because the library never writes `NaN` itself. It is relevant wherever data from an untrusted source is deserialized.
+- The input that caused the problem has the header of a serialized map in which the maximum load factor is stored as the bytes `ff ff ff ff`. The other fields were also changed by the mutations of the fuzzer.
+- The same line is reached by two public paths: by the deserialization of such data, and by a direct call of the public function `max_load_factor(float)` with `NaN`. The library never writes `NaN` itself, but it does not reject it either. It is relevant wherever data from an untrusted source is deserialized.
 - Our unit tests check load factors outside the allowed range, but not `NaN`. A possible fix is to reject `NaN` explicitly (for example with `std::isnan`) or to write the range check so that `NaN` fails it.
 
 During the run, the coverage of the fuzzer grew from 122 to 152 of 411 counters, with 25 inputs in the corpus.
@@ -127,16 +127,17 @@ The function `deserialize_impl` is the central finding of the whole analysis. It
 
 A second observation concerns the way in which the defect was found. Our unit tests check the values of the load factors outside of the allowed range, which covers the expected invalid input. The fuzzer found the case that a human tester does not think of: a floating-point value that is not a number, which passes every comparison. The two methods complement each other.
 
+A third observation is that the defect in `max_load_factor` was reported by none of the static tools (Cppcheck and clang-tidy together produced 464 findings in the headers, none of them on this line). A static tool reasons about the shape of the code, and a conversion of a float to an integer is not suspicious by itself, so the tools could not know that a value can be `NaN`. The value comes from the input of the program, and only the dynamic analysis with a sanitizer, which executed the code with such a value, could show the undefined behavior.
+
 ---
 
 ## ✅ 5. Conclusions
 
-- 🟢 The library is of good quality. Its structure is simple (average CCN 1.4), the static tools found no definite error in the headers, the 133 tests of the project pass with 96.7% of line coverage, and the internal assertions are active during the tests.
+- 🟢 The library is of good quality. Its structure is simple (average CCN 1.4), the static tools found no definite error in the headers, the 133 tests of the project pass with 96.4% of line coverage, and 96.7% together with our four tests, and the internal assertions are active during the tests.
 - 🟢 Most of the static findings (Cppcheck 92, clang-tidy 372) are stylistic suggestions, false positives that follow from the design (raw storage in `bucket_entry`, integer parameters passed by value), or suggestions that depend on the C++ standard.
-- 🔴 The function `deserialize_impl` is the weak point of the library. It is complex, and the fuzzer showed that it does not handle all invalid input: a `NaN` value of the maximum load factor causes undefined behavior (`robin_hash.h:1070`). The problem matters only for data from an untrusted source, but a library that offers deserialization should reject such data.
+- 🔴 The function `deserialize_impl` is the weak point of the library. It is complex, and its checks of the load factors do not reject `NaN`, which causes undefined behavior in `max_load_factor` (`robin_hash.h:1070`). The same line is reached by a direct call of `max_load_factor(NaN)`, so the problem matters for data from an untrusted source and for any caller that passes `NaN`.
 - 🟡 For memory, `tsl::robin_map` uses about as much as `std::unordered_map` in the steady state (about 50 bytes per element in this workload), but it needs a temporary peak during rehashing (72.1 MiB against 49.3 MiB) and it does not release memory when elements are erased.
 - 🟡 Own tests increased the coverage of the code that handles invalid input. The remaining uncovered lines are mostly code that the library never calls or that cannot be reached on a 64-bit system.
-
 
 ### 🛠️ Recommendations
 
@@ -150,7 +151,6 @@ A second observation concerns the way in which the defect was found. Our unit te
 ## ⚠️ 6. Limitations
 
 - The static tools do not understand the full semantics of templates and macros, so every finding was classified manually, and some classifications still depend on checking the source code.
-- The fuzzer ran once and stopped at the first problem. A clean result of a longer run would give more confidence.
+- The fuzzer covers only the deserialization (and the use of the deserialized map), and coverage is measured only for the code that the tests can reach through the public interface.
 - Coverage and the fuzzer cover only the deserialization and the tested interface. Lines that the library never calls cannot be covered through the public interface.
 - The Massif measurement uses one workload (1,000,000 elements of 16 bytes). Other sizes of data and other types of keys give different ratios.
-- [TODO: state whether the problem with `NaN` was reported to the maintainers of robin-map.]
