@@ -18,19 +18,25 @@ sudo apt install clang-18
 
 ## ▶️ 2. Reproduction
 
-From the repository root (or from any directory) run:
+From the repository root run:
 
 ```bash
 chmod +x fuzzing/run_fuzzing.sh
 ./fuzzing/run_fuzzing.sh
 ```
 
-The script creates the starting inputs, builds the fuzzer, runs it for 60 seconds, and prints how many problematic inputs were found. The results are written into `fuzzing/results/`. 
+The script creates the starting inputs, builds the fuzzer, runs it for 60 seconds, and prints how many problematic inputs were found. The results are written into `fuzzing/results/`.
 
 | File | Content |
 | --- | --- |
 | `fuzzing_log.txt` | Full output of libFuzzer and of the sanitizer |
 | `crash-*` | The input that caused a crash (similarly `leak-*`, `timeout-*`, `oom-*`) |
+
+The input that caused a problem can be run again with:
+
+```bash
+build/fuzzing/fuzz_deserialize fuzzing/results/crash-65158ea0d080008080dee2e4cd95db566b2c688e
+```
 
 ---
 
@@ -61,9 +67,11 @@ libFuzzer calls `LLVMFuzzerTestOneInput` many times, every time with a different
 
 ### 🌱 The seed corpus
 
-A fuzzer works much better when it starts from valid inputs. The generator uses the real `serialize` function of the library to create maps with 0, 1, 10, and 100 elements. In the maps with 10 and 100 elements, every third element is erased, so that the table has empty buckets between the filled ones. 
+A fuzzer works much better when it starts from valid inputs. The generator uses the real `serialize` function of the library to create maps with 0, 1, 10, and 100 elements. In the maps with 10 and 100 elements, every third element is erased, so that the table has empty buckets between the filled ones.
 
-For the measurement, the script adds the following options:
+### 🔧 Options
+
+The script uses the following options:
 
 | Option | Meaning |
 | --- | --- |
@@ -96,7 +104,9 @@ The fuzzer started from 8 seed files (3192 bytes in total) and stopped at the fi
 
 UndefinedBehaviorSanitizer reported:
 
+```
 robin-map/include/tsl/robin_hash.h:1070:34: runtime error: -nan is outside the range of representable values of type 'unsigned long'
+```
 
 The failing line is in `robin_hash::max_load_factor(float ml)`:
 
@@ -111,7 +121,7 @@ void max_load_factor(float ml) {
 
 **Cause:** `std::clamp` returns the value unchanged when it is neither below the minimum nor above the maximum. Every comparison with `NaN` is false, so `std::clamp(NaN, min, max)` returns `NaN`. The value is stored in `m_max_load_factor`, the product `float(bucket_count()) * NaN` is `NaN`, and the conversion of `NaN` to `size_type` (`unsigned long`) is undefined behavior according to the C++ standard.
 
-**The input:** the input that caused the problem is a valid serialized map in which only one field is changed. The maximum load factor is stored as the bytes `ff ff ff ff`, which is a `NaN` value.
+**The input:** the input that caused the problem has the header of a serialized map in which the maximum load factor is stored as the bytes `ff ff ff ff`, which is a `NaN` value. The other fields were also changed by the mutations of the fuzzer (for example the minimum load factor is a tiny positive number, and the content of the buckets does not match the number of elements).
 
 | Field | Bytes | Value |
 | --- | --- | --- |
@@ -120,16 +130,18 @@ void max_load_factor(float ml) {
 | Stored hash | `01 00` | 1 |
 | Number of elements | `06 00 00 00 00 00 00 00` | 6 |
 | Bucket count | `20 00 00 00 00 00 00 00` | 32 |
-| Minimum load factor | `01 00 00 00` | a very small positive number (within the range) |
+| Minimum load factor | `01 00 00 00` | a tiny positive number (about 1.4 · 10⁻⁴⁵), within the allowed range |
 | Maximum load factor | `ff ff ff ff` | NaN |
 
-**When it can happen:** only when the serialized data is corrupted or deliberately changed. The library never writes `NaN` itself. The problem is relevant when data from an untrusted source is deserialized. [TODO: check lines 1477 and 1486 of `deserialize_impl`. If the stored load factors are checked with comparisons, `NaN` passes this check too.]
+**Why the check in `deserialize_impl` does not stop it:** the checks of the stored load factors (lines 1475-1491) are comparisons with the allowed range (`max_load_factor < MINIMUM_MAX_LOAD_FACTOR || max_load_factor > MAXIMUM_MAX_LOAD_FACTOR`). Both comparisons with NaN are false, so NaN passes the check and no exception is thrown.
+
+**When it can happen:** the line is reached by two public paths: by the deserialization of data in which the stored maximum load factor is NaN, and by a direct call of the public function `max_load_factor(float)` with NaN. The library never writes NaN itself, but it does not reject it either. The value that the conversion gives is unpredictable, and `m_load_threshold` decides when the table grows.
 
 **Possible fix:** reject `NaN` before the clamp, for example with `std::isnan(ml)`, or write the range check so that `NaN` fails it (`!(ml >= MIN && ml <= MAX)`).
 
 **Relation to our unit tests:** the tests `test_deserialize_invalid_min_load_factor` and `test_deserialize_invalid_max_load_factor` check values outside the allowed range. They do not check `NaN`, which is the case that the fuzzer found.
 
-⚖️ **Assessment:** this is a real defect in the library, not a false positive of the sanitizer. The conversion of `NaN` to `unsigned long` is undefined behavior according to the C++ standard, and the code reaches it through a normal public path (`deserialize`) with a syntactically valid input in which only one field (the maximum load factor) is changed.
+⚖️ **Assessment:** this is a real defect in the library, not a false positive of the sanitizer. The conversion of `NaN` to `unsigned long` is undefined behavior according to the C++ standard, and the code reaches it through public functions (`deserialize` and `max_load_factor`).
 
 ---
 
@@ -137,5 +149,5 @@ void max_load_factor(float ml) {
 
 - 🟢 The fuzzer needs no hand-written test cases. Only the harness is written by hand, and the seed corpus makes the fuzzer reach the deeper code faster.
 - 🔴 The fuzzer found undefined behavior in the first seconds of the run: `max_load_factor` accepts `NaN`, because `std::clamp` does not change it, and then converts it to `unsigned long` (`robin_hash.h:1070`).
-- 🟡 The problem can be triggered only with corrupted serialized data, but it matters wherever data from an untrusted source is deserialized.
-- 🟡 The run stopped at the first problem. Other problems may exist behind it. [TODO: after the problem is fixed, or after the harness is changed to skip `NaN`, run the fuzzer again.]
+- 🟡 The problem can be triggered with corrupted serialized data or with a direct call of `max_load_factor(NaN)`, and it matters wherever data from an untrusted source is deserialized.
+- 🟡 The run stopped at the first problem, so other problems may exist behind it. They were not investigated.
