@@ -64,7 +64,7 @@ The checks are grouped by prefix:
 | `performance-*` | Constructs that are slower than necessary |
 | `readability-*` | Readability and style |
 
-Because many checks are aliases of each other, a single finding is often reported under several names, for example `[cppcoreguidelines-noexcept-swap,performance-noexcept-swap]`.
+Because many checks are aliases of each other, a single finding is often reported under several names, for example `[cppcoreguidelines-noexcept-swap, performance-noexcept-swap]`.
 
 ---
 
@@ -96,19 +96,18 @@ Clang-tidy reports that `other` is used after it was moved. The lines are in the
 ⚖️ **Assessment: most likely a false positive caused by a partial move.** `std::move(other)` in the initializer moves only the base class `bucket_hash`. Judging by the findings at lines 119-138, that base class holds at most a truncated hash of the type `truncated_hash_type`, which is an `unsigned int`, so moving it is the same as copying an integer. The members `m_last_bucket` and `m_dist_from_ideal_bucket` and the value belong to `bucket_entry` and were not moved. The call `other.empty()` is also needed, because it decides whether the value has to be moved. Clang-tidy tracks the variable `other` as a whole and cannot distinguish the moved base class from the other members. [TODO: open `robin_hash.h` lines 119-140 and confirm what the base class `bucket_hash` contains.]
 
 - This constructor is never executed by the tests (see the coverage analysis), and its comment says that it is "never really used", but is needed to support move-only types.
-- [TODO: compare with the `accessMoved` findings of Cppcheck in the analysis with tests.]
 
 #### 2) `bugprone-narrowing-conversions` (`robin_growth_policy.h:237`)
 
 A constant of value 18446744073709551615 (the maximum `unsigned long`) is converted to `double`.
 
-⚖️ **Assessment:** this value cannot be represented exactly in a `double` (a 64-bit double has a 53-bit mantissa), so it is rounded to 2^64. The line is in the class `mod_growth_policy`, close to the finding at line 240 about the constant `1.1`. [TODO: open lines 232-240 and state how the converted value is used. If it only limits the maximal bucket count, the rounding has no practical effect.]
+⚖️ **Assessment: false positive.** This value cannot be represented exactly in a `double` (a 64-bit double has a 53-bit mantissa), so it is rounded to 2^64. The finding is located in the class `mod_growth_policy`. The converted value is used only to compute `MAX_BUCKET_COUNT`, which is the upper bound on the bucket count returned by `max_bucket_count()`. Rounding to 2^64 shifts this bound by a negligible amount, and the bound is unreachable in practice.
 
 #### 3) `bugprone-sizeof-expression` (`robin_hash.h:324`)
 
-Clang-tidy reports a suspicious use of `sizeof(A*)` (the size of a pointer to an aggregate). The same line has a finding about a C-style array (`avoid-c-arrays`).
+Clang-tidy reports a suspicious use of `sizeof(A*)` (the size of a pointer to an aggregate).
 
-⚖️ **Assessment:** [TODO: open line 324. A `sizeof` of a pointer is suspicious when the size of the pointed-to type was intended. State whether the size of the pointer is intended here.]
+⚖️ **Assessment: false positive.** Line 324 declares the raw storage buffer `m_value` as `alignas(value_type) unsigned char m_value[sizeof(value_type)]`. The buffer holds a single `value_type` object, which is constructed with placement new in `set_value_of_empty_bucket` and destroyed manually in `destroy_value`. Because `value_type` is a template parameter, the warning appears only for instantiations where `value_type` is a pointer to an aggregate. In that case the size of the pointer is exactly what is intended, since the buffer must store a value of that pointer type. Using the size of the pointed-to type would be wrong. 
 
 #### 4) `bugprone-easily-swappable-parameters` (3 findings)
 
@@ -124,7 +123,7 @@ Clang-tidy reports a suspicious use of `sizeof(A*)` (the size of a pointer to an
 
 The function `deserialize_impl` has a cognitive complexity of 43, while the threshold is 25.
 
-⚖️ **Assessment:** this is the same function that Lizard reported with a cyclomatic complexity of 19 and a length of 116 lines (see `Lizard.md`). The two tools use different metrics, but both identify `deserialize_impl` as the most complex function of the library.
+⚖️ **Assessment:** this is the same function that Lizard reported with a cyclomatic complexity of 19 and a length of 116 lines (see [`Lizard.md`](../lizard/Lizard.md)). The two tools use different metrics, but both identify `deserialize_impl` as the most complex function of the library.
 
 ### 🤝 4.3 Findings that agree with the other tools
 
