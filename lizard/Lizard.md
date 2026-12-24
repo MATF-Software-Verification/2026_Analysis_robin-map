@@ -131,7 +131,7 @@ The following functions did not exceed any threshold, but have the highest CCN a
 | `StoreHash` compatibility check (`if` and `&&`) | 2 |
 | `min_load_factor` range check (`if` and `\|\|`) | 2 |
 | `max_load_factor` range check (`if` and `\|\|`) | 2 |
-| Empty table check (`bucket_count_ds == 0`) | 1 |
+| Empty table check (`if(bucket_count_ds == 0)`) | 1 |
 | Mode selection (`if (!hash_compatible)`) | 1 |
 | Non-compatible mode: `for` loop, empty-bucket `if`, stored-hash `if` | 3 |
 | Compatible mode: growth policy bucket count check (`if`) | 1 |
