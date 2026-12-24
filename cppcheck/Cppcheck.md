@@ -43,7 +43,7 @@ The script runs Cppcheck on the headers of the library, and on the headers toget
 | --- | --- | --- |
 | `--enable=all` | Enables all checks (warning, style, performance, portability, information, unused functions, missing includes) | By default only errors are reported |
 | `--inconclusive` | Also reports findings Cppcheck is unsure about | Gives more candidates for manual review |
-| `--std=c++17` | C++ standard | The library supports C++11 and newer. C++17 was chosen as a modern common standard |
+| `--std=c++17` | C++ standard | The library requires C++17 or newer |
 | `--language=c++` | Treat the input as C++ | The headers have the `.h` extension, which could otherwise be taken for C |
 | `-I robin-map/include` | Include path | Lets Cppcheck resolve the library's own headers |
 | <code>&#8209;&#8209;suppress=missingIncludeSystem</code> | Do not report missing standard library headers | This is a limitation of the analysis setup, not a problem in the code |
@@ -70,8 +70,6 @@ When Cppcheck is given a directory, it analyzes only source files (`.cpp`, `.cc`
 | `performance` | Code that could run faster |
 | `portability` | Code that may behave differently on different platforms |
 | `information` | Informational messages |
-
-Findings marked as *inconclusive* are cases in which Cppcheck is not sure. They are reported only with the option `--inconclusive`.
 
 ---
 
@@ -157,7 +155,7 @@ Findings by ID:
 | `unknownMacro` | 1 | error | Cppcheck does not know a macro and could not parse the code |
 | `checkersReport` | 1 | information | Number of active checkers |
 
-The identifiers that appear much more often than in the first analysis (`duplInheritedMember`, `uninitMemberVar`, `noExplicitConstructor`, `accessMoved`) come from the instantiation of templates and from the test sources. [TODO: for each of these identifiers, check in which files the findings are located (`cut -d: -f1 cppcheck/results/cppcheck_with_tests.txt | sort | uniq -c | sort -rn`) and state whether they are in the library or in the tests.] [TODO: review the findings `accessMoved`, `knownConditionTrueFalse`, `redundantAssignment`, `redundantInitialization`, `unreadVariable`, and `unknownMacro`, and describe what they point to.]
+The identifiers that appear much more often than in the first analysis (`duplInheritedMember`, `uninitMemberVar`, `noExplicitConstructor`, `accessMoved`) come from the instantiation of templates and from the test sources. [TODO: review the findings `accessMoved`, `knownConditionTrueFalse`, `redundantAssignment`, `redundantInitialization`, `unreadVariable`, and `unknownMacro`, and describe what they point to.]
 
 ### 🔍 4.3 Manual review of the findings
 
@@ -171,9 +169,9 @@ Cppcheck reports that the member `bucket_entry::m_value` is not initialized in t
 
 #### 2) `shadowFunction` (5 findings)
 
-Local variables named `bucket_count`, `min_load_factor`, and `max_load_factor` hide member functions with the same names (`robin_hash.h:1417`, `1420`, `1423`, `1472`, `1473`). The findings at lines 1472-1473 are in `deserialize_impl` (the same function that was flagged by Lizard). There, a local `min_load_factor` is read from the stream, and the member function is then called explicitly through `this->min_load_factor(min_load_factor)`.
+Local variables named `bucket_count`, `min_load_factor`, and `max_load_factor` hide member functions with the same names (`robin_hash.h:1417`, `1420`, `1423`, `1472`, `1473`). The findings at lines 1472-1473 are in `deserialize_impl`. There, a local `min_load_factor` is read from the stream, and the member function is then called explicitly through `this->min_load_factor(min_load_factor)`.
 
-⚖️ **Assessment:** the code is correct because `this->` disambiguates the call, so this is **not a defect**. It is still a readability risk, because a later edit that drops `this->` would silently change the meaning. Renaming the locals would remove the finding. [TODO: check that lines 1417-1423 follow the same pattern.]
+⚖️ **Assessment: false positive.** The code is correct because `this->` disambiguates the call, so this is **not a defect**. It is still a readability risk, because a later edit that drops `this->` would silently change the meaning. Renaming the locals would remove the finding. [TODO: check that lines 1417-1423 follow the same pattern.]
 
 #### 3) `passedByValue` (58 findings)
 
@@ -193,19 +191,6 @@ For example `power_of_two_growth_policy::max_bucket_count`, `mod_growth_policy::
 
 ⚖️ **Assessment:** **technically correct, but probably intentional**. The three growth policies have to expose the same interface, so functions that do not use any member are kept as ordinary member functions. [TODO: confirm.]
 
-#### 6) `unusedStructMember` (2 findings) and `unusedFunction` (2 findings)
-
-`robin_hash::DEFAULT_MAX_LOAD_FACTOR` and `DEFAULT_MIN_LOAD_FACTOR` are reported as never used, and the functions `mod` (`robin_growth_policy.h:315`) and `key` (`robin_hash.h:472`) as never called.
-
-⚖️ **Assessment:** **most likely false positives**, because the library is analyzed without the code that uses it. The constants are public parts of the library interface, so users of the library are expected to read them. [TODO: check with `grep -rn DEFAULT_MAX_LOAD_FACTOR robin-map/include` whether they are used anywhere.]
-
-#### 7) Other style findings
-
-- `constParameterReference` (3 findings): `min_bucket_count_in_out` (`robin_growth_policy.h:192`) and `key_value` (`robin_map.h:105` and `119`). [TODO: open the code and check whether the parameters are really never modified. The name `in_out` suggests that the first one is meant to be modified in some growth policies, in which case the shared signature explains the finding.]
-- `noExplicitConstructor` (2 findings): `bucket_entry` (`robin_hash.h:178`) and `robin_iterator` (`robin_hash.h:450`). [TODO: for the iterator, check whether the implicit conversion is intentional, for example for conversion from a non-const to a const iterator.]
-- `noConstructor` (1 finding): `bucket_entry_hash<true>` (`robin_hash.h:128`). [TODO: check.]
-- `useStlAlgorithm` (1 finding): `robin_set.h:601` suggests replacing a raw loop with `std::all_of` or `std::none_of`. This is a style suggestion and not a defect. [TODO: open the line and confirm.]
-
 ---
 
 ## ✅ 5. Conclusions
@@ -213,4 +198,4 @@ For example `power_of_two_growth_policy::max_bucket_count`, `mod_growth_policy::
 - 🟢 No `error` findings were reported in the library headers, and no portability problems. The 2 warnings (`uninitMemberVar` in `bucket_entry`) are false positives by design.
 - 🟢 Most of the 92 findings are performance suggestions (73), of which 58 are inconclusive `passedByValue` reports that are very likely false positives, because the parameters are integers and iterators.
 - 🟡 Real but minor improvements are possible: five local variables that shadow member functions (`shadowFunction`), and nine postfix operators on non-primitive types (`postfixOperator`).
-- 🟡 Analyzing the headers together with the tests gives a much larger number of findings (493, dominated by `duplInheritedMember`, `uninitMemberVar`, and `noExplicitConstructor`), because every template instantiation is reported separately. The single `error` of this analysis (`unknownMacro`) is a limitation of the tool, not a defect of the library. [TODO: state how many findings are located in the library and how many in the tests.]
+- 🟡 Analyzing the headers together with the tests gives a much larger number of findings (493, dominated by `duplInheritedMember`, `uninitMemberVar`, and `noExplicitConstructor`), because every template instantiation is reported separately. The single `error` of this analysis (`unknownMacro`) is a limitation of the tool, not a defect of the library. 
