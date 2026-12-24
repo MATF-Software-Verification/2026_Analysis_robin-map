@@ -117,7 +117,11 @@ Clang-tidy reports a suspicious use of `sizeof(A*)` (the size of a pointer to an
 | `robin_hash.h:284` | `swap_with_value_in_bucket` |
 | `robin_hash.h:532` | constructor of `robin_hash`: two adjacent `float` parameters |
 
-⚖️ **Assessment:** the two adjacent `float` parameters of the `robin_hash` constructor (the minimum and the maximum load factor) are the most relevant: if they are passed in the wrong order, the code still compiles. This is the same constructor that Lizard reported for having 6 parameters. [TODO: read lines 530-556 and state what the constructor does with a swapped pair of values (for example, whether the values are checked or clamped to the allowed range).]
+⚖️ **Assessment: low-risk finding.** Only the constructor finding (line 532) deserves attention. The other two findings (lines 270 and 284) are not significant: both functions are internal helpers of the bucket class, called only from within the library, so a mix-up of their arguments is not a realistic risk.    
+
+The two adjacent float parameters (`min_load_factor`, `max_load_factor`) can be swapped by a caller without a compile error. The constructor does not compare the two values, but it passes each one to its own setter, which clamps it to a fixed range: the minimum to [0.0, 0.15] and the maximum to [0.2, 0.95]. The ranges do not overlap, so a swapped pair is silently clamped into a valid state (min < max always holds). No exception, undefined behavior, or invariant violation can result. The only effect is that the table may use different load factors than the caller intended.    
+
+This is the same constructor that Lizard reported for having 6 parameters ([`Lizard.md`](../lizard/Lizard.md)). The long parameter list is what makes such a swap possible, but `robin_hash` is an internal class, so the practical risk is low. 
 
 #### 5) `readability-function-cognitive-complexity` (`robin_hash.h:1445`)
 
@@ -141,13 +145,12 @@ Several findings point to the same lines as the findings of the other tools used
 
 ### 🎨 4.4 Findings that are stylistic or depend on the C++ standard
 
-The tests are compiled with C++17 (`cxx_std_17` in `robin-map/tests/CMakeLists.txt`), so the checks that suggest C++14 and C++17 features are active. The suggestions are not defects, and they apply only if the library may require such a standard. [TODO: state the minimal C++ standard that robin-map supports (see its README). If it is C++11, the first three suggestions below are not applicable and the longer forms are intentional. If it is C++17, they are valid style improvements.]
+The tests are compiled with C++17 (`cxx_std_17` in `robin-map/tests/CMakeLists.txt`), so the checks that suggest C++14 and C++17 features are apply. The suggestions are not defects. The library requires C++17 (its README states that the code should work with any C++17 standard-compliant compiler, and C++11 support was dropped in an earlier release), so the suggestions below are valid style improvements, but they have no effect on behavior.
 
-- **`modernize-use-nodiscard` (188 findings)** suggests marking functions that only return a value (`find`, `count`, `contains`, `size`, `empty`, `begin`, `end`, and similar) with `[[nodiscard]]`, so that the compiler warns when the result is ignored. The attribute exists only since C++17.
+- **`modernize-use-nodiscard` (188 findings)** suggests marking functions that only return a value (`find`, `count`, `contains`, `size`, `empty`, `begin`, `end`, and similar) with `[[nodiscard]]`, so that the compiler warns when the result is ignored. The attribute is available since C++17.
 - **`modernize-type-traits` (61 findings)** proposes `std::trait_t<T>` and `std::trait_v<T>` instead of `typename std::trait<T>::type` and `std::trait<T>::value`. The shorter forms were added in C++14 (`_t`) and C++17 (`_v`).
-- **`modernize-concat-nested-namespaces` (2 findings)** suggests writing `namespace tsl::rh { ... }` instead of the nested form `namespace tsl { namespace rh { ... } }`. The short form exists only since C++17.
-- **`modernize-use-auto` (13), `readability-else-after-return` (6), `readability-redundant-access-specifiers` (3), `readability-use-anyofallof` (2), `modernize-use-default-member-init` (3), `readability-simplify-boolean-expr`, `readability-redundant-casting`, `readability-qualified-auto`, `readability-magic-numbers`, `modernize-use-equals-default`** are style suggestions without an effect on behavior.
-
+- **`modernize-concat-nested-namespaces` (2 findings)** suggests writing `namespace tsl::rh { ... }` instead of the nested form `namespace tsl { namespace rh { ... } }`. The short form is available since C++17.
+  
 ---
 
 ## ✅ 5. Conclusions
