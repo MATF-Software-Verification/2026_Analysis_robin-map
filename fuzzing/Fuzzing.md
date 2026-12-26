@@ -46,10 +46,9 @@ build/fuzzing/fuzz_deserialize fuzzing/results/crash-65158ea0d080008080dee2e4cd9
 
 | File | Purpose |
 | --- | --- |
-| `fuzzing/run_fuzzing.sh` | Builds and runs everything and prints the summary |
-| `fuzzing/fuzz_deserialize.cpp` | The fuzz harness (`LLVMFuzzerTestOneInput`) |
-| `fuzzing/corpus_generator.cpp` | Creates the starting inputs (the seed corpus) |
-| `fuzzing/fuzz_common.h` | The map type and helpers shared by both programs |
+| `fuzz_common.h` | The map type and helpers shared by both programs |
+| `fuzz_deserialize.cpp` | The fuzz harness (`LLVMFuzzerTestOneInput`) |
+| `corpus_generator.cpp` | Creates the starting inputs (the seed corpus) |
 
 ### 🎯 The fuzzed map
 
