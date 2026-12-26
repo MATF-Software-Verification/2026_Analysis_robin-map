@@ -41,7 +41,7 @@ The script builds both test programs (the tests of the project and our own tests
 
 ### 🧰 Tests of the project
 
-The tests are built with the CMake project from `robin-map/tests/CMakeLists.txt`. That project defines the test program `tsl_robin_map_tests`, which consists of five test files: `main.cpp`, `custom_allocator_tests.cpp`, `policy_tests.cpp`, `robin_map_tests.cpp`, and `robin_set_tests.cpp`. The project itself compiles the tests with C++17, with the options `-Wall -Wextra -Wold-style-cast -Werror` (every warning is an error), and with `-DTSL_DEBUG -UNDEBUG`, which turns on the internal assertions of the library (`tsl_rh_assert`), so the assertions are checked while the tests run.
+The tests are built with the CMake project from `robin-map/tests/CMakeLists.txt`. That project defines the test program `tsl_robin_map_tests`, which consists of five test files: `main.cpp`, `custom_allocator_tests.cpp`, `policy_tests.cpp`, `robin_map_tests.cpp`, and `robin_set_tests.cpp`. The project itself compiles the tests with C++17, with the options <code>&#8209;Wall &#8209;Wextra &#8209;Wold&#8209;style&#8209;cast &#8209;Werror</code> (every warning is an error), and with `-DTSL_DEBUG -UNDEBUG`, which turns on the internal assertions of the library (`tsl_rh_assert`), so the assertions are checked while the tests run.
 
 For the measurement of coverage, the script adds the following options:
 
@@ -126,8 +126,6 @@ The move constructor (lines 203-214) and the copy assignment operator (lines 216
 #### 2) Error branches of `numeric_cast` (`robin_hash.h:74` and `81`, 2 lines)
  
 The lines that call `TSL_RH_THROW_OR_TERMINATE` in the function `numeric_cast` are never executed, although the function itself is called more than 400,000 times. These branches are reached only when a value cannot be converted safely into another type.
- 
-Inside the library, `numeric_cast` is called only in `deserialize_impl` (`robin_hash.h:1502`, `1519`, and `1534`), to convert the stored values of the type `std::uint64_t` into `size_type`. [TODO: the 400,000 calls most likely come from the test code. Check with `grep -rn numeric_cast robin-map/tests`.]
  
 ⚖️ **Assessment:** on a 64-bit system, `size_type` is an unsigned type of the same width as `std::uint64_t`, so the conversion never changes the value, and the signedness is the same. Therefore the two throws (the value changed after the conversion, and the signedness differs) cannot be reached, and no test can cover them. The first one could be reached only on a 32-bit platform, where `size_type` is narrower than the stored value.
 
