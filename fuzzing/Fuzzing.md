@@ -89,6 +89,10 @@ The script uses the following options:
 
 ## 📊 4. Results
 
+- TODO: uvod u sekciju
+
+### 📋 4.1 Summary
+
 The fuzzer started from 8 seed files (3192 bytes in total) and stopped at the first problem, because the program is built with <code>&#8209;fno&#8209;sanitize&#8209;recover=all</code>. It did not use the whole 60 seconds.
 
 | Measure | Value |
@@ -99,7 +103,7 @@ The fuzzer started from 8 seed files (3192 bytes in total) and stopped at the fi
 | Coverage when the problem was found | 152 of 411 counters, 25 inputs in the corpus (12610 bytes) |
 | Input that caused the problem | `crash-65158ea0d080008080dee2e4cd95db566b2c688e` (128 bytes) |
 
-### 🐞 4.1 Finding: NaN converted to an integer in `max_load_factor`
+### 🐞 4.2 Finding: NaN converted to an integer in `max_load_factor`
 
 UndefinedBehaviorSanitizer reported:
 
@@ -111,16 +115,15 @@ The failing line is in `robin_hash::max_load_factor(float ml)`:
 
 ```cpp
 void max_load_factor(float ml) {
-    m_max_load_factor = std::clamp(ml, float(MINIMUM_MAX_LOAD_FACTOR),
-                                   float(MAXIMUM_MAX_LOAD_FACTOR));
+    m_max_load_factor = std::clamp(ml, float(MINIMUM_MAX_LOAD_FACTOR), float(MAXIMUM_MAX_LOAD_FACTOR));
     m_load_threshold = size_type(float(bucket_count()) * m_max_load_factor);   // line 1070
     tsl_rh_assert(bucket_count() == 0 || m_load_threshold < bucket_count());
 }
 ```
 
-**Cause:** `std::clamp` returns the value unchanged when it is neither below the minimum nor above the maximum. Every comparison with `NaN` is false, so `std::clamp(NaN, min, max)` returns `NaN`. The value is stored in `m_max_load_factor`, the product `float(bucket_count()) * NaN` is `NaN`, and the conversion of `NaN` to `size_type` (`unsigned long`) is undefined behavior according to the C++ standard.
+🔍 **Cause.** `std::clamp` returns the value unchanged when it is neither below the minimum nor above the maximum. Every comparison with `NaN` is false, so `std::clamp(NaN, min, max)` returns `NaN`. The value is stored in `m_max_load_factor`, the product `float(bucket_count()) * NaN` is `NaN`, and the conversion of `NaN` to `size_type` (`unsigned long`) is undefined behavior according to the C++ standard.
 
-**The input:** the input that caused the problem has the header of a serialized map in which the maximum load factor is stored as the bytes `ff ff ff ff`, which is a `NaN` value. The other fields were also changed by the mutations of the fuzzer (for example the minimum load factor is a tiny positive number, and the content of the buckets does not match the number of elements).
+📥 **The input.** The input that caused the problem has the header of a serialized map in which the maximum load factor is stored as the bytes `ff ff ff ff`, which is a `NaN` value. The other fields were also changed by the mutations of the fuzzer (for example the minimum load factor is a tiny positive number, and the content of the buckets does not match the number of elements).
 
 | Field | Bytes | Value |
 | --- | --- | --- |
@@ -132,15 +135,15 @@ void max_load_factor(float ml) {
 | Minimum load factor | `01 00 00 00` | a tiny positive number (about 1.4 · 10⁻⁴⁵), within the allowed range |
 | Maximum load factor | `ff ff ff ff` | NaN |
 
-**Why the check in `deserialize_impl` does not stop it:** the checks of the stored load factors (lines 1475-1491) are comparisons with the allowed range (`max_load_factor < MINIMUM_MAX_LOAD_FACTOR || max_load_factor > MAXIMUM_MAX_LOAD_FACTOR`). Both comparisons with NaN are false, so NaN passes the check and no exception is thrown.
+💡 **Why the check in `deserialize_impl` does not stop it.** The checks of the stored load factors (lines 1475-1491) are comparisons with the allowed range (`max_load_factor < MINIMUM_MAX_LOAD_FACTOR || max_load_factor > MAXIMUM_MAX_LOAD_FACTOR`). Both comparisons with NaN are false, so NaN passes the check and no exception is thrown.
 
-**When it can happen:** the line is reached by two public paths: by the deserialization of data in which the stored maximum load factor is NaN, and by a direct call of the public function `max_load_factor(float)` with NaN. The library never writes NaN itself, but it does not reject it either. The value that the conversion gives is unpredictable, and `m_load_threshold` decides when the table grows.
+💥 **When it can happen.** The line is reached by two public paths: by the deserialization of data in which the stored maximum load factor is NaN, and by a direct call of the public function `max_load_factor(float)` with NaN. The library never writes NaN itself, but it does not reject it either. The value that the conversion gives is unpredictable, and `m_load_threshold` decides when the table grows.
 
-**Possible fix:** reject `NaN` before the clamp, for example with `std::isnan(ml)`, or write the range check so that `NaN` fails it (`!(ml >= MIN && ml <= MAX)`).
+🔨 **Possible fix.** Reject `NaN` before the clamp, for example with `std::isnan(ml)`, or write the range check so that `NaN` fails it (`!(ml >= MIN && ml <= MAX)`).
 
-**Relation to our unit tests:** the tests `test_deserialize_invalid_min_load_factor` and `test_deserialize_invalid_max_load_factor` check values outside the allowed range. They do not check `NaN`, which is the case that the fuzzer found.
+🧪 **Relation to our unit tests.** The tests `test_deserialize_invalid_min_load_factor` and `test_deserialize_invalid_max_load_factor` check values outside the allowed range. They do not check `NaN`, which is the case that the fuzzer found.
 
-⚖️ **Assessment:** this is a real defect in the library, not a false positive of the sanitizer. The conversion of `NaN` to `unsigned long` is undefined behavior according to the C++ standard, and the code reaches it through public functions (`deserialize` and `max_load_factor`).
+⚖️ **Assessment.** This is a real defect in the library, not a false positive of the sanitizer. The conversion of `NaN` to `unsigned long` is undefined behavior according to the C++ standard, and the code reaches it through public functions (`deserialize` and `max_load_factor`).
 
 ---
 
