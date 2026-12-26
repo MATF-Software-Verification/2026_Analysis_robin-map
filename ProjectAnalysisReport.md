@@ -8,17 +8,17 @@ The report summarizes the individual analyses. Every analysis has its own docume
 
 ## 📦 1. Subject of the analysis
 
-robin-map is a header-only C++ library that implements a hash map (`tsl::robin_map`) and a hash set (`tsl::robin_set`) with open addressing and robin hood hashing. The library is written for speed and for a compact layout of data in memory, and its interface is close to `std::unordered_map` and `std::unordered_set`. The code of the library is in four headers (`robin-map/include/tsl/`): `robin_hash.h`, `robin_map.h`, `robin_set.h`, and `robin_growth_policy.h`. About 2100 lines of code (NLOC) are analyzed.
+robin-map is a header-only C++ library that implements a hash map (`tsl::robin_map`) and a hash set (`tsl::robin_set`) with open addressing and robin hood hashing. The library is written for speed and for a compact layout of data in memory, and its interface is close to `std::unordered_map` and `std::unordered_set`. The code of the library is in four headers (`robin-map/include/tsl/`): `robin_hash.h`, `robin_map.h`, `robin_set.h`, and `robin_growth_policy.h`.
 
 The analyses were chosen to cover different kinds of risk:
 
 | Analysis | Tool | Type | Question that it answers |
 | --- | --- | --- | --- |
-| Complexity | Lizard | Static, metrics | Which functions are structurally complex and hard to test? |
 | Static analysis 1 | Cppcheck | Static, defects | Does the code contain suspicious constructs or definite bugs? |
 | Static analysis 2 | Clang-tidy | Static, defects and style | The same question, with a real C++ front end and a broader set of checks |
-| Tests and coverage | Boost.Test, gcov, lcov | Dynamic, tests | How much of the code do the tests execute, and what is missing? |
 | Fuzzing | libFuzzer, ASan, UBSan | Dynamic, random input | Does the deserialization survive corrupted input? |
+| Complexity | Lizard | Static, metrics | Which functions are structurally complex and hard to test? |
+| Tests and coverage | Boost.Test, gcov, lcov | Dynamic, tests | How much of the code do the tests execute, and what is missing? |
 | Memory profiling | Valgrind Massif | Dynamic, memory | How much heap memory does the map use compared to `std::unordered_map`? |
 
 ---
@@ -29,11 +29,11 @@ Every analysis has a script that can be run from the repository root. The result
 
 | Analysis | Script | Main dependencies |
 | --- | --- | --- |
-| Lizard | `lizard/run_lizard.sh` | Python 3 (`venv`) |
 | Cppcheck | `cppcheck/run_cppcheck.sh` | `cppcheck`, `python3-pygments` |
 | Clang-tidy | `clang_tidy/run_clang_tidy.sh` | `clang`, `clang-tidy`, CMake, Boost.Test |
-| Tests and coverage | `unit_tests/run_tests_with_coverage.sh` | `g++`, CMake, Boost.Test, `lcov` 2.0 or newer |
 | Fuzzing | `fuzzing/run_fuzzing.sh` | `clang++-18` |
+| Lizard | `lizard/run_lizard.sh` | Python 3 (`venv`) |
+| Tests and coverage | `unit_tests/run_tests_with_coverage.sh` | `g++`, CMake, Boost.Test, `lcov` 2.0 or newer |
 | Massif | `valgrind/massif/run_massif.sh` | `valgrind`, `g++` |
 
 The static tools were run with strict settings, to surface as many candidates as possible, and every group of findings was then reviewed manually and classified as a real problem, a minor improvement, or a false positive. The thresholds and the options of every tool are explained in the document of the analysis.
@@ -42,18 +42,9 @@ The static tools were run with strict settings, to surface as many candidates as
 
 ## 📊 3. Results of the individual analyses
 
-### 🦎 3.1 Complexity (Lizard)
+- TODO: dodati uvod u sekciju
 
-Lizard measured 338 functions in four headers (2101 lines of code). The library is structurally simple: the average cyclomatic complexity (CCN) is 1.4, and an average function has 4.5 lines of code. With the thresholds CCN 10, length 100, and 5 parameters, only 4 functions (about 1.2%) produced a warning.
-
-| Function | Metric that exceeds the threshold |
-| --- | --- |
-| `robin_hash::deserialize_impl` (`robin_hash.h:1445`) | CCN 19, length 116 lines |
-| `robin_hash::robin_hash`, `robin_map::robin_map`, `robin_set::robin_set` | 6 parameters each |
-
-`deserialize_impl` is the only function that is really complex. The complexity comes from the validation of external input (version, load factors, bucket count) and from two deserialization modes that live in one function. The three constructors are flagged only for the number of parameters, which follows from the interface that is compatible with the standard containers, so they are not a defect.
-
-### 🛡️ 3.2 Static analysis (Cppcheck)
+### 🛡️ 3.1 Static analysis - Cppcheck
 
 Cppcheck was run on the headers alone and on the headers together with the tests, because it examines templates in depth only when they are instantiated.
 
@@ -64,26 +55,13 @@ Cppcheck was run on the headers alone and on the headers together with the tests
 
 In the header analysis there are no errors. The two warnings (`uninitMemberVar` in `bucket_entry`) are false positives by design: the member `m_value` is raw storage whose value is created with placement new only when a bucket is filled, so initializing it in the constructor would be wrong. The 58 inconclusive `passedByValue` findings (integers and iterators) are mostly false positives. Real but minor improvements are five local variables that shadow member functions (`shadowFunction`) and nine postfix operators on non-primitive types (`postfixOperator`). The single `error` of the second analysis (`unknownMacro`) comes from a Boost.Test macro in a test file and is a limitation of the tool. The large number of findings in the second analysis comes from the instantiation of templates and from the test sources, because every instantiation is reported separately.
 
-### ✨ 3.3 Static analysis (Clang-tidy)
+### ✨ 3.2 Static analysis - Clang-tidy
 
 Clang-tidy was run through the five test sources, so that it sees the templates with concrete types. It reported 372 unique findings in the library headers, from 32 different checks, with no compilation errors and no finding of the Clang Static Analyzer. More than 80% of the findings (307 of 372) belong to four stylistic checks: missing `[[nodiscard]]` (188), type traits (61), pointer arithmetic (45), and `auto` (13). The first two (`[[nodiscard]]` and type traits) depend on the C++ standard that the library has to support, and the pointer arithmetic follows from the design of the hash table.
 
 The checks that can point at defects (`bugprone-*`) produced 7 findings. The one that deserves the most attention is `bugprone-use-after-move` in `robin_hash.h:207-208`, which is most likely a false positive, because the move constructor of `bucket_entry` moves only the base class (an integer hash) and then reads other members. Other notable findings are two adjacent `float` parameters in the constructor of `robin_hash` (the load factors, which can be swapped without a compiler error) and the cognitive complexity of `deserialize_impl` (43, with the threshold 25).
 
-### 🧪 3.4 Tests and code coverage
-
-The test suite of the project (Boost.Test) consists of 133 test cases with 334,012 assertions, and all of them pass. The tests use many types of keys and values and all growth policies, and the internal assertions of the library are active. Coverage was measured with `gcov` and `lcov` only for the library headers.
-
-The existing tests serialize and deserialize only valid data. To close this gap, four own tests were written (4 test cases, 42 assertions, all pass). They check that `std::runtime_error` is thrown for an unsupported version, for a minimum load factor below the range, for a maximum load factor above the range, and for a bucket count that does not match the growth policy.
-
-| Measure | Only the tests of the project | With our tests |
-| --- | --- | --- |
-| Lines | 96.4% (875 of 908) | 96.7% (879 of 909) |
-| Functions | 93.4% (2670 of 2860) | 93.3% (2676 of 2869) |
-
-Our tests covered exactly the four target lines (the covered lines grew from 875 to 879). The percentage of functions is slightly lower, because the new instantiations of the templates add functions that are never executed. Of the 30 lines that remain uncovered, 20 are special member functions of `bucket_entry` that the library never calls, and 2 are error branches of `numeric_cast` that cannot be reached on a 64-bit system, because the conversion from `std::uint64_t` to `size_type` never changes the value.
-
-### 🐞 3.5 Fuzzing
+### 🐉 3.3 Fuzzing - libFuzzer
 
 The fuzzer (libFuzzer with AddressSanitizer and UndefinedBehaviorSanitizer) gives random and mutated bytes to the deserialization of `tsl::robin_map<int32_t, int32_t>` with the stored hash. It needs no hand-written test cases: only a harness is written by hand, and a seed corpus of 8 valid serialized maps makes it reach the deeper code faster. The program is built so that it stops at the first problem, so the fuzzer did not use the whole 60 seconds.
 
@@ -96,7 +74,31 @@ The fuzzer found one problem within the first seconds: **undefined behavior in `
 
 During the run, the coverage of the fuzzer grew from 122 to 152 of 411 counters, with 25 inputs in the corpus.
 
-### 📊 3.6 Memory profile (Massif)
+### 🦎 3.4 Complexity - Lizard
+
+Lizard measured 338 functions in four headers (2101 lines of code). The library is structurally simple: the average cyclomatic complexity (CCN) is 1.4, and an average function has 4.5 lines of code. With the thresholds CCN 10, length 100, and 5 parameters, only 4 functions (about 1.2%) produced a warning.
+
+| Function | Metric that exceeds the threshold |
+| --- | --- |
+| `robin_hash::deserialize_impl` (`robin_hash.h:1445`) | CCN 19, length 116 lines |
+| `robin_hash::robin_hash`, `robin_map::robin_map`, `robin_set::robin_set` | 6 parameters each |
+
+`deserialize_impl` is the only function that is really complex. The complexity comes from the validation of external input (version, load factors, bucket count) and from two deserialization modes that live in one function. The three constructors are flagged only for the number of parameters, which follows from the interface that is compatible with the standard containers, so they are not a defect.
+
+### 🧪 3.5 Tests and code coverage
+
+The test suite of the project (Boost.Test) consists of 133 test cases with 334,012 assertions, and all of them pass. The tests use many types of keys and values and all growth policies, and the internal assertions of the library are active. Coverage was measured with `gcov` and `lcov` only for the library headers.
+
+The existing tests serialize and deserialize only valid data. To close this gap, four own tests were written (4 test cases, 42 assertions, all pass). They check that `std::runtime_error` is thrown for an unsupported version, for a minimum load factor below the range, for a maximum load factor above the range, and for a bucket count that does not match the growth policy.
+
+| Measure | Only the tests of the project | With our tests |
+| --- | --- | --- |
+| Lines | 96.4% (875 of 908) | 96.7% (879 of 909) |
+| Functions | 93.4% (2670 of 2860) | 93.3% (2676 of 2869) |
+
+Our tests covered exactly the four target lines (the covered lines grew from 875 to 879). The percentage of functions is slightly lower, because the new instantiations of the templates add functions that are never executed. Of the 30 lines that remain uncovered, 20 are special member functions of `bucket_entry` that the library never calls, and 2 are error branches of `numeric_cast` that cannot be reached on a 64-bit system, because the conversion from `std::uint64_t` to `size_type` never changes the value.
+
+### 📊 3.6 Memory profile - Massif
 
 Massif measured the heap memory of `tsl::robin_map` and `std::unordered_map` in the same workload: the insertion of 1,000,000 pairs of two 64-bit integers, the erasure of the first 500,000 elements, and the destruction of the map.
 
