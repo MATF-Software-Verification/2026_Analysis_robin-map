@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
 # This script:
-#   1. prepares Lizard (a tool that measures the complexity of code)
+#   1. prepares Lizard
 #   2. runs Lizard on the headers of the robin-map library
 #   3. creates reports (text, CSV, and HTML) and opens the HTML report
 #
@@ -24,10 +24,10 @@ cd "$(dirname "$0")/.."
 # The code that is analyzed: the headers of the library.
 TARGET_DIR=robin-map/include
 
-# Directory where the results are stored (stored in git).
+# Directory where the results are stored.
 RESULTS_DIR=lizard/results
 
-# Directory of the Python virtual environment (not stored in git). Lizard is a
+# Directory of the Python virtual environment. Lizard is a
 # Python program. Ubuntu does not allow installing Python packages system-wide,
 # so Lizard is installed in its own environment in the repository.
 VENV_DIR=.venv
