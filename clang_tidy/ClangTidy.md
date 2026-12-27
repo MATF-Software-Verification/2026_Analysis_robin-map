@@ -137,9 +137,10 @@ Several findings point to the same lines as the findings of the other tools used
 | --- | --- | --- |
 | `robin_hash.h:171`, `178` | <code>cppcoreguidelines&#8209;pro&#8209;type&#8209;member&#8209;init</code>: constructor `bucket_entry` does not initialize these fields: `m_value` | Cppcheck `uninitMemberVar` (the only two `warning` findings in the header analysis) |
 | `robin_hash.h:178`, `450` | `hicpp-explicit-conversions`: single-argument constructors must be marked explicit to avoid unintentional implicit conversions | Cppcheck `noExplicitConstructor` |
-| `robin_hash.h:1445` | `readability-function-cognitive-complexity`: function `deserialize_impl` has cognitive complexity of 43 (threshold 25) | Lizard: CCN 19 and 116 lines |
 | `robin_set.h:601` | `readability-use-anyofallof`: replace loop by `std::all_of` | Cppcheck `useStlAlgorithm` |
 | `robin_growth_policy.h:400` | `readability-convert-member-functions-to-static`: method `max_bucket_count` can be made static | Cppcheck `functionStatic` |
+| `robin_hash.h:1445` | `readability-function-cognitive-complexity`: function `deserialize_impl` has cognitive complexity of 43 (threshold 25) | Lizard: CCN 19 and 116 lines |
+| `robin_hash.h:532` | `bugprone-easily-swappable-parameters`: 2 adjacent parameters of constructor `robin_hash` of similar type (`float`) are easily swapped by mistake | Lizard: the same constructor has 6 parameters |
 
 ### 🎨 4.4 Findings that are stylistic or depend on the C++ standard
 
@@ -155,5 +156,6 @@ The tests are compiled with C++17 (`cxx_std_17` in `robin-map/tests/CMakeLists.t
 
 - 🟢 Clang-tidy reported 372 unique findings in the library headers, and none of them is a compilation error or a finding of the Clang Static Analyzer.
 - 🟢 More than 80% of the findings are stylistic or follow from the design of the library.
-- 🟢 Only 7 `bugprone-*` findings were reported. The one that deserves the most attention is `bugprone-use-after-move` in `robin_hash.h:207-208`, which is most likely a false positive caused by a partial move in the move constructor of `bucket_entry`.
-- 🔴 The function `deserialize_impl` is reported by two independent tools (Lizard and clang-tidy cognitive complexity), and it is the best candidate for refactoring. The constructor of `robin_hash` is reported by Lizard and by clang-tidy, because it has many parameters, two of which (the load factors) are of the same type and can be swapped by mistake.
+- 🟢 Only 7 `bugprone-*` findings were reported. The most notable one is `bugprone-use-after-move` in `robin_hash.h:207-208`, which is a false positive caused by a partial move in the move constructor of `bucket_entry`.
+- 🔴 The function `deserialize_impl` is reported by two independent tools (Lizard and clang-tidy cognitive complexity), and it is the best candidate for refactoring.
+- 🟡 The constructor of `robin_hash` is reported by Lizard and by clang-tidy, because it has many parameters, two of which (the load factors) are of the same type and can be swapped by mistake.
