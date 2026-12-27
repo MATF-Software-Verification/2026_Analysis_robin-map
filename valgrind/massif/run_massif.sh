@@ -24,10 +24,10 @@ set -euo pipefail
 # goes two levels up. After this, all paths below are relative to the repository root.
 cd "$(dirname "$0")/../.."
 
-# Directory where the benchmark program is built (temporary, not stored in git).
+# Directory where the benchmark program is built.
 BUILD_DIR=build/massif
 
-# Directory where the results are stored (stored in git).
+# Directory where the results are stored.
 RESULTS_DIR=valgrind/massif/results
 
 # The number of elements that the benchmark inserts into the map.
