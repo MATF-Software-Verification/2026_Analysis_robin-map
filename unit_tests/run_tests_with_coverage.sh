@@ -21,10 +21,10 @@ set -euo pipefail
 # After this, all paths below are relative to the repository root.
 cd "$(dirname "$0")/.."
 
-# Directory where the tests are built (temporary files, not stored in git).
+# Directory where the tests are built.
 BUILD_DIR=build/coverage
 
-# Directory where the results are stored (stored in git).
+# Directory where the results are stored.
 RESULTS_DIR=unit_tests/results
 
 # Path of the test program that is created by the build
@@ -45,13 +45,8 @@ IGNORE=mismatch,mismatch
 
 # --- Preparation --------------------------------------------------------------
 
-# Delete the old files: the temporary build directory and the old results.
-# The build must start from scratch, because an old CMake cache could keep the
-# settings of an earlier build (for example with a different compiler), and then
-# no coverage data would be created.
+# Delete the old files and create new.
 rm -rf "$BUILD_DIR" "$RESULTS_DIR"
-
-# Create an empty directory for the new results.
 mkdir -p "$RESULTS_DIR"
 
 # --- 1. Build the tests with coverage measurement -----------------------------
