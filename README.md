@@ -54,21 +54,21 @@ sudo apt install git build-essential cmake libboost-test-dev lcov \
 | ----------------------------------------- | ----------------------------------------------------------------------------- | --------------------------------------------------- | ------------------------------------------------------------------ |
 | ✨ Clang-tidy                             | Static analysis and style checks of the library headers                       | 372 findings in the headers, none from the Clang Static Analyzer | [`clang_tidy/ClangTidy.md`](clang_tidy/ClangTidy.md)               |
 | 🛡️ Cppcheck                               | Library headers (`robin-map/include`), alone and together with the tests      | 92 findings in the headers, no errors               | [`cppcheck/Cppcheck.md`](cppcheck/Cppcheck.md)                     |
-| 🐉 LibFuzzer with AddressSanitizer and UndefinedBehaviorSanitizer | Randomized sequences of map operations compared against `std::unordered_map` | [TODO]                | [`fuzzing/Fuzzing.md`](fuzzing/Fuzzing.md)                         |
+| 🐉 LibFuzzer with AddressSanitizer and UndefinedBehaviorSanitizer | Deserialization of tsl::robin_map from random and mutated bytes, followed by the use of the resulting map | 1 real defect: NaN passes the load factor checks and causes undefined behavior in `max_load_factor` (`robin_hash.h:1070`) | [`fuzzing/Fuzzing.md`](fuzzing/Fuzzing.md)                         |
 | 🦎 Lizard                                 | Structural complexity of the library headers                                  | 4 warnings in 338 functions, only `deserialize_impl` is complex | [`lizard/Lizard.md`](lizard/Lizard.md)                             |
-| 🧪 Boost.Test tests with lcov coverage    | Hash maps and sets, iterators, erasure, rehashing, growth policies            | [TODO]                                              | [`unit_tests/Tests.md`](unit_tests/Tests.md)                       |
-| 📊 Valgrind Massif                        | Heap usage of `tsl::robin_map` and `std::unordered_map` on the same workload  | [TODO]                                              | [`valgrind/massif/Massif.md`](valgrind/massif/Massif.md)           |
+| 🧪 Boost.Test tests with lcov coverage    | Hash maps and sets, iterators, erasure, rehashing, growth policies            | 133 test cases of the project and 4 own test cases, all pass; 96.7% line coverage (96.4% without our tests) | [`unit_tests/Tests.md`](unit_tests/Tests.md) |
+| 📊 Valgrind Massif                        | Heap usage of `tsl::robin_map` and `std::unordered_map` on the same workload  | Peak heap of 72.1 MiB against 49.3 MiB for `std::unordered_map`; the peak is temporary, in the steady state both use about 50 bytes per element | [`valgrind/massif/Massif.md`](valgrind/massif/Massif.md)           |
 
 Each tool has its own directory containing the results, instructions, and a script that reproduces them.
 
 ## ✅ Conclusions
 
-- ✨ [TODO: conclusion about clang-tidy]
-- 🛡️ [TODO: conclusion about Cppcheck]
-- 🐉 [TODO: conclusion about libFuzzer and the sanitizers]
-- 🦎 [TODO: conclusion about Lizard]
-- 🧪 [TODO: conclusion about the tests and code coverage]
-- 📊 [TODO: conclusion about Massif]
+- ✨ Clang-tidy reported 372 findings in the headers, none of them from the Clang Static Analyzer, and more than 80% are stylistic or follow from the design of the library. Only 7 are `bugprone-*` findings, and the most notable one (`bugprone-use-after-move` in `bucket_entry`) is a false positive caused by a partial move. The most complex function is `deserialize_impl` (cognitive complexity 43).
+- 🛡️ Cppcheck reported 92 findings in the headers and no errors. The 2 warnings (`uninitMemberVar` in `bucket_entry`) are false positives by design, and most of the other findings are performance suggestions, mainly inconclusive `passedByValue` reports. The real but minor improvements are five local variables that shadow member functions and nine postfix operators.
+- 🐉 The fuzzer found one real defect in the first seconds of the run: `NaN` passes the checks of the load factors, `std::clamp` does not change it, and its conversion to `unsigned long` in `max_load_factor` is undefined behavior. It is reachable through `deserialize` and through a direct call, and none of the static tools reported it.
+- 🦎 Lizard reported 4 warnings in 338 functions. Only `deserialize_impl` is really complex (CCN 19, 116 lines), and it is the only refactoring candidate. The other three warnings are constructors with 6 parameters.
+- 🧪 All 133 test cases of the project and our 4 test cases pass, and together they cover 96.7% of the lines and 93.3% of the functions of the headers. Our tests cover the four branches of `deserialize_impl` that reject invalid input, and most of the remaining uncovered lines are code that the library never calls.
+- 📊 `tsl::robin_map` has a higher peak heap usage than `std::unordered_map` (72.1 MiB against 49.3 MiB), but the peak is temporary and appears only during the last rehashing. In the steady state both use about the same memory, and `tsl::robin_map` does not release memory when elements are erased.
 
 📝 Detailed methodology, results and conclusions are recorded in [`ProjectAnalysisReport.md`](ProjectAnalysisReport.md).
 
