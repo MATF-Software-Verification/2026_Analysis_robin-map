@@ -93,9 +93,9 @@ These findings were reviewed manually.
 
 Clang-tidy reports that `other` is used after it was moved. The lines are in the move constructor of `bucket_entry` (lines 203-214), which starts with `bucket_hash(std::move(other))`, and then reads `other.m_last_bucket` and calls `other.empty()`.
 
-⚖️ **Assessment: most likely a false positive caused by a partial move.** `std::move(other)` in the initializer moves only the base class `bucket_hash`. Judging by the findings at lines 119-138, that base class holds at most a truncated hash of the type `truncated_hash_type`, which is an `unsigned int`, so moving it is the same as copying an integer. The members `m_last_bucket` and `m_dist_from_ideal_bucket` and the value belong to `bucket_entry` and were not moved. The call `other.empty()` is also needed, because it decides whether the value has to be moved. Clang-tidy tracks the variable `other` as a whole and cannot distinguish the moved base class from the other members. [TODO: open `robin_hash.h` lines 119-140 and confirm what the base class `bucket_hash` contains.]
+⚖️ **Assessment: false positive caused by a partial move.** `std::move(other)` in the initializer list converts `other` to `bucket_hash&&`, so only the base class `bucket_hash (bucket_entry_hash<StoreHash>)` is moved. That base class holds a single `std::uint32_t` (`m_hash`, the truncated hash) when `StoreHash` is true and nothing when it is false, so its move is a copy of an integer. The later reads of `other` (`m_last_bucket`, `empty()`, which only compares `m_dist_from_ideal_bucket` with the empty marker, and the final assertion) access plain members that were not moved. The value itself is moved on purpose in the constructor body (`std::move(other.value())`), and only after `other.empty()` has confirmed that a value is stored. Clang-tidy tracks other as a whole and cannot distinguish the moved base class from the remaining members.
 
-- This constructor is never executed by the tests (see the coverage analysis), and its comment says that it is "never really used", but is needed to support move-only types.
+- This constructor is never executed by the tests (see [`Tests.md`](../unit_tests/Tests.md)). Its comment says that it is "never really used", but it is needed because `resize` must be callable on an empty `std::vector<bucket_entry>` and move-only types must be supported.
 
 #### 2) `bugprone-narrowing-conversions` (`robin_growth_policy.h:237`)
 
@@ -119,9 +119,9 @@ Clang-tidy reports a suspicious use of `sizeof(A*)` (the size of a pointer to an
 
 ⚖️ **Assessment: low-risk finding.** Only the constructor finding (line 532) deserves attention. The other two findings (lines 270 and 284) are not significant: both functions are internal helpers of the bucket class, called only from within the library, so a mix-up of their arguments is not a realistic risk.    
 
-The two adjacent float parameters (`min_load_factor`, `max_load_factor`) can be swapped by a caller without a compile error. The constructor does not compare the two values, but it passes each one to its own setter, which clamps it to a fixed range: the minimum to [0.0, 0.15] and the maximum to [0.2, 0.95]. The ranges do not overlap, so a swapped pair is silently clamped into a valid state (min < max always holds). No exception, undefined behavior, or invariant violation can result. The only effect is that the table may use different load factors than the caller intended.    
+- The two adjacent float parameters (`min_load_factor`, `max_load_factor`) can be swapped by a caller without a compile error. The constructor does not compare the two values, but it passes each one to its own setter, which clamps it to a fixed range: the minimum to [0.0, 0.15] and the maximum to [0.2, 0.95]. The ranges do not overlap, so a swapped pair is silently clamped into a valid state (min < max always holds). No exception, undefined behavior, or invariant violation can result. The only effect is that the table may use different load factors than the caller intended.    
 
-This is the same constructor that Lizard reported for having 6 parameters ([`Lizard.md`](../lizard/Lizard.md)). The long parameter list is what makes such a swap possible, but `robin_hash` is an internal class, so the practical risk is low. 
+- This is the same constructor that Lizard reported for having 6 parameters (see [`Lizard.md`](../lizard/Lizard.md)). The long parameter list is what makes such a swap possible, but `robin_hash` is an internal class, so the practical risk is low. 
 
 #### 5) `readability-function-cognitive-complexity` (`robin_hash.h:1445`)
 
@@ -133,15 +133,13 @@ The function `deserialize_impl` has a cognitive complexity of 43, while the thre
 
 Several findings point to the same lines as the findings of the other tools used in this analysis. That independent tools agree makes these places more significant.
 
-| Place | clang-tidy | Other tool |
+| Place | Clang-tidy | Other tool |
 | --- | --- | --- |
-| `robin_hash.h:171`, `178` (`bucket_entry`) | `pro-type-member-init`: `m_value` is not initialized | Cppcheck `uninitMemberVar` (the only two `warning` findings in the header analysis) |
-| `robin_hash.h:178`, `450` | `hicpp-explicit-conversions` | Cppcheck `noExplicitConstructor` |
-| `robin_hash.h:530` (constructor of `robin_hash`) | `pro-type-member-init` (three members) and `easily-swappable-parameters` (two `float` parameters) | Lizard: the same constructor has 6 parameters |
-| `robin_hash.h:1445` (`deserialize_impl`) | `function-cognitive-complexity`: 43 | Lizard: CCN 19 and 116 lines |
-| `robin_set.h:601` | `readability-use-anyofallof`: replace the loop by `std::all_of` | Cppcheck `useStlAlgorithm` |
-| `robin_growth_policy.h:400` (`prime_growth_policy::max_bucket_count`) | `convert-member-functions-to-static` | Cppcheck `functionStatic` |
-| `robin_hash.h:207`, `208` | `bugprone-use-after-move` | Cppcheck `accessMoved` in the analysis with tests [TODO: verify the location] |
+| `robin_hash.h:171`, `178` | <code>cppcoreguidelines&#8209;pro&#8209;type&#8209;member&#8209;init</code>: constructor `bucket_entry` does not initialize these fields: `m_value` | Cppcheck `uninitMemberVar` (the only two `warning` findings in the header analysis) |
+| `robin_hash.h:178`, `450` | `hicpp-explicit-conversions`: single-argument constructors must be marked explicit to avoid unintentional implicit conversions | Cppcheck `noExplicitConstructor` |
+| `robin_hash.h:1445` | `readability-function-cognitive-complexity`: function `deserialize_impl` has cognitive complexity of 43 (threshold 25) | Lizard: CCN 19 and 116 lines |
+| `robin_set.h:601` | `readability-use-anyofallof`: replace loop by `std::all_of` | Cppcheck `useStlAlgorithm` |
+| `robin_growth_policy.h:400` | `readability-convert-member-functions-to-static`: method `max_bucket_count` can be made static | Cppcheck `functionStatic` |
 
 ### 🎨 4.4 Findings that are stylistic or depend on the C++ standard
 
