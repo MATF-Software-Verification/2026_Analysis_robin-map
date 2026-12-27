@@ -26,17 +26,16 @@ set -euo pipefail
 # After this, all paths below are relative to the repository root.
 cd "$(dirname "$0")/.."
 
-# The compiler used to prepare the compilation database. Change the name if
-# you have a different version of clang (for example clang++ or clang++-17).
+# The compiler used to prepare the compilation database.
 CXX_COMPILER=clang++-18
 
-# Directory where CMake writes its files (temporary, not stored in git).
+# Directory where CMake writes its files.
 BUILD_DIR=build/clang_tidy
 
 # The configuration of clang-tidy: which checks are enabled.
 CONFIG_FILE=clang_tidy/.clang-tidy
 
-# Directory where the results are stored (stored in git).
+# Directory where the results are stored.
 RESULTS_DIR=clang_tidy/results
 
 # The files of the results:
@@ -49,10 +48,8 @@ BY_CHECK=$RESULTS_DIR/clang_tidy_library_by_check.txt
 
 # --- Preparation --------------------------------------------------------------
 
-# Delete the old files: the temporary build directory and the old results.
+# Delete the old files and create an empty directory for the new results.
 rm -rf "$BUILD_DIR" "$RESULTS_DIR"
-
-# Create an empty directory for the new results.
 mkdir -p "$RESULTS_DIR"
 
 # --- 1. Compilation database --------------------------------------------------
@@ -110,12 +107,15 @@ sed "s#$PWD/##g" "$FULL" \
 # Count how many findings each check reported:
 #   grep -oE  prints only the name of the check, which is at the end of the line
 #             in square brackets, for example [modernize-use-auto]
+#   sed -E    adds space after comma
 #   sort      puts the same names next to each other
 #   uniq -c   counts the same names
 #   sort -rn  orders the list from the most frequent check
 # Some checks are aliases of each other, so a finding can be listed under
-# several names, for example [check-a,check-b].
-grep -oE '\[[^]]+\]$' "$LIBRARY" | sort | uniq -c | sort -rn > "$BY_CHECK" || true
+# several names, for example [check-a, check-b].
+grep -oE '\[[^]]+\]$' "$LIBRARY" \
+  | sed -E 's/,([^ ])/, \1/g' \
+  | sort | uniq -c | sort -rn > "$BY_CHECK" || true
 
 # Print the number of findings (one line per finding in the file).
 echo "Findings in the library headers: $(wc -l < "$LIBRARY") (details in $RESULTS_DIR)"
