@@ -24,14 +24,13 @@ set -euo pipefail
 # After this, all paths below are relative to the repository root.
 cd "$(dirname "$0")/.."
 
-# The compiler. libFuzzer is a part of Clang. Change the name if you have a
-# different version of clang (for example clang++).
+# The compiler. libFuzzer is a part of Clang.
 CXX_COMPILER=clang++-18
 
-# Directory where the programs and the corpus are built (temporary, not stored in git).
+# Directory where the programs and the corpus are built.
 BUILD_DIR=build/fuzzing
 
-# Directory where the results are stored (stored in git).
+# Directory where the results are stored.
 RESULTS_DIR=fuzzing/results
 
 # How long the fuzzer runs, in seconds.
