@@ -25,10 +25,10 @@ set -euo pipefail
 # After this, all paths below are relative to the repository root.
 cd "$(dirname "$0")/.."
 
-# Directory where the results are stored (stored in git).
+# Directory where the results are stored.
 RESULTS_DIR=cppcheck/results
 
-# Directory for temporary files (not stored in git).
+# Directory for temporary files.
 BUILD_DIR=build/cppcheck
 
 # The C++ standard used by the analysis.
@@ -68,16 +68,12 @@ TEMPLATE='{file}:{line}:{column}: {severity}: {message} [{id}]'
 
 # --- Preparation --------------------------------------------------------------
 
-# Delete the old results and the temporary files.
+# Delete the old files and create new.
 rm -rf "$RESULTS_DIR" "$BUILD_DIR"
-
-# Create empty directories for the new results and the temporary files.
 mkdir -p "$RESULTS_DIR" "$BUILD_DIR"
 
 # --- 1. Analysis of the headers -----------------------------------------------
 
-# Tell the user that the analysis has started, because it can take a while
-# (especially the analysis together with the tests).
 echo "Running Cppcheck (this can take a while) ..."
 
 # Cppcheck prints its findings to the error channel (stderr), so the file is
