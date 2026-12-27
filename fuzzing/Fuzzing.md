@@ -89,7 +89,7 @@ The script uses the following options:
 
 ## 📊 4. Results
 
-- TODO: uvod u sekciju
+This section presents the results of the fuzzing run. Section 4.1 summarizes the run: the seed corpus, the coverage, and the input that stopped the fuzzer. Section 4.2 describes the finding: the cause, the input that triggers it, a possible fix, and an assessment.
 
 ### 📋 4.1 Summary
 
@@ -143,7 +143,7 @@ void max_load_factor(float ml) {
 
 🧪 **Relation to our unit tests.** The tests `test_deserialize_invalid_min_load_factor` and `test_deserialize_invalid_max_load_factor` check values outside the allowed range. They do not check `NaN`, which is the case that the fuzzer found.
 
-⚖️ **Assessment.** This is a real defect in the library, not a false positive of the sanitizer. The conversion of `NaN` to `unsigned long` is undefined behavior according to the C++ standard, and the code reaches it through public functions (`deserialize` and `max_load_factor`).
+⚖️ **Assessment: true positive.** This is a real defect in the library, not a false positive of the sanitizer. The conversion of `NaN` to `unsigned long` is undefined behavior according to the C++ standard, and the code reaches it through public functions (`deserialize` and `max_load_factor`).
 
 ---
 
