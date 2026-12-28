@@ -8,7 +8,7 @@ The report summarizes the individual analyses. Every analysis has its own docume
 
 ## 📦 1. Subject of the analysis
 
-robin-map is a header-only C++ library that implements a hash map (`tsl::robin_map`) and a hash set (`tsl::robin_set`) with open addressing and robin hood hashing. The library is written for speed and for a compact layout of data in memory, and its interface is close to `std::unordered_map` and `std::unordered_set`. The code of the library is in four headers (`robin-map/include/tsl/`): `robin_hash.h`, `robin_map.h`, `robin_set.h`, and `robin_growth_policy.h`.
+Robin-map is a header-only C++ library that implements a hash map (`tsl::robin_map`) and a hash set (`tsl::robin_set`) with open addressing and robin hood hashing. The library is written for speed and for a compact layout of data in memory, and its interface is close to `std::unordered_map` and `std::unordered_set`. The code of the library is in four headers (`robin-map/include/tsl/`): `robin_hash.h`, `robin_map.h`, `robin_set.h`, and `robin_growth_policy.h`. The analyzed commit of the branch `master` is `91362aab8f2c63ef90bf7c21fb2c3283ded5ae48`.
 
 The analyses were chosen to cover different kinds of risk:
 
@@ -29,7 +29,7 @@ Every analysis has a script that can be run from the repository root. The result
 
 | Analysis | Script | Main dependencies |
 | --- | --- | --- |
-| Cppcheck | `cppcheck/run_cppcheck.sh` | `cppcheck`, `python3-pygments` |
+| Cppcheck | `cppcheck/run_cppcheck.sh` | `cppcheck`, <code>python3&#8209;pygments</code> |
 | Clang-tidy | `clang_tidy/run_clang_tidy.sh` | `clang`, `clang-tidy`, CMake, Boost.Test |
 | Fuzzing | `fuzzing/run_fuzzing.sh` | `clang++-18` |
 | Lizard | `lizard/run_lizard.sh` | Python 3 (`venv`) |
@@ -42,7 +42,7 @@ The static tools were run with strict settings, to surface as many candidates as
 
 ## 📊 3. Results of the individual analyses
 
-- TODO: dodati uvod u sekciju
+This section summarizes the result of every analysis in the order of the table in section 1: Cppcheck (section 3.1), clang-tidy (3.2), fuzzing (3.3), Lizard (3.4), tests and code coverage (3.5), and Massif (3.6). The exact numbers, the configuration, and the manual review of the findings are in the document of each analysis.
 
 ### 🛡️ 3.1 Static analysis - Cppcheck
 
@@ -51,7 +51,7 @@ Cppcheck was run on the headers alone and on the headers together with the tests
 | Analysis | error | warning | performance | style | information | Total |
 | --- | --- | --- | --- | --- | --- | --- |
 | Headers only | 0 | 2 | 73 | 16 | 1 | 92 |
-| Headers with tests | 1 | 313 | 86 | 90 | 3 | 493 |
+| Headers with tests | 1 | 313 | 86 | 90 | 1 | 491 |
 
 In the header analysis there are no errors. The two warnings (`uninitMemberVar` in `bucket_entry`) are false positives by design: the member `m_value` is raw storage whose value is created with placement new only when a bucket is filled, so initializing it in the constructor would be wrong. The 58 inconclusive `passedByValue` findings (integers and iterators) are mostly false positives. Real but minor improvements are five local variables that shadow member functions (`shadowFunction`) and nine postfix operators on non-primitive types (`postfixOperator`). The single `error` of the second analysis (`unknownMacro`) comes from a Boost.Test macro in a test file and is a limitation of the tool. The large number of findings in the second analysis comes from the instantiation of templates and from the test sources, because every instantiation is reported separately.
 
@@ -59,7 +59,7 @@ In the header analysis there are no errors. The two warnings (`uninitMemberVar` 
 
 Clang-tidy was run through the five test sources, so that it sees the templates with concrete types. It reported 372 unique findings in the library headers, from 32 different checks, with no compilation errors and no finding of the Clang Static Analyzer. More than 80% of the findings (307 of 372) belong to four stylistic checks: missing `[[nodiscard]]` (188), type traits (61), pointer arithmetic (45), and `auto` (13). The first two (`[[nodiscard]]` and type traits) depend on the C++ standard that the library has to support, and the pointer arithmetic follows from the design of the hash table.
 
-The checks that can point at defects (`bugprone-*`) produced 7 findings. The one that deserves the most attention is `bugprone-use-after-move` in `robin_hash.h:207-208`, which is most likely a false positive, because the move constructor of `bucket_entry` moves only the base class (an integer hash) and then reads other members. Other notable findings are two adjacent `float` parameters in the constructor of `robin_hash` (the load factors, which can be swapped without a compiler error) and the cognitive complexity of `deserialize_impl` (43, with the threshold 25).
+The checks that can point at defects (`bugprone-*`) produced 7 findings, and none of them is a defect. The most notable one is `bugprone-use-after-move` in `robin_hash.h:207-208`, which is a false positive caused by a partial move: the move constructor of `bucket_entry` moves only the base class (an integer hash) and then reads other members.  The narrowing conversion in `robin_growth_policy.h:237` is technically correct but has no practical effect, and `sizeof(value_type)` in `robin_hash.h:324` is intentional. Other notable findings are two adjacent `float` parameters in the constructor of `robin_hash` (the load factors, which can be swapped without a compiler error) and the cognitive complexity of `deserialize_impl` (43, with the threshold 25).
 
 ### 🐉 3.3 Fuzzing - libFuzzer
 
@@ -96,7 +96,7 @@ The existing tests serialize and deserialize only valid data. To close this gap,
 | Lines | 96.4% (875 of 908) | 96.7% (879 of 909) |
 | Functions | 93.4% (2670 of 2860) | 93.3% (2676 of 2869) |
 
-Our tests covered exactly the four target lines (the covered lines grew from 875 to 879). The percentage of functions is slightly lower, because the new instantiations of the templates add functions that are never executed. Of the 30 lines that remain uncovered, 20 are special member functions of `bucket_entry` that the library never calls, and 2 are error branches of `numeric_cast` that cannot be reached on a 64-bit system, because the conversion from `std::uint64_t` to `size_type` never changes the value.
+Our tests covered exactly the four target lines (the covered lines grew from 875 to 879). The percentage of functions is slightly lower, because the new instantiations of the templates add functions that are never executed. Of the 30 lines that remain uncovered, 20 are special member functions of `bucket_entry` that the library never calls, and 2 are error branches of `numeric_cast` that cannot be reached on a 64-bit system, because the conversion from `std::uint64_t` to `size_type` never changes the value. The remaining lines include two `gcov` artifacts (the call of `std::clamp` in the load factor setters, which was executed) and one defensive branch for a very bad hash function (`robin_hash.h:1299`).
 
 ### 📊 3.6 Memory profile - Massif
 
@@ -109,7 +109,7 @@ Massif measured the heap memory of `tsl::robin_map` and `std::unordered_map` in 
 
 - The peak of `tsl::robin_map` (about 46% higher) is temporary. It appears during the last rehashing, when the old array of buckets (24 MiB) and the new array (48 MiB) exist at the same time. After that, the map uses 48 MiB, which is about 50 bytes per element, about the same as `std::unordered_map`.
 - `std::unordered_map` spends almost a third of its memory (15.3 MiB) on the bookkeeping of the allocator, because it allocates every element separately. `tsl::robin_map` keeps all elements in one array and has practically no such overhead.
-- The erasure of half of the elements does not reduce the memory of `tsl::robin_map`. The table shrinks only on a later insertion, and the whole array is freed when the map is destroyed.
+- The erasure of half of the elements does not reduce the memory of `tsl::robin_map`. The table shrinks only on a later insertion, and only if the load factor has fallen below the minimum load factor (0 by default, so by default never). The whole array is freed when the map is destroyed. In `std::unordered_map` every erased element frees its node, so the heap falls from 49.3 MiB to 30.1 MiB after the erasure.
 - The result depends on the number of elements, because the memory of `tsl::robin_map` grows in steps (the size of the table is a power of two).
 
 ---
@@ -120,10 +120,10 @@ The most valuable conclusions come from places where independent tools point at 
 
 | Place | Findings of the tools |
 | --- | --- |
-| `deserialize_impl` (`robin_hash.h:1445`) | Lizard: CCN 19 and 116 lines. Clang-tidy: cognitive complexity 43. Coverage: the 4 branches that reject invalid input were not covered by the tests of the project. Fuzzing: the problem with `NaN`, found through `max_load_factor`, which `deserialize_impl` calls with the stored value. |
-| Constructor of `robin_hash` (`robin_hash.h:530`) | Lizard: 6 parameters. Clang-tidy: two adjacent `float` parameters that can be swapped. |
-| `bucket_entry` (`robin_hash.h:171-231`) | Cppcheck and clang-tidy: `m_value` is not initialized (a false positive by design). Clang-tidy: use after move (most likely a false positive). Coverage: the move constructor and the copy assignment operator (20 lines) are never executed. |
-| `robin_set.h:601` | Cppcheck (`useStlAlgorithm`) and clang-tidy (`use-anyofallof`): a raw loop could be replaced by an STL algorithm. |
+| `deserialize_impl` (`robin_hash.h:1445`) | **Lizard**: CCN 19 and 116 lines. **Clang-tidy**: cognitive complexity 43. **Coverage**: the 4 branches that reject invalid input were not covered by the tests of the project (our tests cover them now). **Fuzzing**: the problem with `NaN`, found through `max_load_factor`, which `deserialize_impl` calls with the stored value. |
+| Constructor of `robin_hash` (`robin_hash.h:530`) | **Lizard**: 6 parameters. **Clang-tidy**: two adjacent `float` parameters that can be swapped. |
+| `bucket_entry` (`robin_hash.h:171-231`) | **Cppcheck** and **clang-tidy**: `m_value` is not initialized (a false positive by design). **Clang-tidy**: use after move (a false positive caused by a partial move). **Coverage**: the move constructor and the copy assignment operator (20 lines) are never executed. |
+| `robin_set.h:601` | **Cppcheck** (`useStlAlgorithm`) and **clang-tidy** (`use-anyofallof`): a raw loop could be replaced by an STL algorithm. |
 
 The function `deserialize_impl` is the central finding of the whole analysis. It is the most complex function of the library, it parses data from an external source, its rejection branches were not covered by the existing tests, and the dynamic analysis found a real defect in the code that it calls. Complexity, missing tests, and a defect meet in the same place.
 
@@ -139,7 +139,7 @@ A third observation is that the defect in `max_load_factor` was reported by none
 - 🟢 Most of the static findings (Cppcheck 92, clang-tidy 372) are stylistic suggestions, false positives that follow from the design (raw storage in `bucket_entry`, integer parameters passed by value), or suggestions that depend on the C++ standard.
 - 🔴 The function `deserialize_impl` is the weak point of the library. It is complex, and its checks of the load factors do not reject `NaN`, which causes undefined behavior in `max_load_factor` (`robin_hash.h:1070`). The same line is reached by a direct call of `max_load_factor(NaN)`, so the problem matters for data from an untrusted source and for any caller that passes `NaN`.
 - 🟡 For memory, `tsl::robin_map` uses about as much as `std::unordered_map` in the steady state (about 50 bytes per element in this workload), but it needs a temporary peak during rehashing (72.1 MiB against 49.3 MiB) and it does not release memory when elements are erased.
-- 🟡 Own tests increased the coverage of the code that handles invalid input. The remaining uncovered lines are mostly code that the library never calls or that cannot be reached on a 64-bit system.
+- 🟡 Our own tests increased the coverage of the code that handles invalid input, but they check only values outside of the allowed range, not `NaN`. The remaining uncovered lines are mostly code that the library never calls or that cannot be reached on a 64-bit system.
 
 ### 🛠️ Recommendations
 
@@ -153,6 +153,6 @@ A third observation is that the defect in `max_load_factor` was reported by none
 ## ⚠️ 6. Limitations
 
 - The static tools do not understand the full semantics of templates and macros, so every finding was classified manually, and some classifications still depend on checking the source code.
-- The fuzzer covers only the deserialization (and the use of the deserialized map), and coverage is measured only for the code that the tests can reach through the public interface.
-- Coverage and the fuzzer cover only the deserialization and the tested interface. Lines that the library never calls cannot be covered through the public interface.
-- The Massif measurement uses one workload (1,000,000 elements of 16 bytes). Other sizes of data and other types of keys give different ratios.
+- The fuzzer covers only the deserialization (and the use of the deserialized map), and its run stopped at the first problem, so other problems may exist behind it.
+- Coverage is measured only for the library headers, and lines that the library never calls cannot be reached through the public interface.
+- The Massif measurement uses one workload (1,000,000 elements of 16 bytes). Other sizes of data and other types of keys give different ratios. The overhead of the allocator is the model that Valgrind uses, so a real allocator can have a different overhead.
