@@ -26,20 +26,20 @@ Ako su alati korišćeni, u svakom redu tabele obeležite tačno jednu kolonu up
 | Prevođenje teksta                                                 | [x]            | [ ]               | [ ]              |
 | Predlaganje strukture i organizacije rada                         | [x]            | [ ]               | [ ]              |
 | Objašnjavanje stručnih pojmova i koncepata                        | [x]            | [ ]               | [ ]              |
-| Pretraživanje, sažimanje ili tumačenje literature i drugih izvora | [ ]            | [ ]               | [x]              |
+| Pretraživanje, sažimanje ili tumačenje literature i drugih izvora | [x]            | [ ]               | [ ]              |
 | Obradu i analizu podataka ili tumačenje rezultata                 | [ ]            | [ ]               | [x]              |
-| Izradu slika, dijagrama, tabela ili drugih grafičkih elemenata    | [x]            | [ ]               | [ ]              |
+| Izradu slika, dijagrama, tabela ili drugih grafičkih elemenata    | [ ]            | [ ]               | [x]              |
 | Razmatranje ideja i mogućih pristupa                              | [x]            | [ ]               | [ ]              |
-| Rešavanje zadataka, izvođenje dokaza ili proveru rešenja          | [x]            | [ ]               | [ ]              |
+| Rešavanje zadataka, izvođenje dokaza ili proveru rešenja          | [ ]            | [x]               | [ ]              |
 | Drugo: ______________________________                             | [x]            | [ ]               | [ ]              |
 | **Programski kod**                                                |                |                   |                  |
 | Dopunjavanje ili izmenu postojećeg programskog koda               | [x]            | [ ]               | [ ]              |
 | Generisanje novog programskog koda                                | [ ]            | [ ]               | [x]              |
-| Generisanje dokumentacije i komentara                             | [x]            | [ ]               | [ ]              |
+| Generisanje dokumentacije i komentara                             | [ ]            | [x]               | [ ]              |
 | Predlaganje algoritama ili struktura podataka                     | [x]            | [ ]               | [ ]              |
 | Predlaganje načina implementacije                                 | [x]            | [ ]               | [ ]              |
 | Pronalaženje i otklanjanje grešaka u kodu                         | [x]            | [ ]               | [ ]              |
-| Objašnjavanje programskog koda                                    | [x]            | [ ]               | [ ]              |
+| Objašnjavanje programskog koda                                    | [ ]            | [x]               | [ ]              |
 | Generisanje testova ili testnih podataka                          | [x]            | [ ]               | [ ]              |
 | Refaktorisanje ili optimizaciju programskog koda                  | [x]            | [ ]               | [ ]              |
 | Drugo: ______________________________                             | [x]            | [ ]               | [ ]              |
@@ -60,7 +60,7 @@ Ove izjave obeležavate bez obzira na to da li ste koristili alate zasnovane na 
 
 ---
 
-**Datum:** 15.12.2026.
+**Datum:** 28.12.2026.
 
 **Potpis:** Miona Sretenović
 
