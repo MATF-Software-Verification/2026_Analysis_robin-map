@@ -11,7 +11,7 @@
 **Naziv rada:** Analiza i verifikacija softverske biblioteke robin-map
 
 - [ ] U izradi rada nisu korišćeni alati zasnovani na veštačkoj inteligenciji.
-- [x] U izradi rada korišćeni su sledeći alati zasnovani na veštačkoj inteligenciji: Claude, Gemini
+- [x] U izradi rada korišćeni su sledeći alati zasnovani na veštačkoj inteligenciji: Claude, Perplexity
 
 Ako su alati korišćeni, u svakom redu tabele obeležite tačno jednu kolonu upisivanjem simbola `x` u odgovarajuće mesto ([ ] nakon upisa postaje [x]).
 
