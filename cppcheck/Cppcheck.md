@@ -189,7 +189,7 @@ For example `robin_hash.h:845`, `1167`, `1175`, `1228`, `1238`, `1252`.
 
 For example `power_of_two_growth_policy::max_bucket_count`, `mod_growth_policy::max_bucket_count`, and `bucket_entry_hash::bucket_hash_equal`.
 
-⚖️ **Assessment: technically correct, but probably intentional**. The three growth policies have to expose the same interface, so functions that do not use any member are kept as ordinary member functions. [TODO: confirm.]
+⚖️ **Assessment: technically correct, but probably intentional**. The three growth policies have to expose the same interface, so functions that do not use any member are kept as ordinary member functions.
 
 ---
 
